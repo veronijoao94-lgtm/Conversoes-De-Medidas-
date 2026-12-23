@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Conv. Ind." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Conversor Industrial</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-text: #0f172a;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .icon-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .header-title { flex: 1; min-width: 0; }
+    .header-title h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .header-title p { white-space: pre-line; margin: 3px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted); }
+    
+    /* Drawer lateral */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 20;
+    }
+    .backdrop.open { display: block; }
+    nav.drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      background: var(--panel-2);
+      border-right: 1px solid var(--border);
+      z-index: 30;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      gap: 8px;
+    }
+    nav.drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px 12px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .nav-item {
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-item.active {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-item span.sub { font-size: 11px; color: var(--muted); }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .card.input-card { border-color: var(--accent); }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* Campo visual com cursor vertical animado e simbologia ao lado */
+    .field-display {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-height: 50px;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      overflow-x: auto;
+      white-space: pre;
+      user-select: none;
+    }
+    .field-display.active-field {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    .field-text {
+      white-space: pre;
+    }
+    .cursor-bar {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.2em;
+      background-color: var(--accent);
+      margin: 0 1px;
+      border-radius: 2px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      animation: blink-cursor 1s steps(1, end) infinite;
+    }
+    .field-display:not(.active-field) .cursor-bar {
+      display: none;
+    }
+    @keyframes blink-cursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .unit-suffix {
+      color: var(--muted);
+      font-weight: 700;
+      margin-left: 4px;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .notice {
+      display: none;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      padding: 8px 10px;
+      min-height: 32px;
+    }
+    .notice.visible { display: block; }
+    .notice.error {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .result-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .result-label { font-size: 11px; color: var(--muted); }
+    .result-val { font-size: 20px; font-weight: 800; color: var(--accent); margin-top: 4px; word-break: break-word; }
+    .actions { display: flex; gap: 8px; }
+    .action-btn {
+      flex: 1;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      background: var(--panel-2);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Teclado numérico */
+    .keypad {
+      background: var(--panel-2);
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .key {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 48px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .key:active { filter: brightness(1.25); }
+    .key.disabled { opacity: 0.35; }
+    .key.eq {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .key.space { grid-column: span 4; height: 42px; font-size: 14px; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="backdrop" id="backdrop"></div>
+  <nav class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span>Conversões De Medidas</span>
+      <button class="icon-btn" id="closeDrawer" style="width:34px;height:34px;font-size:16px;">✕</button>
+    </div>
+    <button class="nav-item active" data-mode="mm_pol">Milimetro → Polegada</button>
+    <button class="nav-item" data-mode="frac_mm">Polegada Fração → Milimetro</button>
+    <button class="nav-item" data-mode="mil_frac">Milesimal → Polegada Fração</button>
+    <button class="nav-item" data-mode="paq_frac">Paquimetro Polegada Fração</button>
+    <button class="nav-item" data-mode="paq_mil">Paquimetro Milesimal</button>
+  </nav>
+
+  <div class="app">
+    <header>
+      <button class="icon-btn" id="openDrawer" aria-label="Menu">☰</button>
+      <div class="header-title">
+        <h1 id="modeTitle">Milimetro → Polegada</h1>
+        <p id="modeRule">Milímetros: use vírgula ( , )</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="card input-card" id="inputsArea"></div>
+      <div class="notice" id="noticeBox">Pronto para calcular.</div>
+      <div class="results-grid" id="resultsArea"></div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <label style="margin:0;">Histórico de Medições</label>
+          <button type="button" id="clearHistoryBtn" style="background:var(--panel-2);color:var(--accent);border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;">Limpar</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </main>
+
+    <div class="keypad" id="keypad">
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+      <button class="key" data-key="/">/</button>
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key" data-key="6">6</button>
+      <button class="key" data-key="C">C</button>
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+      <button class="key" data-key="BACK">⌫</button>
+      <button class="key" data-key="." id="keyDot">.</button>
+      <button class="key" data-key="," id="keyComma">,</button>
+      <button class="key" data-key="0">0</button>
+      <button class="key eq" data-key="=">=</button>
+      <button class="key space" data-key=" ">⎵ ESPAÇO</button>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const gcd = (a, b) => {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b !== 0) { const t = b; b = a % b; a = t; }
+      return a || 1;
+    };
+
+    function parseFractionStr(str) {
+      if (!str) return 0;
+      const clean = String(str).trim().replace(',', '.');
+      const parts = clean.split(/\s+/);
+      let total = 0;
+      for (const p of parts) {
+        if (p.includes('/')) {
+          const [n, d] = p.split('/').map(Number);
+          if (d) total += n / d;
+        } else {
+          const v = Number(p);
+          if (!Number.isNaN(v)) total += v;
+        }
+      }
+      return total;
+    }
+
+    function toFraction128(val) {
+      if (!val || Math.abs(val) === 0) return '0"';
+      const sign = val < 0 ? '-' : '';
+      const abs = Math.abs(val);
+      const intPart = Math.floor(abs);
+      const fracPart = abs - intPart;
+      const num128 = Math.round(fracPart * 128);
+      if (num128 === 0) return `${sign}${intPart}"`;
+      if (num128 === 128) return `${sign}${intPart + 1}"`;
+      const g = gcd(num128, 128);
+      const num = num128 / g;
+      const den = 128 / g;
+      return intPart === 0 ? `${sign}${num}/${den}"` : `${sign}${intPart} ${num}/${den}"`;
+    }
+
+    const MODES = {
+      mm_pol: {
+        title: 'Milimetro → Polegada',
+        rule: 'Milímetros: use vírgula ( , )',
+        allowDot: false,
+        allowComma: true,
+        fields: [{ id: 'f1', label: 'Milímetros', value: '25,4', unit: ' mm' }],
+        calc: (v) => {
+          const mm = Number(String(v.f1 || '0').replace(',', '.'));
+          if (Number.isNaN(mm)) return [];
+          const pol = mm / 25.4;
+          return [
+            { label: 'Polegada Milesimal', val: `${pol.toFixed(4)}"` },
+            { label: 'Resultado Polegada Fração', val: toFraction128(pol) }
+          ];
+        }
+      },
+      frac_mm: {
+        title: 'Polegada Fração → Milimetro',
+        rule: 'Use espaço para Polegada Inteira + fração (ex: 1 1/4)',
+        allowDot: true,
+        allowComma: true,
+        fields: [{ id: 'f1', label: 'Fração de Polegada', value: '5/8', unit: '"' }],
+        calc: (v) => {
+          const pol = parseFractionStr(v.f1);
+          const mm = pol * 25.4;
+          return [
+            { label: 'Polegada Milesimal', val: `${pol.toFixed(4)}"` },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(3).replace('.', ',')} mm` }
+          ];
+        }
+      },
+      mil_frac: {
+        title: 'Milesimal → Polegada Fração',
+        rule: 'Milesimal: use ponto ( . )',
+        allowDot: true,
+        allowComma: false,
+        fields: [{ id: 'f1', label: 'Polegada Milesimal', value: '0.6250', unit: '"' }],
+        calc: (v) => {
+          const pol = Number(v.f1 || '0');
+          if (Number.isNaN(pol)) return [];
+          const mm = pol * 25.4;
+          return [
+            { label: 'Resultado Polegada Fração', val: toFraction128(pol) },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(3).replace('.', ',')} mm` }
+          ];
+        }
+      },
+      paq_frac: {
+        title: 'Paquimetro Polegada Fração',
+        rule: 'Escala Fixa (16 avos) = Use espaço para Polegada Inteira + fração (ex: 1 3/16)\nNônio (128 avos) = Colocar a fração que coincide\nObservação = quando tiver fração Par, pode digitar normal pois a calculadora simplifica para a conversao final',
+        allowDot: true,
+        allowComma: true,
+        fields: [
+          { id: 'f1', label: 'Escala Fixa (ex: 1 3/16)', value: '1 3/16', unit: '"' },
+          { id: 'f2', label: 'Nônio (ex: 2/128)', value: '2/128', unit: '"' }
+        ],
+        calc: (v) => {
+          const totalPol = parseFractionStr(v.f1) + parseFractionStr(v.f2);
+          const mm = totalPol * 25.4;
+          return [
+            { label: 'Resultado Polegada Fração', val: toFraction128(totalPol) },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(2).replace('.', ',')}mm` }
+          ];
+        }
+      },
+      paq_mil: {
+        title: 'Paquimetro Milesimal',
+        rule: 'Escala Fixa = Usar ( / ) para separar Polegada inteira c/ Traço (ex: 1"/3 Traços)\nNônio = Colocar o numero do Traço que coincidir',
+        allowDot: true,
+        allowComma: false,
+        fields: [
+          { id: 'f1', label: 'Escala Fixa (traços)', value: '7/3', unit: '' },
+          { id: 'f2', label: 'Nônio (traços)', value: '0', unit: '' }
+        ],
+        calc: (v) => {
+          const raw = String(v.f1 || '').trim();
+          let fixa = 0;
+          if (raw.includes('/')) {
+            const [p, t] = raw.split('/').map(Number);
+            fixa = (p || 0) + (t || 0) * 0.025;
+          } else {
+            fixa = (Number(raw) || 0) * 0.025;
+          }
+          const nonio = (Number(v.f2) || 0) * 0.001;
+          const totalPol = fixa + nonio;
+          const mm = totalPol * 25.4;
+          return [
+            { label: 'Resultado Milesimal', val: `${totalPol.toFixed(4)}"` },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(2).replace('.', ',')}mm` }
+          ];
+        }
+      }
+    };
+
+    let currentMode = 'mm_pol';
+    let activeFieldId = 'f1';
+    let values = {};
+    let lastResults = [];
+    // Dados temporários apenas desta abertura do aplicativo.
+    let historiesByMode = {};
+    let fieldValuesByMode = {};
+
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const noticeBox = document.getElementById('noticeBox');
+
+    function setNotice(msg, isError = false) {
+      noticeBox.textContent = msg;
+      noticeBox.className = isError ? 'notice visible error' : 'notice visible';
+    }
+
+    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+    function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+
+    document.getElementById('openDrawer').onclick = openDrawer;
+    document.getElementById('closeDrawer').onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+
+    function updateFieldDisplay(fieldId) {
+      const txtEl = document.getElementById('txt_' + fieldId);
+      const wrapEl = document.getElementById('inp_' + fieldId);
+      if (txtEl) {
+        txtEl.textContent = values[fieldId] || '';
+      }
+      if (wrapEl) {
+        wrapEl.scrollLeft = wrapEl.scrollWidth;
+      }
+    }
+
+    function renderMode(modeKey) {
+      fieldValuesByMode[currentMode] = { ...values };
+      currentMode = modeKey;
+      const mode = MODES[modeKey];
+      document.getElementById('modeTitle').textContent = mode.title;
+      document.getElementById('modeRule').textContent = mode.rule;
+      noticeBox.className = 'notice';
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === modeKey);
+      });
+
+      values = { ...(fieldValuesByMode[modeKey] || {}) };
+      mode.fields.forEach((f) => { if (!(f.id in values)) values[f.id] = ''; });
+      activeFieldId = mode.fields[0].id;
+
+      const area = document.getElementById('inputsArea');
+      area.innerHTML = '';
+      mode.fields.forEach((f) => {
+        const wrap = document.createElement('div');
+        wrap.style.marginBottom = '8px';
+
+        const lbl = document.createElement('label');
+        lbl.textContent = f.label;
+
+        const fieldBox = document.createElement('div');
+        fieldBox.className = 'field-display' + (f.id === activeFieldId ? ' active-field' : '');
+        fieldBox.id = 'inp_' + f.id;
+
+        const txtSpan = document.createElement('span');
+        txtSpan.className = 'field-text';
+        txtSpan.id = 'txt_' + f.id;
+        txtSpan.textContent = values[f.id];
+
+        const cursorSpan = document.createElement('span');
+        cursorSpan.className = 'cursor-bar';
+
+        fieldBox.appendChild(txtSpan);
+        fieldBox.appendChild(cursorSpan);
+
+        if (f.unit) {
+          const unitSpan = document.createElement('span');
+          unitSpan.className = 'unit-suffix';
+          unitSpan.textContent = f.unit;
+          fieldBox.appendChild(unitSpan);
+        }
+
+        fieldBox.onclick = () => {
+          activeFieldId = f.id;
+          document.querySelectorAll('.field-display').forEach((el) => el.classList.remove('active-field'));
+          fieldBox.classList.add('active-field');
+        };
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(fieldBox);
+        area.appendChild(wrap);
+      });
+
+      const dotBtn = document.getElementById('keyDot');
+      const commaBtn = document.getElementById('keyComma');
+      dotBtn.classList.toggle('disabled', !mode.allowDot);
+      commaBtn.classList.toggle('disabled', !mode.allowComma);
+
+      calculate();
+      renderHistory();
+    }
+
+    function calculate() {
+      const mode = MODES[currentMode];
+      lastResults = mode.calc(values);
+      const resArea = document.getElementById('resultsArea');
+      resArea.innerHTML = '';
+      lastResults.forEach((r) => {
+        const box = document.createElement('div');
+        box.className = 'result-box';
+        box.innerHTML = `<div class="result-label">${r.label}</div><div class="result-val">${r.val}</div>`;
+        resArea.appendChild(box);
+      });
+    }
+
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.onclick = () => {
+        renderMode(btn.dataset.mode);
+        closeDrawer();
+      };
+    });
+
+    function handleInputKey(key) {
+      const mode = MODES[currentMode];
+      if (!mode) return;
+
+      if (key === 'C') {
+        values[activeFieldId] = '';
+        updateFieldDisplay(activeFieldId);
+        calculate();
+        setNotice('Campo limpo.');
+        return;
+      }
+      if (key === 'BACK') {
+        values[activeFieldId] = String(values[activeFieldId] || '').slice(0, -1);
+        updateFieldDisplay(activeFieldId);
+        calculate();
+        return;
+      }
+      if (key === '=') {
+        calculate();
+        recordHistory();
+        setNotice('Calculado.');
+        return;
+      }
+      if (key === '.' && !mode.allowDot) {
+        setNotice('Neste modo, use vírgula ( , ) para milímetros.', true);
+        return;
+      }
+      if (key === ',' && !mode.allowComma) {
+        setNotice('Neste modo, use ponto ( . ) para milesimal.', true);
+        return;
+      }
+
+      values[activeFieldId] = (values[activeFieldId] || '') + key;
+      updateFieldDisplay(activeFieldId);
+      calculate();
+    }
+
+    document.getElementById('keypad').addEventListener('click', (e) => {
+      const btn = e.target.closest('.key');
+      if (!btn) return;
+      handleInputKey(btn.dataset.key);
+    });
+
+    // Teclado físico do PC sem abrir teclado virtual no celular
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const key = e.key;
+      if ((key >= '0' && key <= '9') || key === '/' || key === ' ' || key === '.' || key === ',') {
+        e.preventDefault();
+        handleInputKey(key);
+      } else if (key === 'Backspace') {
+        e.preventDefault();
+        handleInputKey('BACK');
+      } else if (key === 'Escape' || key.toLowerCase() === 'c') {
+        e.preventDefault();
+        handleInputKey('C');
+      } else if (key === 'Enter' || key === '=') {
+        e.preventDefault();
+        handleInputKey('=');
+      }
+    });
+
+    function getHistory() {
+      return historiesByMode[currentMode] || [];
+    }
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      const items = getHistory();
+      list.innerHTML = '';
+      items.slice(0, 10).forEach((it) => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        div.innerHTML = `<span><b>${it.mode}</b>: ${it.input}</span><span>${it.output}</span>`;
+        list.appendChild(div);
+      });
+    }
+
+    function recordHistory() {
+      const inputStr = Object.values(values).filter((val) => String(val || '').trim() !== '').join(' + ');
+      const outputStr = lastResults.map((r) => r.val).join(' / ');
+      if (!inputStr || !outputStr) return;
+      const modeTitle = MODES[currentMode].title;
+      const items = getHistory();
+      if (items.length > 0 && items[0].mode === modeTitle && items[0].input === inputStr && items[0].output === outputStr) {
+        return;
+      }
+      items.unshift({
+        mode: modeTitle,
+        input: inputStr,
+        output: outputStr
+      });
+      historiesByMode[currentMode] = items.slice(0, 50);
+      renderHistory();
+    }
+
+    document.getElementById('clearHistoryBtn').onclick = () => {
+      delete historiesByMode[currentMode];
+      renderHistory();
+      noticeBox.className = 'notice';
+    };
+
+    // Remove o antigo histórico persistente da versão anterior.
+    try { localStorage.removeItem('conv_ind_hist'); } catch (e) {}
+
+    // Ao sair da página, os dados de toda a sessão são descartados.
+    window.addEventListener('pagehide', () => {
+      historiesByMode = {};
+      fieldValuesByMode = {};
+      values = {};
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        renderMode(currentMode);
+        closeDrawer();
+      }
+    });
+    renderMode('mm_pol');
+  </script>
+</body>
+</html>
