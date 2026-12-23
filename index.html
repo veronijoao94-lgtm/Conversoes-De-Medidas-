@@ -274,6 +274,16 @@
       border-color: var(--accent);
     }
     .key.space { grid-column: span 4; height: 42px; font-size: 14px; letter-spacing: 1px; }
+    [hidden] { display: none !important; }
+    #calculatorArea { width: 100%; }
+    .calc-screen { min-height: 116px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 12px; }
+    .calc-expression { color: var(--muted); font-size: 14px; min-height: 20px; overflow-wrap: anywhere; }
+    .calc-display { width: 100%; text-align: right; font-size: clamp(28px, 8vw, 40px); font-weight: 800; color: var(--accent); overflow-wrap: anywhere; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+    .calc-grid .key { height: 58px; }
+    .calc-grid .calc-op { color: var(--accent); }
+    .calc-grid .calc-util { background: var(--panel-2); color: #fbbf24; }
+    .calc-help { font-size: 12px; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -288,6 +298,7 @@
     <button class="nav-item" data-mode="mil_frac">Milesimal → Polegada Fração</button>
     <button class="nav-item" data-mode="paq_frac">Paquimetro Polegada Fração</button>
     <button class="nav-item" data-mode="paq_mil">Paquimetro Milesimal</button>
+    <button class="nav-item" data-mode="calc">🧮 Calculadora Normal</button>
     <div class="drawer-footer">
       <button type="button" class="install-btn" id="installAppBtn" hidden>Instalar aplicativo</button>
       <div class="install-hint" id="installHint">No iPhone (Safari): Compartilhar → Adicionar à Tela de Início.</div>
@@ -304,10 +315,39 @@
     </header>
 
     <main>
+      <section id="calculatorArea" hidden aria-label="Calculadora normal">
+        <div class="calc-screen card">
+          <div id="calcExpression" class="calc-expression" aria-live="polite"> </div>
+          <output id="calcDisplay" class="calc-display" aria-live="polite">0</output>
+        </div>
+        <div class="calc-grid" id="calcKeys">
+          <button type="button" data-calc="AC" class="key calc-util">AC</button>
+          <button type="button" data-calc="BACK" class="key calc-util">⌫</button>
+          <button type="button" data-calc="%" class="key calc-util">%</button>
+          <button type="button" data-calc="/" class="key calc-op">÷</button>
+          <button type="button" data-calc="7" class="key">7</button>
+          <button type="button" data-calc="8" class="key">8</button>
+          <button type="button" data-calc="9" class="key">9</button>
+          <button type="button" data-calc="*" class="key calc-op">×</button>
+          <button type="button" data-calc="4" class="key">4</button>
+          <button type="button" data-calc="5" class="key">5</button>
+          <button type="button" data-calc="6" class="key">6</button>
+          <button type="button" data-calc="-" class="key calc-op">−</button>
+          <button type="button" data-calc="1" class="key">1</button>
+          <button type="button" data-calc="2" class="key">2</button>
+          <button type="button" data-calc="3" class="key">3</button>
+          <button type="button" data-calc="+" class="key calc-op">+</button>
+          <button type="button" data-calc="SIGN" class="key calc-util">±</button>
+          <button type="button" data-calc="0" class="key">0</button>
+          <button type="button" data-calc="," class="key">,</button>
+          <button type="button" data-calc="=" class="key eq">=</button>
+        </div>
+        <p class="calc-help">Use o teclado ou toque nos botões. A vírgula indica decimais.</p>
+      </section>
       <div class="card input-card" id="inputsArea"></div>
       <div class="notice" id="noticeBox">Pronto para calcular.</div>
       <div class="results-grid" id="resultsArea"></div>
-      <div class="card">
+      <div class="card" id="historyCard">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
           <label style="margin:0;">Histórico de Medições</label>
           <button type="button" id="clearHistoryBtn" style="background:var(--panel-2);color:var(--accent);border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;">Limpar</button>
@@ -567,7 +607,21 @@
     }
 
     function renderMode(modeKey) {
-      fieldValuesByMode[currentMode] = { ...values };
+      if (currentMode !== 'calc') fieldValuesByMode[currentMode] = { ...values };
+      const isCalc = modeKey === 'calc';
+      document.getElementById('calculatorArea').hidden = !isCalc;
+      for (const id of ['inputsArea', 'resultsArea', 'historyCard', 'keypad']) {
+        document.getElementById(id).hidden = isCalc;
+      }
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === modeKey));
+      if (isCalc) {
+        currentMode = 'calc';
+        document.getElementById('modeTitle').textContent = 'Calculadora Normal';
+        document.getElementById('modeRule').textContent = 'Soma, subtração, multiplicação e divisão';
+        noticeBox.className = 'notice';
+        renderCalculator();
+        return;
+      }
       currentMode = modeKey;
       const mode = MODES[modeKey];
       document.getElementById('modeTitle').textContent = mode.title;
@@ -698,6 +752,12 @@
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const key = e.key;
+      if (currentMode === 'calc') {
+        const map = {Enter:'=', Backspace:'BACK', Escape:'AC', '.':',', 'c':'AC', 'C':'AC', 'x':'*', 'X':'*'};
+        const action = map[key] || ((/^[0-9+*/%,=-]$/).test(key) ? key : null);
+        if (action) { e.preventDefault(); calculatorKey(action); }
+        return;
+      }
       if ((key >= '0' && key <= '9') || key === '/' || key === ' ' || key === '.' || key === ',') {
         e.preventDefault();
         handleInputKey(key);
@@ -761,6 +821,76 @@
         closeDrawer();
       }
     });
+
+    // Calculadora independente, sem modificar a lógica das conversões.
+    const calculator = {display:'0', stored:null, operator:null, fresh:false, expression:'', error:false};
+    function calcNumber(n) {
+      return String(Number(n)).replace('.', ',');
+    }
+    function renderCalculator() {
+      document.getElementById('calcDisplay').textContent = calculator.display;
+      document.getElementById('calcExpression').textContent = calculator.expression || ' ';
+    }
+    function calculatePair(a,b,op) {
+      if (op === '+') return a+b;
+      if (op === '-') return a-b;
+      if (op === '*') return a*b;
+      if (op === '/') return b === 0 ? NaN : a/b;
+      return b;
+    }
+    function calculatorKey(key) {
+      const c = calculator;
+      if (key === 'AC') {
+        Object.assign(c, {display:'0', stored:null, operator:null, fresh:false, expression:'', error:false});
+        renderCalculator(); return;
+      }
+      if (c.error) { if (!/^[0-9,]$/.test(key)) return; calculatorKey('AC'); }
+      const value = () => Number(c.display.replace(',', '.'));
+      if (/^[0-9]$/.test(key)) {
+        if (c.fresh) { c.display = key; c.fresh = false; }
+        else if (c.display.replace(/[^0-9]/g,'').length < 14) c.display = c.display === '0' ? key : c.display === '-0' ? '-' + key : c.display + key;
+        if (!c.operator) c.expression = '';
+      } else if (key === ',' || key === '.') {
+        if (c.fresh) { c.display = '0'; c.fresh = false; }
+        if (!c.display.includes(',')) c.display += ',';
+      } else if (key === 'SIGN') {
+        if (c.display !== '0') c.display = c.display.startsWith('-') ? c.display.slice(1) : '-' + c.display;
+      } else if (key === 'BACK') {
+        if (c.fresh) { c.display='0'; c.fresh=false; }
+        else c.display = c.display.slice(0,-1) || '0';
+        if (c.display === '-') c.display = '0';
+      } else if (key === '%') {
+        const v = value();
+        // Porcentagem de uma base em soma/subtração; caso contrário divisão por 100.
+        const result = c.stored !== null && ['+','-'].includes(c.operator) ? c.stored*v/100 : v/100;
+        c.display = calcNumber(result); c.fresh = false;
+      } else if (['+','-','*','/'].includes(key)) {
+        if (c.operator && !c.fresh) {
+          const result = calculatePair(c.stored, value(), c.operator);
+          if (!Number.isFinite(result)) { c.display='Erro: divisão por zero'; c.error=true; c.expression=''; renderCalculator(); return; }
+          c.display = calcNumber(Number(result.toPrecision(13)));
+        }
+        c.stored = value(); c.operator = key; c.fresh = true;
+        const symbols = {'*':'×','/':'÷','-':'−','+':'+'};
+        c.expression = c.display + ' ' + symbols[key];
+      } else if (key === '=') {
+        if (c.operator && c.stored !== null) {
+          const a=c.stored, b=value(), op=c.operator;
+          const result = calculatePair(a,b,op);
+          const symbols = {'*':'×','/':'÷','-':'−','+':'+'};
+          c.expression = calcNumber(a) + ' ' + symbols[op] + ' ' + calcNumber(b) + ' =';
+          c.display = Number.isFinite(result) ? calcNumber(Number(result.toPrecision(13))) : 'Erro: divisão por zero';
+          c.error = !Number.isFinite(result);
+          c.operator = null; c.stored = null; c.fresh = true;
+        }
+      }
+      renderCalculator();
+    }
+    document.getElementById('calcKeys').addEventListener('click', e => {
+      const button = e.target.closest('[data-calc]');
+      if (button) calculatorKey(button.dataset.calc);
+    });
+
     renderMode('mm_pol');
   </script>
 </body>
