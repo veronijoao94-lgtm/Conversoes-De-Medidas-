@@ -1,4 +1,4 @@
-const CACHE_NAME = 'conversor-industrial-v12';
+const CACHE_NAME = 'conversor-industrial-v14';
 const ASSETS = [
   './',
   './index.html',
