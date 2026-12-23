@@ -3,1004 +3,1938 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1220" />
   <title>Conversor Industrial Medidas</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #162032;
-      --border: #334155;
+      --bg: #0b1220;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #263556;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-text: #0f172a;
-      --danger: #ef4444;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --danger: #f87171;
+      --radius: 12px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      overflow: hidden;
-    }
-    .app {
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      height: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-      position: relative;
-      background: var(--bg);
-    }
-    header {
-      display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--border);
-    }
-    .icon-btn {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      width: 42px;
-      height: 42px;
-      font-size: 20px;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .icon-btn:active { filter: brightness(1.2); }
-    .header-title { flex: 1; min-width: 0; }
-    .header-title h1 { margin: 0; font-size: 16px; font-weight: 700; }
-    .info-trigger {
-      margin-top: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--panel);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .info-trigger:active { filter: brightness(1.2); }
-
-    /* Drawer lateral */
-    .backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 20;
-    }
-    .backdrop.open { display: block; }
-    nav.drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 280px;
-      background: var(--panel-2);
-      border-right: 1px solid var(--border);
-      z-index: 30;
-      transform: translateX(-100%);
-      transition: transform 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      padding: 16px 12px;
-      gap: 8px;
-    }
-    nav.drawer.open { transform: translateX(0); }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 6px 12px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-    }
-    .nav-item {
-      text-align: left;
-      background: transparent;
-      color: var(--text);
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .nav-item.active {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .drawer-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .install-btn {
-      width: 100%;
-      background: var(--accent);
-      color: var(--accent-text);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-    .install-btn[hidden] { display: none; }
-    .install-hint {
-      font-size: 11px;
-      line-height: 1.35;
-      color: var(--muted);
-      padding: 0 4px;
     }
 
-    /* Folha / Modal inferior de Informações */
-    .info-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      z-index: 40;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .info-backdrop.open { display: flex; }
-    .info-backdrop.paq-frac-top { align-items: flex-start; }
-    .info-backdrop.paq-frac-top .info-sheet {
-      border-radius: 0 0 16px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .info-sheet {
+    .app-shell {
       width: 100%;
-      max-width: 540px;
-      max-height: 85vh;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-bottom: none;
-      border-radius: 16px 16px 0 0;
+      max-width: 520px;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      animation: slideUp 0.18s ease-out;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0.7; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .info-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .info-body {
-      padding: 16px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .info-rule {
-      white-space: pre-line;
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
       padding: 12px;
-    }
-    .info-example-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .info-example-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .info-example-img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      display: block;
-    }
-    .paqui-example-values[hidden] { display: none; }
-    .paqui-example-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
-    .paqui-example-box { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 11px 8px; text-align: center; min-width: 0; }
-    .paqui-example-box strong { display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
-    .paqui-example-box .number { display: block; color: var(--accent); font-size: 21px; font-weight: 800; }
-    .paqui-example-box .correct { display: block; color: #4ade80; font-size: 12px; font-weight: 700; margin-top: 5px; }
-    .info-example-img.compact-paq-frac {
-      width: 60%;
-      max-width: 100%;
-      height: auto;
-      margin: 0 auto;
-    }
-
-    /* Área principal */
-    main {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
       gap: 10px;
     }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .card.input-card { border-color: var(--accent); }
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
 
-    .field-display {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      min-height: 50px;
-      font-size: 22px;
-      font-weight: 700;
+    /* Header */
+    .topbar {
       display: flex;
       align-items: center;
-      cursor: pointer;
-      overflow-x: auto;
-      white-space: pre;
-      user-select: none;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
     }
-    .field-display.active-field {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
-    }
-    .field-text { white-space: pre; }
-    .cursor-bar {
-      display: inline-block;
-      width: 2.5px;
-      height: 1.2em;
-      background-color: var(--accent);
-      margin: 0 1px;
-      border-radius: 2px;
-      vertical-align: middle;
-      flex-shrink: 0;
-      animation: blink-cursor 1s steps(1, end) infinite;
-    }
-    .field-display:not(.active-field) .cursor-bar { display: none; }
-    @keyframes blink-cursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .unit-suffix {
-      color: var(--muted);
-      font-weight: 700;
-      margin-left: 4px;
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .notice {
-      display: none;
-      font-size: 12px;
-      color: var(--accent);
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 8px;
-      padding: 8px 10px;
-      min-height: 32px;
-    }
-    .notice.visible { display: block; }
-    .notice.error {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
+    .menu-btn:active {
+      transform: scale(0.96);
     }
 
-    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .result-box {
-      background: var(--panel-2);
+    .title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mode-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .info-pill.hidden {
+      display: none;
+    }
+
+    /* Inputs / Display */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .input-row.two-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .field-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .field-box.active {
+      border-color: var(--amber);
+    }
+
+    .field-box.active-green {
+      border-color: var(--green);
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .field-label.amber { color: var(--amber); }
+    .field-label.green { color: var(--green); }
+
+    .field-val {
+      font-size: 24px;
+      font-weight: 700;
+      min-height: 32px;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .field-val.placeholder {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .calc-expr {
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 18px;
+      text-align: right;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-display {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: right;
+      min-height: 40px;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-banner {
+      margin-top: 8px;
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .result-label { font-size: 11px; color: var(--muted); }
-    .result-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-top: 4px;
-      word-break: break-word;
+
+    .result-banner.hidden {
+      display: none;
+    }
+
+    .result-main {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .result-error {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* History */
+    .history-panel {
+      flex: 1;
+      min-height: 110px;
+      max-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .history-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
     }
-    .clear-btn {
-      background: var(--panel-2);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 9px;
+
+    .btn-clear {
+      background: var(--surface-2);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
     }
+
     .history-list {
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 140px;
-      overflow-y: auto;
-    }
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      background: var(--panel-2);
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .history-empty {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      padding: 8px 0;
+      padding-right: 2px;
     }
 
+    .history-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .history-in {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-out {
+      color: var(--amber);
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-empty {
+      color: #64748b;
+      font-size: 12px;
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    /* Keypads */
     .keypad {
-      background: var(--panel-2);
-      border-top: 1px solid var(--border);
-      padding: 10px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      gap: 8px;
     }
+
+    .keypad.sci {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
     .key {
-      background: var(--panel);
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .keypad.sci .key {
+      height: 44px;
+      font-size: 14px;
+    }
+
+    .key:active {
+      transform: scale(0.95);
+      background: #243356;
+    }
+
+    .key.op {
+      color: var(--amber);
+      font-size: 19px;
+    }
+
+    .key.fn {
+      background: #172238;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .key.deg-active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+
+    .key.eq {
+      background: var(--amber);
+      color: #0b1220;
+      border-color: var(--amber);
+      font-size: 22px;
+    }
+
+    .key.span-4 {
+      grid-column: span 4;
+      height: 44px;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+    }
+
+    .key.span-2 {
+      grid-column: span 2;
+    }
+
+    .key.disabled {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    /* Drawer Menu (Accordion / Sanfona) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 40;
+      display: none;
+    }
+
+    .backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(310px, 86vw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 14px;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .acc-group {
       border: 1px solid var(--border);
       border-radius: 10px;
-      height: 48px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .acc-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 12px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .acc-header .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .acc-header .chevron {
+      color: var(--muted);
+      font-size: 12px;
+      transition: transform 0.2s;
+    }
+
+    .acc-group.expanded .chevron {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      display: none;
+      flex-direction: column;
+      padding: 0 8px 8px 8px;
+      gap: 6px;
+    }
+
+    .acc-group.expanded .acc-body {
+      display: flex;
+    }
+
+    .nav-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-item.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .nav-direct {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-direct.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .install-btn {
+      margin-top: auto;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #0b1220;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .install-btn.hidden {
+      display: none;
+    }
+
+    /* Info Modal */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-wrap.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 6px;
+      margin-bottom: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .rule-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .sim-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sim-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .caliper-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: none;
+      cursor: ew-resize;
+      user-select: none;
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 18px;
       font-weight: 700;
       cursor: pointer;
     }
-    .key:active { filter: brightness(1.25); }
-    .key.disabled { opacity: 0.35; }
-    .key.eq {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
+
+    .sim-slider {
+      flex: 1;
+      accent-color: var(--amber);
+      height: 6px;
     }
-    .key.space {
-      grid-column: span 4;
-      height: 42px;
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .readout-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .readout-card.amber {
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .readout-card.green {
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .readout-name {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .readout-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout-value.amber { color: var(--amber); }
+    .readout-value.green { color: var(--green); }
+
+    .readout-status {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .readout-status.amber { color: var(--amber); }
+    .readout-status.green { color: var(--green); }
+
+    .sim-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .use-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #0b1220;
       font-size: 14px;
-      letter-spacing: 1px;
+      font-weight: 800;
+      padding: 11px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="backdrop" id="backdrop"></div>
-  <nav class="drawer" id="drawer" aria-label="Modos de conversão">
-    <div class="drawer-head">
-      <span>Conversões</span>
-      <button type="button" class="icon-btn" id="closeDrawer" style="width:34px;height:34px;font-size:16px;" aria-label="Fechar menu">✕</button>
-    </div>
-    <button type="button" class="nav-item active" data-mode="mm_pol">Milimetro → Polegada</button>
-    <button type="button" class="nav-item" data-mode="frac_mm">Polegada Fração → Milimetro</button>
-    <button type="button" class="nav-item" data-mode="mil_frac">Milesimal → Polegada Fração</button>
-    <button type="button" class="nav-item" data-mode="paq_frac">Paquimetro Polegada Fração</button>
-    <button type="button" class="nav-item" data-mode="paq_mil">Paquimetro Milesimal</button>
-    <div class="drawer-footer">
-      <button type="button" class="install-btn" id="installAppBtn">Instalar aplicativo</button>
-      <div class="install-hint" id="installHint">Instale para usar offline no celular ou PC.</div>
-    </div>
-  </nav>
-
-  <div class="info-backdrop" id="infoBackdrop" aria-hidden="true">
-    <section class="info-sheet" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
-      <div class="info-head">
-        <span id="infoModalTitle">Informações</span>
-        <button type="button" class="icon-btn" id="closeInfoModal" style="width:34px;height:34px;font-size:16px;" aria-label="Fechar informações">✕</button>
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <button id="openMenuBtn" class="menu-btn" aria-label="Abrir menu">☰</button>
+      <div class="title-wrap">
+        <h1 id="modeTitle" class="mode-title">Milimetro → Polegada</h1>
+        <button id="infoBtn" class="info-pill" type="button">ⓘ Informações</button>
       </div>
-      <div class="info-body">
-        <p class="info-rule" id="infoModalRule"></p>
-        <div class="info-example-card">
-          <span class="info-example-label">Exemplo visual</span>
-          <img class="info-example-img" id="infoExampleImg" alt="Exemplo visual da conversão" />
-          <div class="paqui-example-values" id="paquiExampleValues" hidden>
-            <div class="paqui-example-box"><strong>Escala Fixa</strong><span class="number">1 3/16&quot;</span><span class="correct">Correto</span></div>
-            <div class="paqui-example-box"><strong>Nônio</strong><span class="number">5/128</span><span class="correct">Correto</span></div>
-          </div>
+    </header>
+
+    <!-- Display Panel: Converters & Calipers -->
+    <section id="convPanel" class="panel">
+      <div id="inputRow" class="input-row">
+        <div id="fieldA" class="field-box active" tabindex="0">
+          <div id="labelA" class="field-label"><span>Milímetros (mm)</span></div>
+          <div id="valA" class="field-val placeholder">0</div>
         </div>
+        <div id="fieldB" class="field-box hidden" tabindex="0">
+          <div id="labelB" class="field-label green"><span>Nônio</span></div>
+          <div id="valB" class="field-val placeholder">0</div>
+        </div>
+      </div>
+
+      <div id="resultBanner" class="result-banner hidden">
+        <div>
+          <div id="resultMain" class="result-main"></div>
+          <div id="resultSub" class="result-sub"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Display Panel: Calculators -->
+    <section id="calcPanel" class="panel hidden">
+      <div id="calcExpr" class="calc-expr"></div>
+      <div id="calcDisplay" class="calc-display">0</div>
+    </section>
+
+    <!-- History Panel -->
+    <section class="panel history-panel">
+      <div class="history-head">
+        <span id="historyTitle">Histórico de Medições</span>
+        <button id="clearHistoryBtn" class="btn-clear" type="button">Limpar</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- Keypad: Converters & Calipers -->
+    <section id="convKeypad" class="panel">
+      <div class="keypad">
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key op" data-key="/">/</button>
+
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key fn" data-key="C">C</button>
+
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key fn" data-key="BACK">⌫</button>
+
+        <button id="keyDot" class="key" data-key=".">.</button>
+        <button id="keyComma" class="key" data-key=",">,</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key eq" data-key="=">=</button>
+
+        <button id="keySpace" class="key fn span-4" data-key=" ">␣ ESPAÇO</button>
+      </div>
+    </section>
+
+    <!-- Keypad: Basic Calculator -->
+    <section id="basicKeypad" class="panel hidden">
+      <div class="keypad">
+        <button class="key fn" data-ckey="C">C</button>
+        <button class="key fn" data-ckey="BACK">⌫</button>
+        <button class="key op" data-ckey="%">%</button>
+        <button class="key op" data-ckey="/">÷</button>
+
+        <button class="key" data-ckey="7">7</button>
+        <button class="key" data-ckey="8">8</button>
+        <button class="key" data-ckey="9">9</button>
+        <button class="key op" data-ckey="*">×</button>
+
+        <button class="key" data-ckey="4">4</button>
+        <button class="key" data-ckey="5">5</button>
+        <button class="key" data-ckey="6">6</button>
+        <button class="key op" data-ckey="-">−</button>
+
+        <button class="key" data-ckey="1">1</button>
+        <button class="key" data-ckey="2">2</button>
+        <button class="key" data-ckey="3">3</button>
+        <button class="key op" data-ckey="+">+</button>
+
+        <button class="key" data-ckey="0">0</button>
+        <button class="key" data-ckey=".">.</button>
+        <button class="key eq span-2" data-ckey="=">=</button>
+      </div>
+    </section>
+
+    <!-- Keypad: Scientific Calculator -->
+    <section id="sciKeypad" class="panel hidden">
+      <div class="keypad sci">
+        <button id="degRadBtn" class="key fn deg-active" data-skey="DEGRAD">DEG</button>
+        <button class="key fn" data-skey="sin(">sin</button>
+        <button class="key fn" data-skey="cos(">cos</button>
+        <button class="key fn" data-skey="tan(">tan</button>
+        <button class="key fn" data-skey="C">C</button>
+
+        <button class="key fn" data-skey="sqrt(">√</button>
+        <button class="key fn" data-skey="^2">x²</button>
+        <button class="key fn" data-skey="^">xʸ</button>
+        <button class="key fn" data-skey="(">(</button>
+        <button class="key fn" data-skey=")">)</button>
+
+        <button class="key fn" data-skey="log(">log</button>
+        <button class="key" data-skey="7">7</button>
+        <button class="key" data-skey="8">8</button>
+        <button class="key" data-skey="9">9</button>
+        <button class="key op" data-skey="/">÷</button>
+
+        <button class="key fn" data-skey="ln(">ln</button>
+        <button class="key" data-skey="4">4</button>
+        <button class="key" data-skey="5">5</button>
+        <button class="key" data-skey="6">6</button>
+        <button class="key op" data-skey="*">×</button>
+
+        <button class="key fn" data-skey="pi">π</button>
+        <button class="key" data-skey="1">1</button>
+        <button class="key" data-skey="2">2</button>
+        <button class="key" data-skey="3">3</button>
+        <button class="key op" data-skey="-">−</button>
+
+        <button class="key fn" data-skey="BACK">⌫</button>
+        <button class="key" data-skey="0">0</button>
+        <button class="key" data-skey=".">.</button>
+        <button class="key op" data-skey="+">+</button>
+        <button class="key eq" data-skey="=">=</button>
       </div>
     </section>
   </div>
 
-  <div class="app">
-    <header>
-      <button type="button" class="icon-btn" id="openDrawer" aria-label="Menu">☰</button>
-      <div class="header-title">
-        <h1 id="modeTitle">Milimetro → Polegada</h1>
-        <button type="button" class="info-trigger" id="openInfoModal" aria-haspopup="dialog">
-          <span aria-hidden="true">ⓘ</span>
-          <span>Informações</span>
-        </button>
-      </div>
-    </header>
+  <!-- Drawer Menu -->
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Menu de navegação">
+    <div class="drawer-head">
+      <h2 class="drawer-title">Menu</h2>
+      <button id="closeMenuBtn" class="close-btn" type="button">✕</button>
+    </div>
 
-    <main>
-      <div class="card input-card" id="inputsArea"></div>
-      <div class="notice" id="noticeBox">Pronto para calcular.</div>
-      <div class="results-grid" id="resultsArea"></div>
-      <div class="card">
-        <div class="history-head">
-          <label style="margin:0;">Histórico de Medições</label>
-          <button type="button" class="clear-btn" id="clearHistoryBtn">Limpar</button>
+    <!-- Category 1: Conversores -->
+    <div class="acc-group expanded" data-acc="conv">
+      <button class="acc-header" type="button">
+        <span class="left">🔄 Conversor de Medidas</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <button class="nav-item active" data-mode="mm_in">Milimetro → Polegada</button>
+        <button class="nav-item" data-mode="frac_mm">Polegada Fração → Milimetro</button>
+        <button class="nav-item" data-mode="mil_frac">Milesimal → Polegada Fração</button>
+      </div>
+    </div>
+
+    <!-- Category 2: Paquímetro -->
+    <div class="acc-group expanded" data-acc="paq">
+      <button class="acc-header" type="button">
+        <span class="left">📏 Paquímetro</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <button class="nav-item" data-mode="paq_frac">Paquimetro Polegada Fração</button>
+        <button class="nav-item" data-mode="paq_mil">Paquimetro Milesimal</button>
+      </div>
+    </div>
+
+    <!-- Category 3: Calculadora Normal -->
+    <button class="nav-direct" data-mode="calc_basic">🔢 Calculadora Normal</button>
+
+    <!-- Category 4: Calculadora Científica -->
+    <button class="nav-direct" data-mode="calc_sci">📐 Calculadora Científica</button>
+
+    <button id="installBtn" class="install-btn hidden" type="button">Instalar aplicativo</button>
+  </aside>
+
+  <!-- Info Modal -->
+  <div id="infoModal" class="modal-wrap" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle" class="modal-title">Informações</h3>
+        <button id="closeModalBtn" class="close-btn" type="button">✕</button>
+      </div>
+      <div id="modalRule" class="rule-box"></div>
+      <div id="simContainer" class="sim-box hidden">
+        <div class="sim-label">Exemplo Visual Interativo</div>
+        <svg id="caliperSvg" class="caliper-svg" viewBox="0 0 460 175" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="slider-controls">
+          <button id="simMinus" class="step-btn" type="button">−</button>
+          <input id="simSlider" class="sim-slider" type="range" min="0" max="256" value="157" />
+          <button id="simPlus" class="step-btn" type="button">+</button>
         </div>
-        <div class="history-list" id="historyList"></div>
+        <div class="readout-grid">
+          <div class="readout-card amber">
+            <div class="readout-name">Escala Fixa</div>
+            <div id="roFixedVal" class="readout-value amber">1 3/16"</div>
+            <div class="readout-status amber">Correto</div>
+          </div>
+          <div class="readout-card green">
+            <div class="readout-name">Nônio</div>
+            <div id="roVernierVal" class="readout-value green">5/128</div>
+            <div class="readout-status green">Correto</div>
+          </div>
+        </div>
+        <div id="simSummary" class="sim-summary"></div>
+        <button id="useSimBtn" class="use-btn" type="button">Usar no conversor</button>
       </div>
-    </main>
-
-    <div class="keypad" id="keypad">
-      <button type="button" class="key" data-key="7">7</button>
-      <button type="button" class="key" data-key="8">8</button>
-      <button type="button" class="key" data-key="9">9</button>
-      <button type="button" class="key" data-key="/">/</button>
-      <button type="button" class="key" data-key="4">4</button>
-      <button type="button" class="key" data-key="5">5</button>
-      <button type="button" class="key" data-key="6">6</button>
-      <button type="button" class="key" data-key="C">C</button>
-      <button type="button" class="key" data-key="1">1</button>
-      <button type="button" class="key" data-key="2">2</button>
-      <button type="button" class="key" data-key="3">3</button>
-      <button type="button" class="key" data-key="BACK">⌫</button>
-      <button type="button" class="key" data-key="." id="keyDot">.</button>
-      <button type="button" class="key" data-key="," id="keyComma">,</button>
-      <button type="button" class="key" data-key="0">0</button>
-      <button type="button" class="key eq" data-key="=">=</button>
-      <button type="button" class="key space" data-key=" ">⎵ ESPAÇO</button>
     </div>
   </div>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
-          reg.update();
-        }).catch(() => {});
-      });
-    }
+    (function () {
+      "use strict";
 
-    let deferredInstallPrompt = null;
-    const installAppBtn = document.getElementById('installAppBtn');
-    const installHint = document.getElementById('installHint');
-
-    function isStandaloneMode() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      installAppBtn.hidden = false;
-      installHint.textContent = 'Toque acima para instalar sem abrir o menu do navegador.';
-    });
-
-    installAppBtn.addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        if (choice && choice.outcome === 'accepted') {
-          closeDrawer();
-          setNotice('Instalação iniciada.');
+      /* ================= MODE DEFINITIONS ================= */
+      const MODES = {
+        mm_in: {
+          title: "Milimetro → Polegada",
+          type: "conv",
+          dual: false,
+          labelA: "Milímetros (mm)",
+          allowComma: true,
+          allowDot: false,
+          allowSlash: false,
+          allowSpace: false,
+          rule: "Digite o valor em milímetros usando vírgula (,) para decimais.<br>O app converte automaticamente para polegada milesimal e fração aproximada (até 1/128\")."
+        },
+        frac_mm: {
+          title: "Polegada Fração → Milimetro",
+          type: "conv",
+          dual: false,
+          labelA: "Polegada Fração (ex: 1 3/8)",
+          allowComma: false,
+          allowDot: true,
+          allowSlash: true,
+          allowSpace: true,
+          rule: "Digite a fração usando barra (/). Se houver polegada inteira, separe com espaço (ex: <strong>1 3/8</strong>).<br>Também aceita decimal com ponto (ex: <strong>0.5</strong>)."
+        },
+        mil_frac: {
+          title: "Milesimal → Polegada Fração",
+          type: "conv",
+          dual: false,
+          labelA: "Polegada Milesimal (ex: 0.375)",
+          allowComma: false,
+          allowDot: true,
+          allowSlash: false,
+          allowSpace: false,
+          rule: "Use ponto (.) para separar as casas decimais (ex: <strong>0.375</strong> ou <strong>1.250</strong>). A vírgula (,) é bloqueada."
+        },
+        paq_frac: {
+          title: "Paquimetro Polegada Fração",
+          type: "conv",
+          dual: true,
+          labelA: "Escala Fixa (16 avos)",
+          labelB: "Nônio (128 avos)",
+          allowComma: false,
+          allowDot: false,
+          allowSlash: true,
+          allowSpace: true,
+          rule: "Escala Fixa (16 avos): conte os traços antes do 0 do Nônio. Se passar de 1\", coloque o inteiro + espaço + fração (ex: 1 3/16).<br>Nônio (128 avos): digite o traço que coincidir na escala de cima."
+        },
+        paq_mil: {
+          title: "Paquimetro Milesimal",
+          type: "conv",
+          dual: true,
+          labelA: "Escala Fixa (0.025\")",
+          labelB: "Nônio (0.001\")",
+          allowComma: false,
+          allowDot: true,
+          allowSlash: true,
+          allowSpace: false,
+          rule: "Digite usando ponto ( . ). A vírgula ( , ) é bloqueada.<br><strong>Escala Fixa (0.025\"):</strong> digite a quant. de traços entre o 0 da Escala Fixa e o 0 do Nônio. Se passar de 1\", considere os traços entre a polegada inteira e o 0 do Nônio (ex: 1 polegada e 3 traços = 1/3).<br><strong>Nônio (0.001\"):</strong> digite o traço que coincidir (ex: 10)."
+        },
+        calc_basic: {
+          title: "Calculadora Normal",
+          type: "calc_basic"
+        },
+        calc_sci: {
+          title: "Calculadora Científica",
+          type: "calc_sci"
         }
-        return;
-      }
-      closeDrawer();
-      setNotice('Use o menu do navegador → "Instalar aplicativo" / "Adicionar à tela inicial".');
-    });
-
-    if (isStandaloneMode()) {
-      installAppBtn.hidden = true;
-      installHint.textContent = 'Aplicativo já instalado neste dispositivo.';
-    }
-
-    const gcd = (a, b) => {
-      a = Math.abs(Math.round(a));
-      b = Math.abs(Math.round(b));
-      while (b !== 0) { const t = b; b = a % b; a = t; }
-      return a || 1;
-    };
-
-    function parseFractionStr(str) {
-      if (!str) return 0;
-      const clean = String(str).trim().replace(',', '.');
-      const parts = clean.split(/\s+/);
-      let total = 0;
-      for (const p of parts) {
-        if (p.includes('/')) {
-          const [n, d] = p.split('/').map(Number);
-          if (d) total += n / d;
-        } else {
-          const v = Number(p);
-          if (!Number.isNaN(v)) total += v;
-        }
-      }
-      return total;
-    }
-
-    function toFraction128(val) {
-      if (!val || Math.abs(val) === 0) return '0"';
-      const sign = val < 0 ? '-' : '';
-      const abs = Math.abs(val);
-      const intPart = Math.floor(abs);
-      const fracPart = abs - intPart;
-      const num128 = Math.round(fracPart * 128);
-      if (num128 === 0) return `${sign}${intPart}"`;
-      if (num128 === 128) return `${sign}${intPart + 1}"`;
-      const g = gcd(num128, 128);
-      const num = num128 / g;
-      const den = 128 / g;
-      return intPart === 0 ? `${sign}${num}/${den}"` : `${sign}${intPart} ${num}/${den}"`;
-    }
-
-    function svgExampleDataUri(modeKey) {
-      const diagrams = {
-        mm_pol: `
-          <rect x="28" y="18" width="384" height="96" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
-          <rect x="145" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="220" y="60" text-anchor="middle" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="15" font-weight="800">25,4 mm</text>
-          <text x="220" y="94" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Correto</text>
-        `,
-        frac_mm: `
-          <rect x="28" y="18" width="384" height="96" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
-          <rect x="52" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
-          <text x="127" y="60" text-anchor="middle" fill="#fca5a5" font-family="system-ui,sans-serif" font-size="15" font-weight="800">11/4"</text>
-          <text x="127" y="94" text-anchor="middle" fill="#ef4444" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Errado</text>
-          <rect x="238" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="313" y="60" text-anchor="middle" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="15" font-weight="800">1 1/4"</text>
-          <text x="313" y="94" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Correto</text>
-        `,
-        mil_frac: `
-          <rect x="28" y="18" width="384" height="96" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
-          <rect x="145" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="220" y="60" text-anchor="middle" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="15" font-weight="800">0.6250"</text>
-          <text x="220" y="94" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Correto</text>
-        `,
-        paq_frac: `
-          <rect x="28" y="22" width="384" height="90" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
-          <line x1="52" y1="54" x2="388" y2="54" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="52" y1="38" x2="52" y2="54" stroke="#f8fafc" stroke-width="2"/>
-          <line x1="120" y1="42" x2="120" y2="54" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="188" y1="38" x2="188" y2="54" stroke="#f59e0b" stroke-width="3"/>
-          <line x1="256" y1="42" x2="256" y2="54" stroke="#94a3b8" stroke-width="2"/>
-          <text x="52" y="76" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Fixa: 1 3/16"</text>
-          <text x="188" y="76" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Nônio: 5/128"</text>
-          <text x="52" y="100" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Frações pares simplificam automaticamente no resultado</text>
-        `,
-        paq_mil: `
-          <rect x="28" y="22" width="384" height="90" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
-          <line x1="52" y1="54" x2="388" y2="54" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="76" y1="38" x2="76" y2="54" stroke="#f59e0b" stroke-width="3"/>
-          <line x1="148" y1="42" x2="148" y2="54" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="220" y1="38" x2="220" y2="54" stroke="#f8fafc" stroke-width="2"/>
-          <text x="52" y="76" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Fixa: 7/3 (inteira/traços)</text>
-          <text x="242" y="76" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Nônio: traço</text>
-          <text x="52" y="100" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Cada traço da escala fixa vale 0.025" e o nônio 0.001"</text>
-        `
       };
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 132"><rect width="440" height="132" fill="#0f172a"/>${diagrams[modeKey] || diagrams.mm_pol}</svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
 
-    const MODES = {
-      mm_pol: {
-        title: 'Milimetro → Polegada',
-        rule: 'Milímetros: use vírgula ( , ) para casas decimais.\nO ponto ( . ) é bloqueado neste modo para evitar erro de digitação.',
-        allowDot: false,
-        allowComma: true,
-        fields: [{ id: 'f1', label: 'Milímetros', unit: ' mm' }],
-        calc: (v) => {
-          const mm = Number(String(v.f1 || '0').replace(',', '.'));
-          if (Number.isNaN(mm)) return [];
-          const pol = mm / 25.4;
-          return [
-            { label: 'Polegada Milesimal', val: `${pol.toFixed(4)}"` },
-            { label: 'Resultado Polegada Fração', val: toFraction128(pol) }
-          ];
+      /* ================= STATE ================= */
+      let currentMode = "mm_in";
+      let activeField = "A"; // 'A' or 'B'
+      let valA = "";
+      let valB = "";
+      let calcExpr = "";
+      let calcDisplay = "0";
+      let calcJustEvaluated = false;
+      let isDeg = true;
+
+      let histories = {};
+      try {
+        const saved = localStorage.getItem("cim_histories_v1");
+        if (saved) histories = JSON.parse(saved) || {};
+      } catch (e) {
+        histories = {};
+      }
+
+      /* Simulator state */
+      let simFracSteps = 157; // 0..256 (1/128" steps => 1 3/16 + 5/128 = 157/128)
+      let simMilSteps = 87;   // 0..1000 (0.001" steps => 3*0.025 + 0.012 = 0.087")
+      let isDraggingSim = false;
+
+      /* ================= DOM REFS ================= */
+      const el = (id) => document.getElementById(id);
+
+      const modeTitle = el("modeTitle");
+      const infoBtn = el("infoBtn");
+      const convPanel = el("convPanel");
+      const calcPanel = el("calcPanel");
+      const inputRow = el("inputRow");
+      const fieldA = el("fieldA");
+      const fieldB = el("fieldB");
+      const labelA = el("labelA");
+      const labelB = el("labelB");
+      const valAEl = el("valA");
+      const valBEl = el("valB");
+      const resultBanner = el("resultBanner");
+      const resultMain = el("resultMain");
+      const resultSub = el("resultSub");
+      const calcExprEl = el("calcExpr");
+      const calcDisplayEl = el("calcDisplay");
+      const historyTitle = el("historyTitle");
+      const historyList = el("historyList");
+      const clearHistoryBtn = el("clearHistoryBtn");
+
+      const convKeypad = el("convKeypad");
+      const basicKeypad = el("basicKeypad");
+      const sciKeypad = el("sciKeypad");
+      const keyDot = el("keyDot");
+      const keyComma = el("keyComma");
+      const keySpace = el("keySpace");
+      const degRadBtn = el("degRadBtn");
+
+      const drawer = el("drawer");
+      const backdrop = el("backdrop");
+      const openMenuBtn = el("openMenuBtn");
+      const closeMenuBtn = el("closeMenuBtn");
+      const installBtn = el("installBtn");
+
+      const infoModal = el("infoModal");
+      const modalTitle = el("modalTitle");
+      const modalRule = el("modalRule");
+      const closeModalBtn = el("closeModalBtn");
+      const simContainer = el("simContainer");
+      const caliperSvg = el("caliperSvg");
+      const simSlider = el("simSlider");
+      const simMinus = el("simMinus");
+      const simPlus = el("simPlus");
+      const roFixedVal = el("roFixedVal");
+      const roVernierVal = el("roVernierVal");
+      const simSummary = el("simSummary");
+      const useSimBtn = el("useSimBtn");
+
+      /* ================= MATH HELPERS ================= */
+      function gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
         }
-      },
-      frac_mm: {
-        title: 'Polegada Fração → Milimetro',
-        rule: 'Use espaço para separar a Polegada inteira da Fração',
-        allowDot: true,
-        allowComma: true,
-        fields: [{ id: 'f1', label: 'Fração de Polegada', unit: '"' }],
-        calc: (v) => {
-          const pol = parseFractionStr(v.f1);
-          const mm = pol * 25.4;
-          return [
-            { label: 'Polegada Milesimal', val: `${pol.toFixed(4)}"` },
-            { label: 'Resultado Milimetro', val: `${mm.toFixed(3).replace('.', ',')} mm` }
-          ];
+        return a || 1;
+      }
+
+      function formatFraction(num, den) {
+        if (den === 0) return "0";
+        if (num === 0) return "0\"";
+        const sign = num < 0 ? "-" : "";
+        let n = Math.abs(Math.round(num));
+        const d = Math.abs(Math.round(den));
+        const whole = Math.floor(n / d);
+        let rem = n % d;
+        if (rem === 0) return `${sign}${whole}"`;
+        const g = gcd(rem, d);
+        rem /= g;
+        const sd = d / g;
+        if (whole > 0) return `${sign}${whole} ${rem}/${sd}"`;
+        return `${sign}${rem}/${sd}"`;
+      }
+
+      function parseFractionInput(str) {
+        const clean = str.trim();
+        if (!clean) return NaN;
+        if (clean.includes(" ")) {
+          const parts = clean.split(/\s+/);
+          if (parts.length !== 2) return NaN;
+          const whole = Number(parts[0]);
+          const fracParts = parts[1].split("/");
+          if (fracParts.length !== 2) return NaN;
+          const n = Number(fracParts[0]);
+          const d = Number(fracParts[1]);
+          if (!isFinite(whole) || !isFinite(n) || !isFinite(d) || d === 0) return NaN;
+          return whole + (whole < 0 ? -1 : 1) * (n / d);
         }
-      },
-      mil_frac: {
-        title: 'Milesimal → Polegada Fração',
-        rule: 'Milesimal: use ponto ( . ) para casas decimais.\nA vírgula ( , ) é bloqueada neste modo.',
-        allowDot: true,
-        allowComma: false,
-        fields: [{ id: 'f1', label: 'Polegada Milesimal', unit: '"' }],
-        calc: (v) => {
-          const pol = Number(v.f1 || '0');
-          if (Number.isNaN(pol)) return [];
-          const mm = pol * 25.4;
-          return [
-            { label: 'Resultado Polegada Fração', val: toFraction128(pol) },
-            { label: 'Resultado Milimetro', val: `${mm.toFixed(3).replace('.', ',')} mm` }
-          ];
+        if (clean.includes("/")) {
+          const fp = clean.split("/");
+          if (fp.length !== 2) return NaN;
+          const n = Number(fp[0]);
+          const d = Number(fp[1]);
+          if (!isFinite(n) || !isFinite(d) || d === 0) return NaN;
+          return n / d;
         }
-      },
-      paq_frac: {
-        title: 'Paquimetro Polegada Fração',
-        rule: 'Escala Fixa (16 avos) + Nônio (128 avos).\nFrações pares simplificam automaticamente no resultado final.',
-        allowDot: true,
-        allowComma: true,
-        fields: [
-          { id: 'f1', label: 'Escala Fixa (ex: 1 3/16)', unit: '"' },
-          { id: 'f2', label: 'Nônio (ex: 2/128)', unit: '"' }
-        ],
-        calc: (v) => {
-          const totalPol = parseFractionStr(v.f1) + parseFractionStr(v.f2);
-          const mm = totalPol * 25.4;
-          return [
-            { label: 'Resultado Polegada Fração', val: toFraction128(totalPol) },
-            { label: 'Resultado Milimetro', val: `${mm.toFixed(2).replace('.', ',')}mm` }
-          ];
-        }
-      },
-      paq_mil: {
-        title: 'Paquimetro Milesimal',
-        rule: 'Escala Fixa: use ( / ) para inteira/traços (ex: 7/3).\nNônio: número do traço que coincidir.',
-        allowDot: true,
-        allowComma: false,
-        fields: [
-          { id: 'f1', label: 'Escala Fixa (traços)', unit: '' },
-          { id: 'f2', label: 'Nônio (traços)', unit: '' }
-        ],
-        calc: (v) => {
-          const raw = String(v.f1 || '').trim();
-          let fixa = 0;
-          if (raw.includes('/')) {
-            const [p, t] = raw.split('/').map(Number);
-            fixa = (p || 0) + (t || 0) * 0.025;
-          } else {
-            fixa = (Number(raw) || 0) * 0.025;
+        const v = Number(clean);
+        return isFinite(v) ? v : NaN;
+      }
+
+      function saveHistory(mode, inputText, outputText) {
+        if (!histories[mode]) histories[mode] = [];
+        histories[mode].unshift({ in: inputText, out: outputText });
+        if (histories[mode].length > 30) histories[mode].length = 30;
+        try {
+          localStorage.setItem("cim_histories_v1", JSON.stringify(histories));
+        } catch (e) {}
+        renderHistory();
+      }
+
+      /* ================= SAFE MATH EVALUATOR (NO eval/new Function) ================= */
+      function evalMathExpression(expr, useDeg) {
+        const s = expr
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/−/g, "-")
+          .replace(/π/g, "pi");
+
+        // Tokenize
+        const tokens = [];
+        let i = 0;
+        while (i < s.length) {
+          const ch = s[i];
+          if (/\s/.test(ch)) { i++; continue; }
+          if (/[0-9.]/.test(ch)) {
+            let num = "";
+            while (i < s.length && /[0-9.]/.test(s[i])) num += s[i++];
+            const val = parseFloat(num);
+            if (!isFinite(val)) throw new Error("Número inválido");
+            tokens.push({ type: "num", value: val });
+            continue;
           }
-          const nonio = (Number(v.f2) || 0) * 0.001;
-          const totalPol = fixa + nonio;
-          const mm = totalPol * 25.4;
-          return [
-            { label: 'Resultado Milesimal', val: `${totalPol.toFixed(4)}"` },
-            { label: 'Resultado Milimetro', val: `${mm.toFixed(2).replace('.', ',')}mm` }
-          ];
-        }
-      }
-    };
-
-    let currentMode = 'mm_pol';
-    let activeFieldId = 'f1';
-    let values = {};
-    let lastResults = [];
-    let historiesByMode = {};
-    let fieldValuesByMode = {};
-
-    const drawer = document.getElementById('drawer');
-    const backdrop = document.getElementById('backdrop');
-    const infoBackdrop = document.getElementById('infoBackdrop');
-    const infoModalTitle = document.getElementById('infoModalTitle');
-    const infoModalRule = document.getElementById('infoModalRule');
-    const infoExampleImg = document.getElementById('infoExampleImg');
-    const noticeBox = document.getElementById('noticeBox');
-
-    function setNotice(msg, isError = false) {
-      noticeBox.textContent = msg;
-      noticeBox.className = isError ? 'notice visible error' : 'notice visible';
-    }
-
-    function openDrawer() {
-      closeInfoModal();
-      drawer.classList.add('open');
-      backdrop.classList.add('open');
-    }
-    function closeDrawer() {
-      drawer.classList.remove('open');
-      backdrop.classList.remove('open');
-    }
-
-    function openInfoModal() {
-      closeDrawer();
-      const mode = MODES[currentMode];
-      infoModalTitle.textContent = `Informações · ${mode.title}`;
-      infoModalRule.textContent = mode.rule;
-      infoBackdrop.classList.toggle('paq-frac-top', currentMode === 'paq_frac');
-      document.getElementById('paquiExampleValues').hidden = currentMode !== 'paq_frac';
-      infoExampleImg.src = svgExampleDataUri(currentMode);
-      infoExampleImg.classList.toggle('compact-paq-frac', currentMode === 'paq_frac');
-      infoExampleImg.alt = `Exemplo visual de ${mode.title}`;
-      infoBackdrop.classList.add('open');
-      infoBackdrop.setAttribute('aria-hidden', 'false');
-    }
-    function closeInfoModal() {
-      infoBackdrop.classList.remove('open');
-      infoBackdrop.setAttribute('aria-hidden', 'true');
-    }
-
-    document.getElementById('openDrawer').onclick = openDrawer;
-    document.getElementById('closeDrawer').onclick = closeDrawer;
-    backdrop.onclick = closeDrawer;
-    document.getElementById('openInfoModal').onclick = openInfoModal;
-    document.getElementById('closeInfoModal').onclick = closeInfoModal;
-    infoBackdrop.onclick = (e) => {
-      if (e.target === infoBackdrop) closeInfoModal();
-    };
-
-    function updateFieldDisplay(fieldId) {
-      const txtEl = document.getElementById('txt_' + fieldId);
-      const wrapEl = document.getElementById('inp_' + fieldId);
-      if (txtEl) txtEl.textContent = values[fieldId] || '';
-      if (wrapEl) wrapEl.scrollLeft = wrapEl.scrollWidth;
-    }
-
-    function renderMode(modeKey) {
-      fieldValuesByMode[currentMode] = { ...values };
-      currentMode = modeKey;
-      const mode = MODES[modeKey];
-      document.getElementById('modeTitle').textContent = mode.title;
-      noticeBox.className = 'notice';
-      document.querySelectorAll('.nav-item').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.mode === modeKey);
-      });
-
-      values = { ...(fieldValuesByMode[modeKey] || {}) };
-      mode.fields.forEach((f) => { if (!(f.id in values)) values[f.id] = ''; });
-      activeFieldId = mode.fields[0].id;
-
-      const area = document.getElementById('inputsArea');
-      area.innerHTML = '';
-      mode.fields.forEach((f, idx) => {
-        const wrap = document.createElement('div');
-        wrap.style.marginBottom = idx < mode.fields.length - 1 ? '8px' : '0';
-
-        const lbl = document.createElement('label');
-        lbl.textContent = f.label;
-
-        const fieldBox = document.createElement('div');
-        fieldBox.className = 'field-display' + (f.id === activeFieldId ? ' active-field' : '');
-        fieldBox.id = 'inp_' + f.id;
-
-        const txtSpan = document.createElement('span');
-        txtSpan.className = 'field-text';
-        txtSpan.id = 'txt_' + f.id;
-        txtSpan.textContent = values[f.id];
-
-        const cursorSpan = document.createElement('span');
-        cursorSpan.className = 'cursor-bar';
-
-        fieldBox.appendChild(txtSpan);
-        fieldBox.appendChild(cursorSpan);
-
-        if (f.unit) {
-          const unitSpan = document.createElement('span');
-          unitSpan.className = 'unit-suffix';
-          unitSpan.textContent = f.unit;
-          fieldBox.appendChild(unitSpan);
+          if (/[a-zA-Z]/.test(ch)) {
+            let id = "";
+            while (i < s.length && /[a-zA-Z]/.test(s[i])) id += s[i++];
+            const lower = id.toLowerCase();
+            if (lower === "pi") {
+              tokens.push({ type: "num", value: Math.PI });
+            } else if (["sin", "cos", "tan", "sqrt", "log", "ln"].includes(lower)) {
+              tokens.push({ type: "fn", value: lower });
+            } else {
+              throw new Error("Função inválida");
+            }
+            continue;
+          }
+          if ("+-*/^()%".includes(ch)) {
+            tokens.push({ type: "op", value: ch });
+            i++;
+            continue;
+          }
+          throw new Error("Caractere inválido");
         }
 
-        fieldBox.onclick = () => {
-          activeFieldId = f.id;
-          document.querySelectorAll('.field-display').forEach((el) => el.classList.remove('active-field'));
-          fieldBox.classList.add('active-field');
-        };
+        // Recursive descent parser
+        let pos = 0;
+        const peek = () => tokens[pos];
+        const next = () => tokens[pos++];
 
-        wrap.appendChild(lbl);
-        wrap.appendChild(fieldBox);
-        area.appendChild(wrap);
+        function parseExpr() {
+          let left = parseTerm();
+          while (peek() && peek().type === "op" && (peek().value === "+" || peek().value === "-")) {
+            const op = next().value;
+            const right = parseTerm();
+            left = op === "+" ? left + right : left - right;
+          }
+          return left;
+        }
+
+        function parseTerm() {
+          let left = parsePower();
+          while (peek() && peek().type === "op" && (peek().value === "*" || peek().value === "/")) {
+            const op = next().value;
+            const right = parsePower();
+            if (op === "/") {
+              if (right === 0) throw new Error("Divisão por zero");
+              left /= right;
+            } else {
+              left *= right;
+            }
+          }
+          return left;
+        }
+
+        function parsePower() {
+          let base = parseUnary();
+          if (peek() && peek().type === "op" && peek().value === "^") {
+            next();
+            const exp = parsePower();
+            base = Math.pow(base, exp);
+          }
+          return base;
+        }
+
+        function parseUnary() {
+          if (peek() && peek().type === "op" && (peek().value === "+" || peek().value === "-")) {
+            const op = next().value;
+            const val = parseUnary();
+            return op === "-" ? -val : val;
+          }
+          return parsePrimary();
+        }
+
+        function parsePrimary() {
+          const tok = peek();
+          if (!tok) throw new Error("Expressão incompleta");
+          let val;
+          if (tok.type === "num") {
+            next();
+            val = tok.value;
+          } else if (tok.type === "fn") {
+            const fn = next().value;
+            if (!peek() || peek().value !== "(") throw new Error("Falta (");
+            next();
+            const arg = parseExpr();
+            if (peek() && peek().value === ")") next();
+            const rad = useDeg ? (arg * Math.PI) / 180 : arg;
+            if (fn === "sin") val = Math.sin(rad);
+            else if (fn === "cos") val = Math.cos(rad);
+            else if (fn === "tan") val = Math.tan(rad);
+            else if (fn === "sqrt") {
+              if (arg < 0) throw new Error("Raiz negativa");
+              val = Math.sqrt(arg);
+            } else if (fn === "log") {
+              if (arg <= 0) throw new Error("Log inválido");
+              val = Math.log10(arg);
+            } else if (fn === "ln") {
+              if (arg <= 0) throw new Error("Ln inválido");
+              val = Math.log(arg);
+            }
+          } else if (tok.type === "op" && tok.value === "(") {
+            next();
+            val = parseExpr();
+            if (peek() && peek().value === ")") next();
+          } else {
+            throw new Error("Erro de sintaxe");
+          }
+          if (peek() && peek().type === "op" && peek().value === "%") {
+            next();
+            val = val / 100;
+          }
+          return val;
+        }
+
+        const result = parseExpr();
+        if (pos < tokens.length) throw new Error("Erro de sintaxe");
+        if (!isFinite(result)) throw new Error("Erro matemático");
+        return Math.round(result * 1e10) / 1e10;
+      }
+
+      /* ================= RENDERING ================= */
+      function renderMode() {
+        const m = MODES[currentMode];
+        modeTitle.textContent = m.title;
+
+        // Update nav active states
+        document.querySelectorAll(".nav-item, .nav-direct").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === currentMode);
+        });
+
+        const isCalc = m.type === "calc_basic" || m.type === "calc_sci";
+        infoBtn.classList.toggle("hidden", isCalc);
+        convPanel.classList.toggle("hidden", isCalc);
+        convKeypad.classList.toggle("hidden", isCalc);
+        calcPanel.classList.toggle("hidden", !isCalc);
+        basicKeypad.classList.toggle("hidden", m.type !== "calc_basic");
+        sciKeypad.classList.toggle("hidden", m.type !== "calc_sci");
+
+        historyTitle.textContent = isCalc ? "Histórico de Cálculos" : "Histórico de Medições";
+
+        if (!isCalc) {
+          inputRow.classList.toggle("two-cols", m.dual);
+          fieldB.classList.toggle("hidden", !m.dual);
+          labelA.innerHTML = `<span>${m.labelA}</span>`;
+          labelA.className = m.dual ? "field-label amber" : "field-label";
+          if (m.dual) {
+            labelB.innerHTML = `<span>${m.labelB}</span>`;
+          }
+          if (!m.dual) activeField = "A";
+          updateFieldHighlights();
+          updateFieldTexts();
+
+          // Key disables
+          keyDot.classList.toggle("disabled", !m.allowDot);
+          keyComma.classList.toggle("disabled", !m.allowComma);
+          keySpace.classList.toggle("disabled", !m.allowSpace);
+          document.querySelector('[data-key="/"]').classList.toggle("disabled", !m.allowSlash);
+        } else {
+          calcExprEl.textContent = calcExpr;
+          calcDisplayEl.textContent = calcDisplay;
+        }
+
+        renderHistory();
+      }
+
+      function updateFieldHighlights() {
+        fieldA.classList.toggle("active", activeField === "A");
+        fieldB.classList.toggle("active-green", activeField === "B");
+      }
+
+      function updateFieldTexts() {
+        if (valA) {
+          valAEl.textContent = valA;
+          valAEl.classList.remove("placeholder");
+        } else {
+          valAEl.textContent = "0";
+          valAEl.classList.add("placeholder");
+        }
+        if (valB) {
+          valBEl.textContent = valB;
+          valBEl.classList.remove("placeholder");
+        } else {
+          valBEl.textContent = "0";
+          valBEl.classList.add("placeholder");
+        }
+      }
+
+      function renderHistory() {
+        const list = histories[currentMode] || [];
+        historyList.innerHTML = "";
+        if (list.length === 0) {
+          historyList.innerHTML = `<div class="history-empty">Nenhum registro neste modo ainda.</div>`;
+          return;
+        }
+        list.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+          row.innerHTML = `<span class="history-in">${item.in}</span><span class="history-out">${item.out}</span>`;
+          row.addEventListener("click", () => {
+            const m = MODES[currentMode];
+            if (m.type === "conv" && !m.dual) {
+              valA = item.in.replace(/[^\d.,/\s-]/g, "").trim();
+              updateFieldTexts();
+            }
+          });
+          historyList.appendChild(row);
+        });
+      }
+
+      /* ================= CONVERSION EXECUTION ================= */
+      function showResult(main, sub, isError) {
+        resultBanner.classList.remove("hidden");
+        if (isError) {
+          resultMain.className = "result-error";
+          resultMain.textContent = main;
+          resultSub.textContent = sub || "";
+        } else {
+          resultMain.className = "result-main";
+          resultMain.textContent = main;
+          resultSub.textContent = sub || "";
+        }
+      }
+
+      function executeConversion() {
+        const m = MODES[currentMode];
+        if (currentMode === "mm_in") {
+          const mm = parseFloat((valA || "0").replace(",", "."));
+          if (!isFinite(mm)) return showResult("Valor inválido", "", true);
+          const inches = mm / 25.4;
+          const n128 = Math.round(inches * 128);
+          const frac = formatFraction(n128, 128);
+          const main = `${inches.toFixed(4)}"`;
+          const sub = `Fração aprox.: ${frac}`;
+          showResult(main, sub, false);
+          saveHistory(currentMode, `${mm} mm`, `${main} (${frac})`);
+        } else if (currentMode === "frac_mm") {
+          const inches = parseFractionInput(valA);
+          if (!isFinite(inches)) return showResult("Use ex: 1 3/8 ou 3/16", "", true);
+          const mm = inches * 25.4;
+          const main = `${mm.toFixed(2).replace(".", ",")} mm`;
+          const sub = `${inches.toFixed(4)}"`;
+          showResult(main, sub, false);
+          saveHistory(currentMode, `${valA}"`, main);
+        } else if (currentMode === "mil_frac") {
+          const inches = parseFloat(valA || "0");
+          if (!isFinite(inches)) return showResult("Use ponto (ex: 0.375)", "", true);
+          const n128 = Math.round(inches * 128);
+          const frac = formatFraction(n128, 128);
+          const mm = inches * 25.4;
+          const main = frac;
+          const sub = `${mm.toFixed(2).replace(".", ",")} mm`;
+          showResult(main, sub, false);
+          saveHistory(currentMode, `${valA}"`, `${frac} (${sub})`);
+        } else if (currentMode === "paq_frac") {
+          const fixedVal = parseFractionInput(valA || "0");
+          if (!isFinite(fixedVal)) return showResult("Escala Fixa inválida", "Ex: 1 3/16", true);
+          const vernierRaw = (valB || "0").trim();
+          let vNum = 0;
+          if (vernierRaw.includes("/")) {
+            const p = vernierRaw.split("/");
+            vNum = Number(p[0]);
+          } else {
+            vNum = Number(vernierRaw);
+          }
+          if (!isFinite(vNum)) return showResult("Nônio inválido", "Ex: 5 ou 5/128", true);
+          const totalIn = fixedVal + vNum / 128;
+          const n128 = Math.round(totalIn * 128);
+          const frac = formatFraction(n128, 128);
+          const mm = totalIn * 25.4;
+          showResult(frac, `${totalIn.toFixed(4)}" • ${mm.toFixed(2).replace(".", ",")} mm`, false);
+          saveHistory(currentMode, `${valA || "0"} + ${vNum}/128`, `${frac} (${mm.toFixed(2).replace(".", ",")} mm)`);
+        } else if (currentMode === "paq_mil") {
+          const rawA = (valA || "0").trim();
+          let wholeIn = 0;
+          let ticks = 0;
+          if (rawA.includes("/")) {
+            const parts = rawA.split("/");
+            wholeIn = Number(parts[0] || 0);
+            ticks = Number(parts[1] || 0);
+          } else {
+            ticks = Number(rawA);
+          }
+          const vernier = Number(valB || 0);
+          if (!isFinite(wholeIn) || !isFinite(ticks) || !isFinite(vernier)) {
+            return showResult("Entrada inválida", "Ex: Fixa 1/3 | Nônio 12", true);
+          }
+          const totalIn = wholeIn + ticks * 0.025 + vernier * 0.001;
+          const mm = totalIn * 25.4;
+          const main = `${totalIn.toFixed(4)}"`;
+          const sub = `${mm.toFixed(2).replace(".", ",")} mm`;
+          showResult(main, sub, false);
+          saveHistory(currentMode, `${rawA} + ${vernier}`, `${main} (${sub})`);
+        }
+      }
+
+      /* ================= KEYPAD HANDLERS ================= */
+      function handleConvKey(k) {
+        const m = MODES[currentMode];
+        if (k === "C") {
+          valA = "";
+          valB = "";
+          resultBanner.classList.add("hidden");
+          updateFieldTexts();
+          return;
+        }
+        if (k === "BACK") {
+          if (activeField === "A") valA = valA.slice(0, -1);
+          else valB = valB.slice(0, -1);
+          updateFieldTexts();
+          return;
+        }
+        if (k === "=") {
+          executeConversion();
+          return;
+        }
+        if (k === "." && !m.allowDot) return;
+        if (k === "," && !m.allowComma) return;
+        if (k === "/" && !m.allowSlash) return;
+        if (k === " " && !m.allowSpace) return;
+
+        if (activeField === "A") {
+          if (valA.length < 16) valA += k;
+        } else {
+          if (valB.length < 12) valB += k;
+        }
+        updateFieldTexts();
+      }
+
+      function handleCalcKey(k) {
+        if (k === "DEGRAD") {
+          isDeg = !isDeg;
+          degRadBtn.textContent = isDeg ? "DEG" : "RAD";
+          degRadBtn.classList.toggle("deg-active", isDeg);
+          return;
+        }
+        if (k === "C") {
+          calcExpr = "";
+          calcDisplay = "0";
+          calcJustEvaluated = false;
+          calcExprEl.textContent = "";
+          calcDisplayEl.textContent = "0";
+          return;
+        }
+        if (k === "BACK") {
+          if (calcJustEvaluated) {
+            calcExpr = "";
+            calcDisplay = "0";
+            calcJustEvaluated = false;
+          } else {
+            calcExpr = calcExpr.slice(0, -1);
+            calcDisplay = calcExpr || "0";
+          }
+          calcDisplayEl.textContent = calcDisplay;
+          return;
+        }
+        if (k === "=") {
+          if (!calcExpr) return;
+          try {
+            const res = evalMathExpression(calcExpr, isDeg);
+            const resStr = String(res);
+            saveHistory(currentMode, calcExpr, resStr);
+            calcExprEl.textContent = `${calcExpr} =`;
+            calcDisplay = resStr;
+            calcExpr = resStr;
+            calcJustEvaluated = true;
+          } catch (err) {
+            calcDisplay = "Erro";
+            calcJustEvaluated = true;
+          }
+          calcDisplayEl.textContent = calcDisplay;
+          return;
+        }
+        if (calcJustEvaluated && /[0-9.(]|sin|cos|tan|sqrt|log|ln|pi/.test(k)) {
+          calcExpr = "";
+          calcExprEl.textContent = "";
+        }
+        calcJustEvaluated = false;
+        calcExpr += k === "pi" ? "π" : k;
+        calcDisplay = calcExpr;
+        calcDisplayEl.textContent = calcDisplay;
+      }
+
+      /* ================= INTERACTIVE CALIPER SIMULATOR ================= */
+      function renderCaliperSim() {
+        const isFrac = currentMode === "paq_frac";
+        simSlider.min = 0;
+        simSlider.max = isFrac ? 256 : 1000;
+        simSlider.value = isFrac ? simFracSteps : simMilSteps;
+
+        const W = 460;
+        const leftX = 36;
+        const rightX = 434;
+        const span = rightX - leftX;
+
+        if (isFrac) {
+          const steps = simFracSteps;
+          const fixed16 = Math.floor(steps / 8); // 0..32
+          const vernier = steps % 8;             // 0..7
+          const wholeIn = Math.floor(fixed16 / 16);
+          const rem16 = fixed16 % 16;
+
+          const fixedLabel = fixed16 === 0
+            ? '0"'
+            : (wholeIn > 0
+                ? (rem16 === 0 ? `${wholeIn}"` : `${wholeIn} ${rem16}/16"`)
+                : `${rem16}/16"`);
+          const vernierLabel = vernier === 0 ? "0/128" : `${vernier}/128`;
+          const totalFrac = formatFraction(steps, 128);
+          const totalIn = steps / 128;
+          const totalMm = totalIn * 25.4;
+
+          roFixedVal.textContent = fixedLabel;
+          roVernierVal.textContent = vernierLabel;
+          simSummary.innerHTML =
+            `<span style="color:#f59e0b">${fixedLabel}</span> + ` +
+            `<span style="color:#4ade80">${vernierLabel}"</span> = ` +
+            `${totalFrac} (${totalMm.toFixed(2).replace(".", ",")} mm)`;
+
+          const pxPerIn = span / 2.2;
+          const zeroX = leftX + (steps / 128) * pxPerIn;
+          const fixedTickX = leftX + (fixed16 / 16) * pxPerIn;
+
+          let svg = `
+            <rect x="14" y="42" width="432" height="44" rx="6" fill="#1b2742" stroke="#334155" stroke-width="1.5"/>
+            <path d="M14 42 L24 14 L34 14 L34 86 L24 114 L14 86 Z" fill="#243356" stroke="#475569" stroke-width="1.2"/>
+          `;
+
+          // Fixed scale ticks (0..2" in 1/16")
+          for (let i = 0; i <= 32; i++) {
+            const x = leftX + (i / 16) * pxPerIn;
+            const isInch = i % 16 === 0;
+            const isHalf = i % 8 === 0 && !isInch;
+            const isQuarter = i % 4 === 0 && !isInch && !isHalf;
+            const h = isInch ? 22 : isHalf ? 16 : isQuarter ? 12 : 8;
+            const isSelected = i === fixed16;
+            const stroke = isSelected ? "#f59e0b" : "#cbd5e1";
+            const sw = isSelected ? 2.8 : isInch ? 1.8 : 1;
+            svg += `<line x1="${x.toFixed(1)}" y1="${86 - h}" x2="${x.toFixed(1)}" y2="86" stroke="${stroke}" stroke-width="${sw}"/>`;
+            if (isInch) {
+              svg += `<text x="${x.toFixed(1)}" y="59" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">${i / 16}"</text>`;
+            }
+          }
+
+          // Sliding Vernier body (0..8)
+          const vWidth = (7 / 16) * pxPerIn + 28;
+          const vStart = zeroX - 14;
+          svg += `
+            <g>
+              <rect x="${vStart.toFixed(1)}" y="87" width="${vWidth.toFixed(1)}" height="38" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+          `;
+          for (let k = 0; k <= 8; k++) {
+            const vx = zeroX + k * (pxPerIn / 16) * (7 / 8);
+            const isMatch = (vernier === 0 && k === 0) || (k === vernier);
+            const stroke = isMatch ? "#4ade80" : "#94a3b8";
+            const sw = isMatch ? 2.8 : 1.2;
+            svg += `<line x1="${vx.toFixed(1)}" y1="87" x2="${vx.toFixed(1)}" y2="103" stroke="${stroke}" stroke-width="${sw}"/>`;
+            if (k === 0 || k === 4 || k === 8 || isMatch) {
+              svg += `<text x="${vx.toFixed(1)}" y="117" text-anchor="middle" fill="${isMatch ? '#4ade80' : '#cbd5e1'}" font-size="10" font-weight="700">${k}</text>`;
+            }
+          }
+          svg += `</g>`;
+
+          // Callout: Fixed scale (Amber)
+          const labelFixX = Math.max(82, Math.min(350, fixedTickX));
+          svg += `
+            <line x1="${fixedTickX.toFixed(1)}" y1="30" x2="${fixedTickX.toFixed(1)}" y2="62" stroke="#f59e0b" stroke-dasharray="3,2" stroke-width="1.5"/>
+            <rect x="${(labelFixX - 68).toFixed(1)}" y="8" width="136" height="22" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+            <text x="${labelFixX.toFixed(1)}" y="23" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">ESCALA FIXA: ${fixedLabel}</text>
+          `;
+
+          // Callout: Vernier match (Green)
+          const matchX = zeroX + vernier * (pxPerIn / 16) * (7 / 8);
+          const labelVerX = Math.max(82, Math.min(355, matchX));
+          svg += `
+            <line x1="${matchX.toFixed(1)}" y1="125" x2="${matchX.toFixed(1)}" y2="146" stroke="#4ade80" stroke-dasharray="3,2" stroke-width="1.5"/>
+            <rect x="${(labelVerX - 68).toFixed(1)}" y="146" width="136" height="22" rx="5" fill="#0f172a" stroke="#4ade80" stroke-width="1.4"/>
+            <text x="${labelVerX.toFixed(1)}" y="161" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700">NÔNIO: ${vernierLabel}"</text>
+          `;
+
+          caliperSvg.innerHTML = svg;
+        } else {
+          // Milesimal simulator (0.000" to 1.000")
+          const steps = simMilSteps;
+          const fixedTicks = Math.floor(steps / 25); // 0..40
+          const vernier = steps % 25;                // 0..24
+          const fixedIn = fixedTicks * 0.025;
+          const totalIn = steps * 0.001;
+          const totalMm = totalIn * 25.4;
+
+          const fixedLabel = `${fixedTicks} (${fixedIn.toFixed(3)}")`;
+          const vernierLabel = `${vernier} (.${String(vernier).padStart(3, "0")}")`;
+
+          roFixedVal.textContent = `${fixedTicks}`;
+          roVernierVal.textContent = `${vernier}`;
+          simSummary.innerHTML =
+            `<span style="color:#f59e0b">${fixedIn.toFixed(3)}"</span> + ` +
+            `<span style="color:#4ade80">.${String(vernier).padStart(3, "0")}"</span> = ` +
+            `${totalIn.toFixed(4)}" (${totalMm.toFixed(2).replace(".", ",")} mm)`;
+
+          const pxPerIn = span / 1.15;
+          const zeroX = leftX + totalIn * pxPerIn;
+          const fixedTickX = leftX + fixedIn * pxPerIn;
+
+          let svg = `
+            <rect x="14" y="42" width="432" height="44" rx="6" fill="#1b2742" stroke="#334155" stroke-width="1.5"/>
+            <path d="M14 42 L24 14 L34 14 L34 86 L24 114 L14 86 Z" fill="#243356" stroke="#475569" stroke-width="1.2"/>
+          `;
+
+          for (let i = 0; i <= 40; i++) {
+            const x = leftX + i * 0.025 * pxPerIn;
+            const isMajor = i % 4 === 0;
+            const h = isMajor ? 20 : 10;
+            const isSelected = i === fixedTicks;
+            const stroke = isSelected ? "#f59e0b" : "#cbd5e1";
+            const sw = isSelected ? 2.8 : isMajor ? 1.8 : 1;
+            svg += `<line x1="${x.toFixed(1)}" y1="${86 - h}" x2="${x.toFixed(1)}" y2="86" stroke="${stroke}" stroke-width="${sw}"/>`;
+            if (isMajor) {
+              const num = i / 4;
+              svg += `<text x="${x.toFixed(1)}" y="59" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${num === 10 ? '1"' : num}</text>`;
+            }
+          }
+
+          // Sliding Vernier body (0..25)
+          const vStepPx = (pxPerIn * 0.025) * 0.55;
+          const vWidth = 25 * vStepPx + 24;
+          const vStart = Math.max(14, zeroX - 12);
+          svg += `
+            <g>
+              <rect x="${vStart.toFixed(1)}" y="87" width="${vWidth.toFixed(1)}" height="38" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+          `;
+          for (let k = 0; k <= 25; k++) {
+            const vx = zeroX + k * vStepPx;
+            if (vx > 442) continue;
+            const isMatch = k === vernier;
+            const isLbl = k === 0 || k === 5 || k === 10 || k === 15 || k === 20 || k === 25 || isMatch;
+            const stroke = isMatch ? "#4ade80" : "#94a3b8";
+            const sw = isMatch ? 2.6 : k % 5 === 0 ? 1.5 : 0.9;
+            svg += `<line x1="${vx.toFixed(1)}" y1="87" x2="${vx.toFixed(1)}" y2="${k % 5 === 0 || isMatch ? 103 : 97}" stroke="${stroke}" stroke-width="${sw}"/>`;
+            if (isLbl && (k % 5 === 0 || isMatch)) {
+              svg += `<text x="${vx.toFixed(1)}" y="117" text-anchor="middle" fill="${isMatch ? '#4ade80' : '#cbd5e1'}" font-size="9" font-weight="700">${k}</text>`;
+            }
+          }
+          svg += `</g>`;
+
+          const labelFixX = Math.max(88, Math.min(350, fixedTickX));
+          svg += `
+            <line x1="${fixedTickX.toFixed(1)}" y1="30" x2="${fixedTickX.toFixed(1)}" y2="62" stroke="#f59e0b" stroke-dasharray="3,2" stroke-width="1.5"/>
+            <rect x="${(labelFixX - 78).toFixed(1)}" y="8" width="156" height="22" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+            <text x="${labelFixX.toFixed(1)}" y="23" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">FIXA: ${fixedLabel}</text>
+          `;
+
+          const matchX = Math.min(430, zeroX + vernier * vStepPx);
+          const labelVerX = Math.max(88, Math.min(350, matchX));
+          svg += `
+            <line x1="${matchX.toFixed(1)}" y1="125" x2="${matchX.toFixed(1)}" y2="146" stroke="#4ade80" stroke-dasharray="3,2" stroke-width="1.5"/>
+            <rect x="${(labelVerX - 78).toFixed(1)}" y="146" width="156" height="22" rx="5" fill="#0f172a" stroke="#4ade80" stroke-width="1.4"/>
+            <text x="${labelVerX.toFixed(1)}" y="161" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700">NÔNIO: ${vernierLabel}</text>
+          `;
+
+          caliperSvg.innerHTML = svg;
+        }
+      }
+
+      /* ================= EVENTS ================= */
+      openMenuBtn.addEventListener("click", () => {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
       });
 
-      const dotBtn = document.getElementById('keyDot');
-      const commaBtn = document.getElementById('keyComma');
-      dotBtn.classList.toggle('disabled', !mode.allowDot);
-      commaBtn.classList.toggle('disabled', !mode.allowComma);
+      function closeMenu() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
 
-      calculate();
-      renderHistory();
-    }
+      closeMenuBtn.addEventListener("click", closeMenu);
+      backdrop.addEventListener("click", closeMenu);
 
-    function calculate() {
-      const mode = MODES[currentMode];
-      lastResults = mode.calc(values);
-      const resArea = document.getElementById('resultsArea');
-      resArea.innerHTML = '';
-      lastResults.forEach((r) => {
-        const box = document.createElement('div');
-        box.className = 'result-box';
-        box.innerHTML = `<div class="result-label">${r.label}</div><div class="result-val">${r.val}</div>`;
-        resArea.appendChild(box);
+      // Accordion toggles
+      document.querySelectorAll(".acc-header").forEach((hdr) => {
+        hdr.addEventListener("click", () => {
+          hdr.parentElement.classList.toggle("expanded");
+        });
       });
-    }
 
-    document.querySelectorAll('.nav-item').forEach((btn) => {
-      btn.onclick = () => {
-        renderMode(btn.dataset.mode);
-        closeDrawer();
-      };
-    });
-
-    function handleInputKey(key) {
-      const mode = MODES[currentMode];
-      if (!mode) return;
-
-      if (key === 'C') {
-        values[activeFieldId] = '';
-        updateFieldDisplay(activeFieldId);
-        calculate();
-        setNotice('Campo limpo.');
-        return;
-      }
-      if (key === 'BACK') {
-        values[activeFieldId] = String(values[activeFieldId] || '').slice(0, -1);
-        updateFieldDisplay(activeFieldId);
-        calculate();
-        return;
-      }
-      if (key === '=') {
-        calculate();
-        recordHistory();
-        setNotice('Calculado e salvo no histórico.');
-        return;
-      }
-      if (key === '.' && !mode.allowDot) {
-        setNotice('Neste modo, use vírgula ( , ) para milímetros.', true);
-        return;
-      }
-      if (key === ',' && !mode.allowComma) {
-        setNotice('Neste modo, use ponto ( . ) para milesimal.', true);
-        return;
-      }
-
-      values[activeFieldId] = (values[activeFieldId] || '') + key;
-      updateFieldDisplay(activeFieldId);
-      calculate();
-    }
-
-    document.getElementById('keypad').addEventListener('click', (e) => {
-      const btn = e.target.closest('.key');
-      if (!btn) return;
-      handleInputKey(btn.dataset.key);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeInfoModal();
-        closeDrawer();
-        return;
-      }
-      if (infoBackdrop.classList.contains('open')) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const key = e.key;
-      if ((key >= '0' && key <= '9') || key === '/' || key === ' ' || key === '.' || key === ',') {
-        e.preventDefault();
-        handleInputKey(key);
-      } else if (key === 'Backspace') {
-        e.preventDefault();
-        handleInputKey('BACK');
-      } else if (key.toLowerCase() === 'c') {
-        e.preventDefault();
-        handleInputKey('C');
-      } else if (key === 'Enter' || key === '=') {
-        e.preventDefault();
-        handleInputKey('=');
-      }
-    });
-
-    function getHistory() {
-      return historiesByMode[currentMode] || [];
-    }
-
-    function renderHistory() {
-      const list = document.getElementById('historyList');
-      const items = getHistory();
-      list.innerHTML = '';
-      if (items.length === 0) {
-        list.innerHTML = '<div class="history-empty">Nenhuma medição salva ainda. Pressione = para registrar.</div>';
-        return;
-      }
-      items.slice(0, 10).forEach((it) => {
-        const div = document.createElement('div');
-        div.className = 'history-item';
-        div.innerHTML = `<span><b>${it.mode}</b>: ${it.input}</span><span>${it.output}</span>`;
-        list.appendChild(div);
+      // Mode selection
+      document.querySelectorAll(".nav-item, .nav-direct").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentMode = btn.dataset.mode;
+          valA = "";
+          valB = "";
+          resultBanner.classList.add("hidden");
+          closeMenu();
+          renderMode();
+        });
       });
-    }
 
-    function recordHistory() {
-      const inputStr = Object.values(values).filter((val) => String(val || '').trim() !== '').join(' + ');
-      const outputStr = lastResults.map((r) => r.val).join(' / ');
-      if (!inputStr || !outputStr) return;
-      const modeTitle = MODES[currentMode].title;
-      const items = getHistory();
-      if (items.length > 0 && items[0].mode === modeTitle && items[0].input === inputStr && items[0].output === outputStr) {
-        return;
+      fieldA.addEventListener("click", () => {
+        activeField = "A";
+        updateFieldHighlights();
+      });
+
+      fieldB.addEventListener("click", () => {
+        activeField = "B";
+        updateFieldHighlights();
+      });
+
+      clearHistoryBtn.addEventListener("click", () => {
+        histories[currentMode] = [];
+        try { localStorage.setItem("cim_histories_v1", JSON.stringify(histories)); } catch (e) {}
+        renderHistory();
+      });
+
+      convKeypad.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-key]");
+        if (!btn) return;
+        handleConvKey(btn.dataset.key);
+      });
+
+      basicKeypad.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ckey]");
+        if (!btn) return;
+        handleCalcKey(btn.dataset.ckey);
+      });
+
+      sciKeypad.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-skey]");
+        if (!btn) return;
+        handleCalcKey(btn.dataset.skey);
+      });
+
+      // Physical keyboard support
+      window.addEventListener("keydown", (e) => {
+        if (infoModal.classList.contains("open")) {
+          if (e.key === "Escape") infoModal.classList.remove("open");
+          return;
+        }
+        const m = MODES[currentMode];
+        if (m.type === "conv") {
+          if (/[0-9.,/ ]/.test(e.key)) handleConvKey(e.key);
+          else if (e.key === "Backspace") handleConvKey("BACK");
+          else if (e.key === "Enter") handleConvKey("=");
+          else if (e.key === "Escape") handleConvKey("C");
+        } else {
+          if (/[0-9.+\-*/()^%]/.test(e.key)) handleCalcKey(e.key);
+          else if (e.key === "Backspace") handleCalcKey("BACK");
+          else if (e.key === "Enter") handleCalcKey("=");
+          else if (e.key === "Escape") handleCalcKey("C");
+        }
+      });
+
+      // Info Modal
+      infoBtn.addEventListener("click", () => {
+        const m = MODES[currentMode];
+        modalTitle.textContent = `Informações — ${m.title}`;
+        modalRule.innerHTML = m.rule || "";
+        const isPaq = currentMode === "paq_frac" || currentMode === "paq_mil";
+        simContainer.classList.toggle("hidden", !isPaq);
+        if (isPaq) renderCaliperSim();
+        infoModal.classList.add("open");
+      });
+
+      closeModalBtn.addEventListener("click", () => infoModal.classList.remove("open"));
+      infoModal.addEventListener("click", (e) => {
+        if (e.target === infoModal) infoModal.classList.remove("open");
+      });
+
+      simSlider.addEventListener("input", () => {
+        const v = Number(simSlider.value);
+        if (currentMode === "paq_frac") simFracSteps = v;
+        else simMilSteps = v;
+        renderCaliperSim();
+      });
+
+      simMinus.addEventListener("click", () => {
+        if (currentMode === "paq_frac") simFracSteps = Math.max(0, simFracSteps - 1);
+        else simMilSteps = Math.max(0, simMilSteps - 1);
+        renderCaliperSim();
+      });
+
+      simPlus.addEventListener("click", () => {
+        if (currentMode === "paq_frac") simFracSteps = Math.min(256, simFracSteps + 1);
+        else simMilSteps = Math.min(1000, simMilSteps + 1);
+        renderCaliperSim();
+      });
+
+      // Pointer drag on SVG caliper
+      function updateFromPointer(clientX) {
+        const rect = caliperSvg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * 460;
+        const leftX = 36;
+        const span = 434 - 36;
+        if (currentMode === "paq_frac") {
+          const pxPerIn = span / 2.2;
+          const inches = (relX - leftX) / pxPerIn;
+          simFracSteps = Math.max(0, Math.min(256, Math.round(inches * 128)));
+        } else {
+          const pxPerIn = span / 1.15;
+          const inches = (relX - leftX) / pxPerIn;
+          simMilSteps = Math.max(0, Math.min(1000, Math.round(inches * 1000)));
+        }
+        renderCaliperSim();
       }
-      items.unshift({ mode: modeTitle, input: inputStr, output: outputStr });
-      historiesByMode[currentMode] = items.slice(0, 50);
-      renderHistory();
-    }
 
-    document.getElementById('clearHistoryBtn').onclick = () => {
-      delete historiesByMode[currentMode];
-      renderHistory();
-      noticeBox.className = 'notice';
-    };
+      caliperSvg.addEventListener("pointerdown", (e) => {
+        isDraggingSim = true;
+        caliperSvg.setPointerCapture(e.pointerId);
+        updateFromPointer(e.clientX);
+      });
+      caliperSvg.addEventListener("pointermove", (e) => {
+        if (!isDraggingSim) return;
+        updateFromPointer(e.clientX);
+      });
+      caliperSvg.addEventListener("pointerup", () => { isDraggingSim = false; });
+      caliperSvg.addEventListener("pointercancel", () => { isDraggingSim = false; });
 
-    renderMode('mm_pol');
+      useSimBtn.addEventListener("click", () => {
+        if (currentMode === "paq_frac") {
+          const fixed16 = Math.floor(simFracSteps / 8);
+          const vernier = simFracSteps % 8;
+          const whole = Math.floor(fixed16 / 16);
+          const rem = fixed16 % 16;
+          valA = fixed16 === 0 ? "0" : (whole > 0 ? (rem === 0 ? `${whole}` : `${whole} ${rem}/16`) : `${rem}/16`);
+          valB = vernier === 0 ? "0" : `${vernier}/128`;
+        } else if (currentMode === "paq_mil") {
+          const fixedTicks = Math.floor(simMilSteps / 25);
+          const vernier = simMilSteps % 25;
+          valA = `${fixedTicks}`;
+          valB = `${vernier}`;
+        }
+        updateFieldTexts();
+        infoModal.classList.remove("open");
+        executeConversion();
+      });
+
+      /* ================= PWA / SERVICE WORKER ================= */
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.remove("hidden");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.classList.add("hidden");
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        });
+      }
+
+      /* Init */
+      renderMode();
+    })();
   </script>
 </body>
 </html>
