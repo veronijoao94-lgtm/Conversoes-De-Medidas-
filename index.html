@@ -169,13 +169,11 @@
       justify-content: center;
     }
     .info-backdrop.open { display: flex; }
-    /* Somente o modo Paquimetro Polegada Fração abre as informações no topo da tela */
+    /* Somente este exemplo abre as informações no topo da tela. */
     .info-backdrop.paq-frac-top { align-items: flex-start; }
     .info-backdrop.paq-frac-top .info-sheet {
       border-radius: 0 0 16px 16px;
       border-bottom: 1px solid var(--border);
-      border-top: none;
-      animation: slideDown 0.18s ease-out;
     }
     .info-sheet {
       width: 100%;
@@ -192,10 +190,6 @@
     }
     @keyframes slideUp {
       from { transform: translateY(24px); opacity: 0.7; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    @keyframes slideDown {
-      from { transform: translateY(-24px); opacity: 0.7; }
       to { transform: translateY(0); opacity: 1; }
     }
     .info-head {
@@ -241,7 +235,7 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    .info-example-svg {
+    .info-example-img {
       width: 100%;
       height: auto;
       border-radius: 8px;
@@ -249,42 +243,21 @@
       background: var(--bg);
       display: block;
     }
-    .paqui-example-values[hidden] { display: none; }
-    .paqui-example-values {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .paqui-example-box {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 11px 8px;
-      text-align: center;
-      min-width: 0;
-    }
-    .paqui-example-box strong {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 5px;
-    }
-    .paqui-example-box .number {
-      display: block;
-      color: var(--accent);
-      font-size: 21px;
-      font-weight: 800;
-    }
-    .paqui-example-box .correct {
-      display: block;
-      color: #4ade80;
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 5px;
-    }
 
-    /* Área principal */
+    .paqui-example-values[hidden] { display: none; }
+    .paqui-example-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+    .paqui-example-box { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 11px 8px; text-align: center; min-width: 0; }
+    .paqui-example-box strong { display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+    .paqui-example-box .number { display: block; color: var(--accent); font-size: 21px; font-weight: 800; }
+    .paqui-example-box .correct { display: block; color: #4ade80; font-size: 12px; font-weight: 700; margin-top: 5px; }
+    /* Reduz somente a foto do Paquímetro Polegada Fração em 40%. */
+    .info-example-img.compact-paq-frac {
+      width: 60%;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+        /* Área principal */
     main {
       flex: 1;
       overflow-y: auto;
@@ -306,7 +279,6 @@
       color: var(--muted);
       margin-bottom: 6px;
     }
-    .field-group + .field-group { margin-top: 10px; }
 
     /* Campo visual com cursor vertical piscante e sufixo */
     .field-display {
@@ -374,11 +346,7 @@
     }
 
     /* Grid de resultados */
-    .results-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .result-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -428,8 +396,6 @@
       border-radius: 8px;
       border: 1px solid var(--border);
     }
-    .history-item-in { color: var(--muted); font-weight: 600; }
-    .history-item-out { color: var(--accent); font-weight: 700; text-align: right; }
     .history-empty {
       font-size: 12px;
       color: var(--muted);
@@ -501,18 +467,10 @@
         <p class="info-rule" id="infoModalRule"></p>
         <div class="info-example-card">
           <span class="info-example-label">Exemplo visual</span>
-          <div id="infoExampleSvgContainer"></div>
+          <img class="info-example-img" id="infoExampleImg" alt="Exemplo visual da conversão" />
           <div class="paqui-example-values" id="paquiExampleValues" hidden>
-            <div class="paqui-example-box">
-              <strong>Escala Fixa</strong>
-              <span class="number">1 3/16&quot;</span>
-              <span class="correct">Correto</span>
-            </div>
-            <div class="paqui-example-box">
-              <strong>Nônio</strong>
-              <span class="number">5/128</span>
-              <span class="correct">Correto</span>
-            </div>
+            <div class="paqui-example-box"><strong>Escala Fixa</strong><span class="number">1 3/16&quot;</span><span class="correct">Correto</span></div>
+            <div class="paqui-example-box"><strong>Nônio</strong><span class="number">5/128</span><span class="correct">Correto</span></div>
           </div>
         </div>
       </div>
@@ -594,8 +552,9 @@
         }
         return;
       }
+      // Feedback amigável quando testado em preview sem manifest externo
       closeDrawer();
-      setNotice('Simulação de instalação PWA: em produção este botão aciona a instalação nativa.');
+      setNotice('Simulação de instalação PWA: no GitHub Pages este botão aciona a instalação nativa.');
     });
 
     if (isStandaloneMode()) {
@@ -614,13 +573,12 @@
     function parseFractionStr(str) {
       if (!str) return 0;
       const clean = String(str).trim().replace(',', '.');
-      if (!clean) return 0;
       const parts = clean.split(/\s+/);
       let total = 0;
       for (const p of parts) {
         if (p.includes('/')) {
           const [n, d] = p.split('/').map(Number);
-          if (!Number.isNaN(n) && !Number.isNaN(d) && d !== 0) total += n / d;
+          if (d) total += n / d;
         } else {
           const v = Number(p);
           if (!Number.isNaN(v)) total += v;
@@ -630,7 +588,7 @@
     }
 
     function toFraction128(val) {
-      if (!val || Math.abs(val) < 1e-9) return '0"';
+      if (!val || Math.abs(val) === 0) return '0"';
       const sign = val < 0 ? '-' : '';
       const abs = Math.abs(val);
       const intPart = Math.floor(abs);
@@ -644,305 +602,174 @@
       return intPart === 0 ? `${sign}${num}/${den}"` : `${sign}${intPart} ${num}/${den}"`;
     }
 
-    function formatComma(num, decimals) {
-      if (Number.isNaN(num) || !Number.isFinite(num)) return '-';
-      return num.toFixed(decimals).replace('.', ',');
+    // Geração dinâmica dos exemplos visuais em SVG para os 5 modos
+    function svgExampleDataUri(modeKey) {
+      const diagrams = {
+        mm_pol: `
+          <rect x="28" y="18" width="384" height="96" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
+          <rect x="145" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="220" y="60" text-anchor="middle" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="15" font-weight="800">25,4 mm</text>
+          <text x="220" y="94" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Correto</text>
+        `,
+        frac_mm: `
+          <rect x="28" y="18" width="384" height="96" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
+          <rect x="52" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+          <text x="127" y="60" text-anchor="middle" fill="#fca5a5" font-family="system-ui,sans-serif" font-size="15" font-weight="800">11/4"</text>
+          <text x="127" y="94" text-anchor="middle" fill="#ef4444" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Errado</text>
+          <rect x="238" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="313" y="60" text-anchor="middle" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="15" font-weight="800">1 1/4"</text>
+          <text x="313" y="94" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Correto</text>
+        `,
+        mil_frac: `
+          <rect x="28" y="18" width="384" height="96" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
+          <rect x="145" y="38" width="150" height="34" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="220" y="60" text-anchor="middle" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="15" font-weight="800">0.6250"</text>
+          <text x="220" y="94" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Correto</text>
+        `,
+        paq_frac: `
+          <rect x="28" y="22" width="384" height="90" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
+          <line x1="52" y1="54" x2="388" y2="54" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="52" y1="38" x2="52" y2="54" stroke="#f8fafc" stroke-width="2"/>
+          <line x1="120" y1="42" x2="120" y2="54" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="188" y1="38" x2="188" y2="54" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="256" y1="42" x2="256" y2="54" stroke="#94a3b8" stroke-width="2"/>
+          <text x="52" y="76" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Fixa: 1 3/16"</text>
+          <text x="188" y="76" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Nônio: 5/128"</text>
+          <text x="52" y="100" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Frações pares simplificam automaticamente no resultado</text>
+        `,
+        paq_mil: `
+          <rect x="28" y="22" width="384" height="90" rx="10" fill="#162032" stroke="#334155" stroke-width="2"/>
+          <line x1="52" y1="54" x2="388" y2="54" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="76" y1="38" x2="76" y2="54" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="148" y1="42" x2="148" y2="54" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="220" y1="38" x2="220" y2="54" stroke="#f8fafc" stroke-width="2"/>
+          <text x="52" y="76" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Fixa: 7/3 (inteira/traços)</text>
+          <text x="242" y="76" fill="#f59e0b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Nônio: traço</text>
+          <text x="52" y="100" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Cada traço da escala fixa vale 0.025" e o nônio 0.001"</text>
+        `
+      };
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 132"><rect width="440" height="132" fill="#0f172a"/>${diagrams[modeKey] || diagrams.mm_pol}</svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    // Exemplos visuais em SVG inline para cada modo
-    function getExampleSvg(modeKey) {
-      if (modeKey === 'mm_pol') {
-        return `
-          <svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="110" rx="8" fill="#0f172a"/>
-            <rect x="18" y="22" width="102" height="66" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="69" y="45" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">ENTRADA (mm)</text>
-            <text x="69" y="70" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui">25,4 mm</text>
-            <text x="142" y="61" text-anchor="middle" fill="#f59e0b" font-size="22" font-weight="700">→</text>
-            <rect x="164" y="18" width="178" height="33" rx="6" fill="#162032" stroke="#334155"/>
-            <text x="176" y="39" fill="#94a3b8" font-size="11" font-family="system-ui">Milesimal:</text>
-            <text x="330" y="39" text-anchor="end" fill="#f59e0b" font-size="14" font-weight="800" font-family="system-ui">1.0000"</text>
-            <rect x="164" y="59" width="178" height="33" rx="6" fill="#162032" stroke="#334155"/>
-            <text x="176" y="80" fill="#94a3b8" font-size="11" font-family="system-ui">Fração (1/128"):</text>
-            <text x="330" y="80" text-anchor="end" fill="#f59e0b" font-size="14" font-weight="800" font-family="system-ui">1"</text>
-          </svg>`;
-      }
-      if (modeKey === 'frac_mm') {
-        return `
-          <svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="110" rx="8" fill="#0f172a"/>
-            <rect x="18" y="22" width="110" height="66" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="73" y="45" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">FRAÇÃO</text>
-            <text x="73" y="70" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui">1 1/2"</text>
-            <text x="148" y="61" text-anchor="middle" fill="#f59e0b" font-size="22" font-weight="700">→</text>
-            <rect x="168" y="18" width="174" height="33" rx="6" fill="#162032" stroke="#334155"/>
-            <text x="180" y="39" fill="#94a3b8" font-size="11" font-family="system-ui">Milesimal:</text>
-            <text x="330" y="39" text-anchor="end" fill="#f59e0b" font-size="14" font-weight="800" font-family="system-ui">1.5000"</text>
-            <rect x="168" y="59" width="174" height="33" rx="6" fill="#162032" stroke="#334155"/>
-            <text x="180" y="80" fill="#94a3b8" font-size="11" font-family="system-ui">Milímetro:</text>
-            <text x="330" y="80" text-anchor="end" fill="#f59e0b" font-size="14" font-weight="800" font-family="system-ui">38,100 mm</text>
-          </svg>`;
-      }
-      if (modeKey === 'mil_frac') {
-        return `
-          <svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="110" rx="8" fill="#0f172a"/>
-            <rect x="18" y="22" width="110" height="66" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="73" y="45" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="system-ui">MILESIMAL</text>
-            <text x="73" y="70" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui">0.375"</text>
-            <text x="148" y="61" text-anchor="middle" fill="#f59e0b" font-size="22" font-weight="700">→</text>
-            <rect x="168" y="18" width="174" height="33" rx="6" fill="#162032" stroke="#334155"/>
-            <text x="180" y="39" fill="#94a3b8" font-size="11" font-family="system-ui">Fração:</text>
-            <text x="330" y="39" text-anchor="end" fill="#f59e0b" font-size="14" font-weight="800" font-family="system-ui">3/8"</text>
-            <rect x="168" y="59" width="174" height="33" rx="6" fill="#162032" stroke="#334155"/>
-            <text x="180" y="80" fill="#94a3b8" font-size="11" font-family="system-ui">Milímetro:</text>
-            <text x="330" y="80" text-anchor="end" fill="#f59e0b" font-size="14" font-weight="800" font-family="system-ui">9,525 mm</text>
-          </svg>`;
-      }
-      if (modeKey === 'paq_frac') {
-        return `
-          <svg class="info-example-svg" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="120" rx="8" fill="#0f172a"/>
-            <!-- Escala fixa -->
-            <rect x="20" y="20" width="320" height="34" fill="#1e293b" stroke="#475569"/>
-            <text x="34" y="35" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">1"</text>
-            <line x1="40" y1="38" x2="40" y2="54" stroke="#f8fafc" stroke-width="2"/>
-            <line x1="76" y1="42" x2="76" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="112" y1="42" x2="112" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="148" y1="38" x2="148" y2="54" stroke="#f59e0b" stroke-width="2"/>
-            <text x="148" y="33" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700" font-family="system-ui">3/16</text>
-            <line x1="184" y1="42" x2="184" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="220" y1="42" x2="220" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="256" y1="42" x2="256" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="292" y1="38" x2="292" y2="54" stroke="#f8fafc" stroke-width="2"/>
-            <!-- Nônio -->
-            <rect x="160" y="54" width="160" height="32" fill="#162032" stroke="#f59e0b"/>
-            <line x1="166" y1="54" x2="166" y2="70" stroke="#f8fafc" stroke-width="1.5"/>
-            <line x1="186" y1="54" x2="186" y2="66" stroke="#94a3b8"/>
-            <line x1="206" y1="54" x2="206" y2="66" stroke="#94a3b8"/>
-            <line x1="226" y1="54" x2="226" y2="66" stroke="#94a3b8"/>
-            <line x1="246" y1="54" x2="246" y2="66" stroke="#94a3b8"/>
-            <line x1="266" y1="54" x2="266" y2="74" stroke="#4ade80" stroke-width="2"/>
-            <text x="266" y="83" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="700" font-family="system-ui">5/128</text>
-            <text x="180" y="106" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="system-ui">1 3/16" + 5/128" = 1 29/128" (31,15 mm)</text>
-          </svg>`;
-      }
-      // paq_mil
-      return `
-        <svg class="info-example-svg" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">
-          <rect width="360" height="120" rx="8" fill="#0f172a"/>
-          <rect x="20" y="20" width="320" height="34" fill="#1e293b" stroke="#475569"/>
-          <text x="40" y="34" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">7"</text>
-          <line x1="40" y1="38" x2="40" y2="54" stroke="#f8fafc" stroke-width="2"/>
-          <line x1="80" y1="42" x2="80" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
-          <line x1="120" y1="42" x2="120" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
-          <line x1="160" y1="38" x2="160" y2="54" stroke="#f59e0b" stroke-width="2"/>
-          <text x="160" y="33" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700" font-family="system-ui">3 traços (.075")</text>
-          <rect x="170" y="54" width="150" height="32" fill="#162032" stroke="#f59e0b"/>
-          <line x1="176" y1="54" x2="176" y2="70" stroke="#f8fafc" stroke-width="1.5"/>
-          <line x1="230" y1="54" x2="230" y2="74" stroke="#4ade80" stroke-width="2"/>
-          <text x="230" y="83" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="700" font-family="system-ui">Nônio: 12 (.012")</text>
-          <text x="180" y="106" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" font-family="system-ui">7/3 + 12 → 7.0870" (180,01 mm)</text>
-        </svg>`;
-    }
-
-    // Configuração dos 5 modos
+    // Definição dos 5 modos de conversão
     const MODES = {
       mm_pol: {
         title: 'Milimetro → Polegada',
+        rule: 'Milímetros: use vírgula ( , ) para casas decimais.\nO ponto ( . ) é bloqueado neste modo para evitar erro de digitação.',
         allowDot: false,
         allowComma: true,
-        rule: 'Use vírgula (,) para decimais.\nO ponto (.) é bloqueado neste modo.\n\nConverte milímetros para:\n• Polegada Milesimal (4 casas decimais)\n• Polegada Fração (precisão 1/128")',
-        fields: [
-          { id: 'mm', label: 'Medida em Milímetros', unit: 'mm', placeholder: 'Ex: 25,4' }
-        ],
-        calc(vals) {
-          const raw = (vals.mm || '').trim();
-          if (!raw) return null;
-          const mm = Number(raw.replace(',', '.'));
-          if (Number.isNaN(mm)) return { error: 'Valor inválido.' };
+        fields: [{ id: 'f1', label: 'Milímetros', unit: ' mm' }],
+        calc: (v) => {
+          const mm = Number(String(v.f1 || '0').replace(',', '.'));
+          if (Number.isNaN(mm)) return [];
           const pol = mm / 25.4;
-          return {
-            inputLabel: `${raw} mm`,
-            results: [
-              { label: 'Polegada Milesimal', value: `${pol.toFixed(4)}"` },
-              { label: 'Polegada Fração (1/128")', value: toFraction128(pol) }
-            ]
-          };
+          return [
+            { label: 'Polegada Milesimal', val: `${pol.toFixed(4)}"` },
+            { label: 'Resultado Polegada Fração', val: toFraction128(pol) }
+          ];
         }
       },
       frac_mm: {
         title: 'Polegada Fração → Milimetro',
+        rule: 'Use espaço para separar a Polegada inteira da Fração',
         allowDot: true,
         allowComma: true,
-        rule: 'Digite a fração de polegada.\nPara fração mista, use o botão ESPAÇO entre a parte inteira e a fração.\nExemplo: 1 3/16 ou 3/8.',
-        fields: [
-          { id: 'frac', label: 'Polegada Fração', unit: '"', placeholder: 'Ex: 1 1/2' }
-        ],
-        calc(vals) {
-          const raw = (vals.frac || '').trim();
-          if (!raw) return null;
-          const pol = parseFractionStr(raw);
-          if (Number.isNaN(pol)) return { error: 'Fração inválida.' };
+        fields: [{ id: 'f1', label: 'Fração de Polegada', unit: '"' }],
+        calc: (v) => {
+          const pol = parseFractionStr(v.f1);
           const mm = pol * 25.4;
-          return {
-            inputLabel: `${raw}"`,
-            results: [
-              { label: 'Polegada Milesimal', value: `${pol.toFixed(4)}"` },
-              { label: 'Milimetro', value: `${formatComma(mm, 3)} mm` }
-            ]
-          };
+          return [
+            { label: 'Polegada Milesimal', val: `${pol.toFixed(4)}"` },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(3).replace('.', ',')} mm` }
+          ];
         }
       },
       mil_frac: {
         title: 'Milesimal → Polegada Fração',
+        rule: 'Milesimal: use ponto ( . ) para casas decimais.\nA vírgula ( , ) é bloqueada neste modo.',
         allowDot: true,
         allowComma: false,
-        rule: 'Use ponto (.) para decimais.\nA vírgula (,) é bloqueada neste modo.\n\nConverte polegada milesimal para:\n• Polegada Fração (1/128")\n• Milímetro (3 casas decimais)',
-        fields: [
-          { id: 'mil', label: 'Polegada Milesimal', unit: '"', placeholder: 'Ex: 0.375' }
-        ],
-        calc(vals) {
-          const raw = (vals.mil || '').trim();
-          if (!raw) return null;
-          const pol = Number(raw);
-          if (Number.isNaN(pol)) return { error: 'Valor inválido.' };
+        fields: [{ id: 'f1', label: 'Polegada Milesimal', unit: '"' }],
+        calc: (v) => {
+          const pol = Number(v.f1 || '0');
+          if (Number.isNaN(pol)) return [];
           const mm = pol * 25.4;
-          return {
-            inputLabel: `${raw}"`,
-            results: [
-              { label: 'Polegada Fração (1/128")', value: toFraction128(pol) },
-              { label: 'Milimetro', value: `${formatComma(mm, 3)} mm` }
-            ]
-          };
+          return [
+            { label: 'Resultado Polegada Fração', val: toFraction128(pol) },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(3).replace('.', ',')} mm` }
+          ];
         }
       },
       paq_frac: {
         title: 'Paquimetro Polegada Fração',
+        rule: 'Escala Fixa (16 avos) + Nônio (128 avos).\nFrações pares simplificam automaticamente no resultado final.',
         allowDot: true,
         allowComma: true,
-        rule: 'Some a leitura da Escala Fixa com o traço coincidente do Nônio.\nExemplos:\n• Escala Fixa: 1 3/16\n• Nônio: 5/128',
         fields: [
-          { id: 'fixa', label: 'Escala Fixa', unit: '"', placeholder: 'Ex: 1 3/16' },
-          { id: 'nonio', label: 'Nônio', unit: '"', placeholder: 'Ex: 2/128' }
+          { id: 'f1', label: 'Escala Fixa (ex: 1 3/16)', unit: '"' },
+          { id: 'f2', label: 'Nônio (ex: 2/128)', unit: '"' }
         ],
-        calc(vals) {
-          const rawFixa = (vals.fixa || '').trim();
-          const rawNonio = (vals.nonio || '').trim();
-          if (!rawFixa && !rawNonio) return null;
-          const fixa = parseFractionStr(rawFixa);
-          const nonio = parseFractionStr(rawNonio);
-          const total = fixa + nonio;
-          const mm = total * 25.4;
-          return {
-            inputLabel: `${rawFixa || '0'} + ${rawNonio || '0'}`,
-            results: [
-              { label: 'Polegada Fração', value: toFraction128(total) },
-              { label: 'Milimetro', value: `${formatComma(mm, 2)} mm` }
-            ]
-          };
+        calc: (v) => {
+          const totalPol = parseFractionStr(v.f1) + parseFractionStr(v.f2);
+          const mm = totalPol * 25.4;
+          return [
+            { label: 'Resultado Polegada Fração', val: toFraction128(totalPol) },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(2).replace('.', ',')}mm` }
+          ];
         }
       },
       paq_mil: {
         title: 'Paquimetro Milesimal',
+        rule: 'Escala Fixa: use ( / ) para inteira/traços (ex: 7/3).\nNônio: número do traço que coincidir.',
         allowDot: true,
         allowComma: false,
-        rule: 'Use ponto (.) se necessário. A vírgula (,) é bloqueada.\n\n• Escala Fixa (traços): aceita número de traços (ex: 3) ou inteira/traços (ex: 7/3).\n• Cada traço da escala fixa vale 0.025".\n• Cada traço do nônio vale 0.001".',
         fields: [
-          { id: 'fixa', label: 'Escala Fixa (traços ou int/traços)', unit: '', placeholder: 'Ex: 7/3' },
-          { id: 'nonio', label: 'Nônio (traços)', unit: '', placeholder: 'Ex: 12' }
+          { id: 'f1', label: 'Escala Fixa (traços)', unit: '' },
+          { id: 'f2', label: 'Nônio (traços)', unit: '' }
         ],
-        calc(vals) {
-          const rawFixa = (vals.fixa || '').trim();
-          const rawNonio = (vals.nonio || '').trim();
-          if (!rawFixa && !rawNonio) return null;
-          let fixaPol = 0;
-          if (rawFixa) {
-            if (rawFixa.includes('/')) {
-              const [intStr, tracoStr] = rawFixa.split('/');
-              const intVal = Number(intStr) || 0;
-              const tracoVal = Number(tracoStr) || 0;
-              fixaPol = intVal + tracoVal * 0.025;
-            } else {
-              fixaPol = (Number(rawFixa) || 0) * 0.025;
-            }
+        calc: (v) => {
+          const raw = String(v.f1 || '').trim();
+          let fixa = 0;
+          if (raw.includes('/')) {
+            const [p, t] = raw.split('/').map(Number);
+            fixa = (p || 0) + (t || 0) * 0.025;
+          } else {
+            fixa = (Number(raw) || 0) * 0.025;
           }
-          const nonioPol = (Number(rawNonio) || 0) * 0.001;
-          const total = fixaPol + nonioPol;
-          const mm = total * 25.4;
-          return {
-            inputLabel: `${rawFixa || '0'} | ${rawNonio || '0'}`,
-            results: [
-              { label: 'Milesimal', value: `${total.toFixed(4)}"` },
-              { label: 'Milimetro', value: `${formatComma(mm, 2)} mm` }
-            ]
-          };
+          const nonio = (Number(v.f2) || 0) * 0.001;
+          const totalPol = fixa + nonio;
+          const mm = totalPol * 25.4;
+          return [
+            { label: 'Resultado Milesimal', val: `${totalPol.toFixed(4)}"` },
+            { label: 'Resultado Milimetro', val: `${mm.toFixed(2).replace('.', ',')}mm` }
+          ];
         }
       }
     };
 
-    // Estado da aplicação
     let currentMode = 'mm_pol';
-    let fieldValues = {
-      mm_pol: { mm: '' },
-      frac_mm: { frac: '' },
-      mil_frac: { mil: '' },
-      paq_frac: { fixa: '', nonio: '' },
-      paq_mil: { fixa: '', nonio: '' }
-    };
-    let activeFieldId = 'mm';
-    let historyByMode = {
-      mm_pol: [],
-      frac_mm: [],
-      mil_frac: [],
-      paq_frac: [],
-      paq_mil: []
-    };
+    let activeFieldId = 'f1';
+    let values = {};
+    let lastResults = [];
+    let historiesByMode = {};
+    let fieldValuesByMode = {};
 
-    // Carregar histórico salvo
-    try {
-      const saved = localStorage.getItem('conv_industrial_history_v1');
-      if (saved) historyByMode = { ...historyByMode, ...JSON.parse(saved) };
-    } catch (_) {}
-
-    function saveHistory() {
-      try {
-        localStorage.setItem('conv_industrial_history_v1', JSON.stringify(historyByMode));
-      } catch (_) {}
-    }
-
-    // Elementos do DOM
     const drawer = document.getElementById('drawer');
     const backdrop = document.getElementById('backdrop');
-    const openDrawerBtn = document.getElementById('openDrawer');
-    const closeDrawerBtn = document.getElementById('closeDrawer');
-    const modeTitle = document.getElementById('modeTitle');
-    const inputsArea = document.getElementById('inputsArea');
-    const noticeBox = document.getElementById('noticeBox');
-    const resultsArea = document.getElementById('resultsArea');
-    const historyList = document.getElementById('historyList');
-    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-    const keyDot = document.getElementById('keyDot');
-    const keyComma = document.getElementById('keyComma');
     const infoBackdrop = document.getElementById('infoBackdrop');
-    const openInfoModalBtn = document.getElementById('openInfoModal');
-    const closeInfoModalBtn = document.getElementById('closeInfoModal');
     const infoModalTitle = document.getElementById('infoModalTitle');
     const infoModalRule = document.getElementById('infoModalRule');
-    const infoExampleSvgContainer = document.getElementById('infoExampleSvgContainer');
-    const paquiExampleValues = document.getElementById('paquiExampleValues');
+    const infoExampleImg = document.getElementById('infoExampleImg');
+    const noticeBox = document.getElementById('noticeBox');
 
     function setNotice(msg, isError = false) {
-      if (!msg) {
-        noticeBox.classList.remove('visible', 'error');
-        return;
-      }
       noticeBox.textContent = msg;
-      noticeBox.classList.add('visible');
-      noticeBox.classList.toggle('error', isError);
+      noticeBox.className = isError ? 'notice visible error' : 'notice visible';
     }
 
     function openDrawer() {
+      closeInfoModal();
       drawer.classList.add('open');
       backdrop.classList.add('open');
     }
@@ -952,221 +779,233 @@
     }
 
     function openInfoModal() {
-      const cfg = MODES[currentMode];
-      infoModalTitle.textContent = `Informações — ${cfg.title}`;
-      infoModalRule.textContent = cfg.rule;
-      infoExampleSvgContainer.innerHTML = getExampleSvg(currentMode);
-      paquiExampleValues.hidden = currentMode !== 'paq_frac';
+      closeDrawer();
+      const mode = MODES[currentMode];
+      infoModalTitle.textContent = `Informações · ${mode.title}`;
+      infoModalRule.textContent = mode.rule;
       infoBackdrop.classList.toggle('paq-frac-top', currentMode === 'paq_frac');
+      document.getElementById('paquiExampleValues').hidden = currentMode !== 'paq_frac';
+      infoExampleImg.src = svgExampleDataUri(currentMode);
+      infoExampleImg.classList.toggle('compact-paq-frac', currentMode === 'paq_frac');
+      infoExampleImg.alt = `Exemplo visual de ${mode.title}`;
       infoBackdrop.classList.add('open');
       infoBackdrop.setAttribute('aria-hidden', 'false');
     }
     function closeInfoModal() {
-      infoBackdrop.classList.remove('open', 'paq-frac-top');
+      infoBackdrop.classList.remove('open');
       infoBackdrop.setAttribute('aria-hidden', 'true');
     }
 
-    function renderInputs() {
-      const cfg = MODES[currentMode];
-      const vals = fieldValues[currentMode];
-      inputsArea.innerHTML = cfg.fields.map((f) => {
-        const val = vals[f.id] || '';
-        const isActive = f.id === activeFieldId;
-        const unitHtml = f.unit ? `<span class="unit-suffix">${f.unit}</span>` : '';
-        return `
-          <div class="field-group">
-            <label for="field-${f.id}">${f.label}</label>
-            <div class="field-display ${isActive ? 'active-field' : ''}" id="field-${f.id}" data-field-id="${f.id}" tabindex="0">
-              <span class="field-text">${val || ''}</span><span class="cursor-bar"></span>${unitHtml}
-            </div>
-          </div>`;
-      }).join('');
+    document.getElementById('openDrawer').onclick = openDrawer;
+    document.getElementById('closeDrawer').onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
 
-      inputsArea.querySelectorAll('.field-display').forEach((el) => {
-        el.addEventListener('click', () => {
-          activeFieldId = el.dataset.fieldId;
-          renderInputs();
-        });
-      });
+    document.getElementById('openInfoModal').onclick = openInfoModal;
+    document.getElementById('closeInfoModal').onclick = closeInfoModal;
+    infoBackdrop.onclick = (e) => {
+      if (e.target === infoBackdrop) closeInfoModal();
+    };
 
-      keyDot.classList.toggle('disabled', !cfg.allowDot);
-      keyComma.classList.toggle('disabled', !cfg.allowComma);
+    function updateFieldDisplay(fieldId) {
+      const txtEl = document.getElementById('txt_' + fieldId);
+      const wrapEl = document.getElementById('inp_' + fieldId);
+      if (txtEl) txtEl.textContent = values[fieldId] || '';
+      if (wrapEl) wrapEl.scrollLeft = wrapEl.scrollWidth;
     }
 
-    function renderResults(res) {
-      if (!res || res.error) {
-        const cfg = MODES[currentMode];
-        const fallback = cfg.calc(
-          Object.fromEntries(cfg.fields.map(f => [f.id, '0']))
-        );
-        const labels = fallback ? fallback.results.map(r => r.label) : ['Resultado 1', 'Resultado 2'];
-        resultsArea.innerHTML = labels.map(label => `
-          <div class="result-box">
-            <div class="result-label">${label}</div>
-            <div class="result-val">-</div>
-          </div>`).join('');
-        return;
-      }
-      resultsArea.innerHTML = res.results.map(r => `
-        <div class="result-box">
-          <div class="result-label">${r.label}</div>
-          <div class="result-val">${r.value}</div>
-        </div>`).join('');
-    }
-
-    function renderHistory() {
-      const list = historyByMode[currentMode] || [];
-      if (!list.length) {
-        historyList.innerHTML = '<div class="history-empty">Nenhuma medição registrada neste modo.</div>';
-        return;
-      }
-      historyList.innerHTML = list.map(item => `
-        <div class="history-item">
-          <span class="history-item-in">${item.input}</span>
-          <span class="history-item-out">${item.output}</span>
-        </div>`).join('');
-    }
-
-    function updateCalculation(recordHistory = false) {
-      const cfg = MODES[currentMode];
-      const res = cfg.calc(fieldValues[currentMode]);
-      if (!res) {
-        renderResults(null);
-        return;
-      }
-      if (res.error) {
-        setNotice(res.error, true);
-        renderResults(null);
-        return;
-      }
-      renderResults(res);
-      if (recordHistory) {
-        const entry = {
-          input: res.inputLabel,
-          output: res.results.map(r => r.value).join('  |  ')
-        };
-        const arr = historyByMode[currentMode] || [];
-        arr.unshift(entry);
-        if (arr.length > 10) arr.length = 10;
-        historyByMode[currentMode] = arr;
-        saveHistory();
-        renderHistory();
-        setNotice('Cálculo adicionado ao histórico.');
-      }
-    }
-
-    function switchMode(modeKey) {
-      if (!MODES[modeKey]) return;
+    function renderMode(modeKey) {
+      fieldValuesByMode[currentMode] = { ...values };
       currentMode = modeKey;
-      modeTitle.textContent = MODES[modeKey].title;
-      activeFieldId = MODES[modeKey].fields[0].id;
-      document.querySelectorAll('.nav-item').forEach(btn => {
+      const mode = MODES[modeKey];
+      document.getElementById('modeTitle').textContent = mode.title;
+      noticeBox.className = 'notice';
+      document.querySelectorAll('.nav-item').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.mode === modeKey);
       });
-      closeDrawer();
-      setNotice('');
-      renderInputs();
+
+      values = { ...(fieldValuesByMode[modeKey] || {}) };
+      mode.fields.forEach((f) => { if (!(f.id in values)) values[f.id] = ''; });
+      activeFieldId = mode.fields[0].id;
+
+      const area = document.getElementById('inputsArea');
+      area.innerHTML = '';
+      mode.fields.forEach((f, idx) => {
+        const wrap = document.createElement('div');
+        wrap.style.marginBottom = idx < mode.fields.length - 1 ? '8px' : '0';
+
+        const lbl = document.createElement('label');
+        lbl.textContent = f.label;
+
+        const fieldBox = document.createElement('div');
+        fieldBox.className = 'field-display' + (f.id === activeFieldId ? ' active-field' : '');
+        fieldBox.id = 'inp_' + f.id;
+
+        const txtSpan = document.createElement('span');
+        txtSpan.className = 'field-text';
+        txtSpan.id = 'txt_' + f.id;
+        txtSpan.textContent = values[f.id];
+
+        const cursorSpan = document.createElement('span');
+        cursorSpan.className = 'cursor-bar';
+
+        fieldBox.appendChild(txtSpan);
+        fieldBox.appendChild(cursorSpan);
+
+        if (f.unit) {
+          const unitSpan = document.createElement('span');
+          unitSpan.className = 'unit-suffix';
+          unitSpan.textContent = f.unit;
+          fieldBox.appendChild(unitSpan);
+        }
+
+        fieldBox.onclick = () => {
+          activeFieldId = f.id;
+          document.querySelectorAll('.field-display').forEach((el) => el.classList.remove('active-field'));
+          fieldBox.classList.add('active-field');
+        };
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(fieldBox);
+        area.appendChild(wrap);
+      });
+
+      const dotBtn = document.getElementById('keyDot');
+      const commaBtn = document.getElementById('keyComma');
+      dotBtn.classList.toggle('disabled', !mode.allowDot);
+      commaBtn.classList.toggle('disabled', !mode.allowComma);
+
+      calculate();
       renderHistory();
-      updateCalculation(false);
     }
 
-    function handleKey(key) {
-      const cfg = MODES[currentMode];
-      const vals = fieldValues[currentMode];
-      const currentVal = vals[activeFieldId] || '';
+    function calculate() {
+      const mode = MODES[currentMode];
+      lastResults = mode.calc(values);
+      const resArea = document.getElementById('resultsArea');
+      resArea.innerHTML = '';
+      lastResults.forEach((r) => {
+        const box = document.createElement('div');
+        box.className = 'result-box';
+        box.innerHTML = `<div class="result-label">${r.label}</div><div class="result-val">${r.val}</div>`;
+        resArea.appendChild(box);
+      });
+    }
 
-      if (key === '.') {
-        if (!cfg.allowDot) {
-          setNotice('Ponto (.) bloqueado neste modo. Use vírgula (,).', true);
-          return;
-        }
-        vals[activeFieldId] = currentVal + '.';
-        setNotice('');
-      } else if (key === ',') {
-        if (!cfg.allowComma) {
-          setNotice('Vírgula (,) bloqueada neste modo. Use ponto (.).', true);
-          return;
-        }
-        vals[activeFieldId] = currentVal + ',';
-        setNotice('');
-      } else if (key === 'C') {
-        cfg.fields.forEach(f => { vals[f.id] = ''; });
-        activeFieldId = cfg.fields[0].id;
-        setNotice('Campos limpos.');
-      } else if (key === 'BACK') {
-        vals[activeFieldId] = currentVal.slice(0, -1);
-        setNotice('');
-      } else if (key === '=') {
-        updateCalculation(true);
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.onclick = () => {
+        renderMode(btn.dataset.mode);
+        closeDrawer();
+      };
+    });
+
+    function handleInputKey(key) {
+      const mode = MODES[currentMode];
+      if (!mode) return;
+
+      if (key === 'C') {
+        values[activeFieldId] = '';
+        updateFieldDisplay(activeFieldId);
+        calculate();
+        setNotice('Campo limpo.');
         return;
-      } else if (key === ' ') {
-        if (currentVal && !currentVal.endsWith(' ')) {
-          vals[activeFieldId] = currentVal + ' ';
-        }
-        setNotice('');
-      } else {
-        vals[activeFieldId] = currentVal + key;
-        setNotice('');
+      }
+      if (key === 'BACK') {
+        values[activeFieldId] = String(values[activeFieldId] || '').slice(0, -1);
+        updateFieldDisplay(activeFieldId);
+        calculate();
+        return;
+      }
+      if (key === '=') {
+        calculate();
+        recordHistory();
+        setNotice('Calculado e salvo no histórico.');
+        return;
+      }
+      if (key === '.' && !mode.allowDot) {
+        setNotice('Neste modo, use vírgula ( , ) para milímetros.', true);
+        return;
+      }
+      if (key === ',' && !mode.allowComma) {
+        setNotice('Neste modo, use ponto ( . ) para milesimal.', true);
+        return;
       }
 
-      renderInputs();
-      updateCalculation(false);
+      values[activeFieldId] = (values[activeFieldId] || '') + key;
+      updateFieldDisplay(activeFieldId);
+      calculate();
     }
-
-    // Eventos UI
-    openDrawerBtn.addEventListener('click', openDrawer);
-    closeDrawerBtn.addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-
-    document.querySelectorAll('.nav-item').forEach(btn => {
-      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
-    });
-
-    openInfoModalBtn.addEventListener('click', openInfoModal);
-    closeInfoModalBtn.addEventListener('click', closeInfoModal);
-    infoBackdrop.addEventListener('click', (e) => {
-      if (e.target === infoBackdrop) closeInfoModal();
-    });
-
-    clearHistoryBtn.addEventListener('click', () => {
-      historyByMode[currentMode] = [];
-      saveHistory();
-      renderHistory();
-      setNotice('Histórico deste modo limpo.');
-    });
 
     document.getElementById('keypad').addEventListener('click', (e) => {
       const btn = e.target.closest('.key');
       if (!btn) return;
-      handleKey(btn.dataset.key);
+      handleInputKey(btn.dataset.key);
     });
 
-    // Suporte a teclado físico
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeInfoModal();
         closeDrawer();
         return;
       }
-      if (infoBackdrop.classList.contains('open') || drawer.classList.contains('open')) return;
-
-      if (/^[0-9]$/.test(e.key) || e.key === '/' || e.key === '.' || e.key === ',' || e.key === ' ') {
+      if (infoBackdrop.classList.contains('open')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const key = e.key;
+      if ((key >= '0' && key <= '9') || key === '/' || key === ' ' || key === '.' || key === ',') {
         e.preventDefault();
-        handleKey(e.key);
-      } else if (e.key === 'Backspace') {
+        handleInputKey(key);
+      } else if (key === 'Backspace') {
         e.preventDefault();
-        handleKey('BACK');
-      } else if (e.key === 'Enter' || e.key === '=') {
+        handleInputKey('BACK');
+      } else if (key.toLowerCase() === 'c') {
         e.preventDefault();
-        handleKey('=');
-      } else if (e.key.toLowerCase() === 'c') {
+        handleInputKey('C');
+      } else if (key === 'Enter' || key === '=') {
         e.preventDefault();
-        handleKey('C');
+        handleInputKey('=');
       }
     });
 
-    // Inicialização
-    switchMode('mm_pol');
+    function getHistory() {
+      return historiesByMode[currentMode] || [];
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      const items = getHistory();
+      list.innerHTML = '';
+      if (items.length === 0) {
+        list.innerHTML = '<div class="history-empty">Nenhuma medição salva ainda. Pressione = para registrar.</div>';
+        return;
+      }
+      items.slice(0, 10).forEach((it) => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        div.innerHTML = `<span><b>${it.mode}</b>: ${it.input}</span><span>${it.output}</span>`;
+        list.appendChild(div);
+      });
+    }
+
+    function recordHistory() {
+      const inputStr = Object.values(values).filter((val) => String(val || '').trim() !== '').join(' + ');
+      const outputStr = lastResults.map((r) => r.val).join(' / ');
+      if (!inputStr || !outputStr) return;
+      const modeTitle = MODES[currentMode].title;
+      const items = getHistory();
+      if (items.length > 0 && items[0].mode === modeTitle && items[0].input === inputStr && items[0].output === outputStr) {
+        return;
+      }
+      items.unshift({ mode: modeTitle, input: inputStr, output: outputStr });
+      historiesByMode[currentMode] = items.slice(0, 50);
+      renderHistory();
+    }
+
+    document.getElementById('clearHistoryBtn').onclick = () => {
+      delete historiesByMode[currentMode];
+      renderHistory();
+      noticeBox.className = 'notice';
+    };
+
+    renderMode('mm_pol');
   </script>
 </body>
 </html>
