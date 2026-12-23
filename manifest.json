@@ -1,15 +1,14 @@
 {
   "name": "Conversor Industrial Medidas",
-  "short_name": "Conversor Industrial Medidas",
-  "description": "Conversões de medidas industriais e leitura de paquímetro.",
+  "short_name": "Conversor",
+  "description": "Conversor rápido de medidas industriais (milímetros, polegadas milesimais, frações e leitura de paquímetro).",
   "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

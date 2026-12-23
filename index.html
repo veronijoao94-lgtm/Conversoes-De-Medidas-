@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <title>Conversor Industrial Medidas</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root {
       --bg: #0f172a;
@@ -169,7 +172,6 @@
       justify-content: center;
     }
     .info-backdrop.open { display: flex; }
-    /* Somente este exemplo abre as informações no topo da tela. */
     .info-backdrop.paq-frac-top { align-items: flex-start; }
     .info-backdrop.paq-frac-top .info-sheet {
       border-radius: 0 0 16px 16px;
@@ -243,21 +245,20 @@
       background: var(--bg);
       display: block;
     }
-
     .paqui-example-values[hidden] { display: none; }
     .paqui-example-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
     .paqui-example-box { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 11px 8px; text-align: center; min-width: 0; }
     .paqui-example-box strong { display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
     .paqui-example-box .number { display: block; color: var(--accent); font-size: 21px; font-weight: 800; }
     .paqui-example-box .correct { display: block; color: #4ade80; font-size: 12px; font-weight: 700; margin-top: 5px; }
-    /* Reduz somente a foto do Paquímetro Polegada Fração em 40%. */
     .info-example-img.compact-paq-frac {
       width: 60%;
       max-width: 100%;
       height: auto;
       margin: 0 auto;
     }
-        /* Área principal */
+
+    /* Área principal */
     main {
       flex: 1;
       overflow-y: auto;
@@ -280,7 +281,6 @@
       margin-bottom: 6px;
     }
 
-    /* Campo visual com cursor vertical piscante e sufixo */
     .field-display {
       width: 100%;
       background: var(--bg);
@@ -327,7 +327,6 @@
       flex-shrink: 0;
     }
 
-    /* Área de aviso */
     .notice {
       display: none;
       font-size: 12px;
@@ -345,7 +344,6 @@
       border-color: rgba(239, 68, 68, 0.45);
     }
 
-    /* Grid de resultados */
     .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .result-box {
       background: var(--panel-2);
@@ -362,7 +360,6 @@
       word-break: break-word;
     }
 
-    /* Histórico */
     .history-head {
       display: flex;
       align-items: center;
@@ -403,7 +400,6 @@
       padding: 8px 0;
     }
 
-    /* Teclado numérico */
     .keypad {
       background: var(--panel-2);
       border-top: 1px solid var(--border);
@@ -438,7 +434,6 @@
   </style>
 </head>
 <body>
-  <!-- Menu lateral (drawer) -->
   <div class="backdrop" id="backdrop"></div>
   <nav class="drawer" id="drawer" aria-label="Modos de conversão">
     <div class="drawer-head">
@@ -452,11 +447,10 @@
     <button type="button" class="nav-item" data-mode="paq_mil">Paquimetro Milesimal</button>
     <div class="drawer-footer">
       <button type="button" class="install-btn" id="installAppBtn">Instalar aplicativo</button>
-      <div class="install-hint" id="installHint">No preview o botão simula a instalação do PWA.</div>
+      <div class="install-hint" id="installHint">Instale para usar offline no celular ou PC.</div>
     </div>
   </nav>
 
-  <!-- Folha / Modal inferior de Informações -->
   <div class="info-backdrop" id="infoBackdrop" aria-hidden="true">
     <section class="info-sheet" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
       <div class="info-head">
@@ -477,7 +471,6 @@
     </section>
   </div>
 
-  <!-- Estrutura principal -->
   <div class="app">
     <header>
       <button type="button" class="icon-btn" id="openDrawer" aria-label="Menu">☰</button>
@@ -525,7 +518,14 @@
   </div>
 
   <script>
-    // Suporte a beforeinstallprompt (com fallback visual para teste no preview)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update();
+        }).catch(() => {});
+      });
+    }
+
     let deferredInstallPrompt = null;
     const installAppBtn = document.getElementById('installAppBtn');
     const installHint = document.getElementById('installHint');
@@ -552,9 +552,8 @@
         }
         return;
       }
-      // Feedback amigável quando testado em preview sem manifest externo
       closeDrawer();
-      setNotice('Simulação de instalação PWA: no GitHub Pages este botão aciona a instalação nativa.');
+      setNotice('Use o menu do navegador → "Instalar aplicativo" / "Adicionar à tela inicial".');
     });
 
     if (isStandaloneMode()) {
@@ -562,7 +561,6 @@
       installHint.textContent = 'Aplicativo já instalado neste dispositivo.';
     }
 
-    // Utilitários matemáticos para metrologia
     const gcd = (a, b) => {
       a = Math.abs(Math.round(a));
       b = Math.abs(Math.round(b));
@@ -602,7 +600,6 @@
       return intPart === 0 ? `${sign}${num}/${den}"` : `${sign}${intPart} ${num}/${den}"`;
     }
 
-    // Geração dinâmica dos exemplos visuais em SVG para os 5 modos
     function svgExampleDataUri(modeKey) {
       const diagrams = {
         mm_pol: `
@@ -652,7 +649,6 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    // Definição dos 5 modos de conversão
     const MODES = {
       mm_pol: {
         title: 'Milimetro → Polegada',
@@ -799,7 +795,6 @@
     document.getElementById('openDrawer').onclick = openDrawer;
     document.getElementById('closeDrawer').onclick = closeDrawer;
     backdrop.onclick = closeDrawer;
-
     document.getElementById('openInfoModal').onclick = openInfoModal;
     document.getElementById('closeInfoModal').onclick = closeInfoModal;
     infoBackdrop.onclick = (e) => {
