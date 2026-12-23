@@ -1,4 +1,4 @@
-const CACHE_NAME = "cim-cache-v5";
+const CACHE_NAME = "cim-cache-v7";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
