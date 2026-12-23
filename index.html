@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>Conversor Industrial</title>
+  <title>Conversor Industrial Medidas</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -62,7 +62,7 @@
     .header-title { flex: 1; min-width: 0; }
     .header-title h1 { margin: 0; font-size: 16px; font-weight: 700; }
     .header-title p { white-space: pre-line; margin: 3px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted); }
-    
+
     /* Drawer lateral */
     .backdrop {
       display: none;
@@ -114,7 +114,33 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    .nav-item span.sub { font-size: 11px; color: var(--muted); }
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .install-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .install-btn[hidden] { display: none; }
+    .install-hint {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+      padding: 0 4px;
+    }
 
     main {
       flex: 1;
@@ -160,9 +186,7 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
     }
-    .field-text {
-      white-space: pre;
-    }
+    .field-text { white-space: pre; }
     .cursor-bar {
       display: inline-block;
       width: 2.5px;
@@ -174,9 +198,7 @@
       flex-shrink: 0;
       animation: blink-cursor 1s steps(1, end) infinite;
     }
-    .field-display:not(.active-field) .cursor-bar {
-      display: none;
-    }
+    .field-display:not(.active-field) .cursor-bar { display: none; }
     @keyframes blink-cursor {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -214,18 +236,6 @@
     }
     .result-label { font-size: 11px; color: var(--muted); }
     .result-val { font-size: 20px; font-weight: 800; color: var(--accent); margin-top: 4px; word-break: break-word; }
-    .actions { display: flex; gap: 8px; }
-    .action-btn {
-      flex: 1;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
     .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
     .history-item {
       display: flex;
@@ -270,7 +280,7 @@
   <div class="backdrop" id="backdrop"></div>
   <nav class="drawer" id="drawer">
     <div class="drawer-head">
-      <span>Conversões De Medidas</span>
+      <span>Conversor Industrial Medidas</span>
       <button class="icon-btn" id="closeDrawer" style="width:34px;height:34px;font-size:16px;">✕</button>
     </div>
     <button class="nav-item active" data-mode="mm_pol">Milimetro → Polegada</button>
@@ -278,13 +288,17 @@
     <button class="nav-item" data-mode="mil_frac">Milesimal → Polegada Fração</button>
     <button class="nav-item" data-mode="paq_frac">Paquimetro Polegada Fração</button>
     <button class="nav-item" data-mode="paq_mil">Paquimetro Milesimal</button>
+    <div class="drawer-footer">
+      <button type="button" class="install-btn" id="installAppBtn" hidden>Instalar aplicativo</button>
+      <div class="install-hint" id="installHint">No iPhone (Safari): Compartilhar → Adicionar à Tela de Início.</div>
+    </div>
   </nav>
 
   <div class="app">
     <header>
       <button class="icon-btn" id="openDrawer" aria-label="Menu">☰</button>
       <div class="header-title">
-        <h1 id="modeTitle">Milimetro → Polegada</h1>
+        <h1 id="modeTitle">Conversor Industrial Medidas</h1>
         <p id="modeRule">Milímetros: use vírgula ( , )</p>
       </div>
     </header>
@@ -330,6 +344,60 @@
       });
     }
 
+    // Instalação direta do PWA via menu lateral (Chrome / Edge no PC e Android)
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById('installAppBtn');
+    const installHint = document.getElementById('installHint');
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function syncInstallUi() {
+      if (isStandaloneMode()) {
+        installAppBtn.hidden = true;
+        installHint.textContent = 'Aplicativo já instalado neste dispositivo.';
+        return;
+      }
+      if (deferredInstallPrompt) {
+        installAppBtn.hidden = false;
+        installHint.textContent = 'Toque acima para instalar sem abrir o menu do navegador.';
+      } else {
+        installAppBtn.hidden = true;
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        installHint.textContent = isIos
+          ? 'No iPhone (Safari): Compartilhar → Adicionar à Tela de Início.'
+          : 'Se o botão não aparecer, use o menu do navegador → Instalar aplicativo.';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncInstallUi();
+    });
+
+    installAppBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      syncInstallUi();
+      if (choice && choice.outcome === 'accepted') {
+        closeDrawer();
+        setNotice('Instalação iniciada.');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      syncInstallUi();
+      closeDrawer();
+      setNotice('Aplicativo instalado.');
+    });
+
+    syncInstallUi();
+
     const gcd = (a, b) => {
       a = Math.abs(Math.round(a));
       b = Math.abs(Math.round(b));
@@ -371,8 +439,8 @@
 
     const MODES = {
       mm_pol: {
-        title: 'Milimetro → Polegada',
-        rule: 'Milímetros: use vírgula ( , )',
+        title: 'Conversor Industrial Medidas',
+        rule: 'Milimetro → Polegada · Milímetros: use vírgula ( , )',
         allowDot: false,
         allowComma: true,
         fields: [{ id: 'f1', label: 'Milímetros', value: '25,4', unit: ' mm' }],
@@ -387,8 +455,8 @@
         }
       },
       frac_mm: {
-        title: 'Polegada Fração → Milimetro',
-        rule: 'Use espaço para Polegada Inteira + fração (ex: 1 1/4)',
+        title: 'Conversor Industrial Medidas',
+        rule: 'Polegada Fração → Milimetro · Use espaço para inteira + fração (ex: 1 1/4)',
         allowDot: true,
         allowComma: true,
         fields: [{ id: 'f1', label: 'Fração de Polegada', value: '5/8', unit: '"' }],
@@ -402,8 +470,8 @@
         }
       },
       mil_frac: {
-        title: 'Milesimal → Polegada Fração',
-        rule: 'Milesimal: use ponto ( . )',
+        title: 'Conversor Industrial Medidas',
+        rule: 'Milesimal → Polegada Fração · Milesimal: use ponto ( . )',
         allowDot: true,
         allowComma: false,
         fields: [{ id: 'f1', label: 'Polegada Milesimal', value: '0.6250', unit: '"' }],
@@ -418,8 +486,8 @@
         }
       },
       paq_frac: {
-        title: 'Paquimetro Polegada Fração',
-        rule: 'Escala Fixa (16 avos) = Use espaço para Polegada Inteira + fração (ex: 1 3/16)\nNônio (128 avos) = Colocar a fração que coincide\nObservação = quando tiver fração Par, pode digitar normal pois a calculadora simplifica para a conversao final',
+        title: 'Conversor Industrial Medidas',
+        rule: 'Paquimetro Polegada Fração · Escala Fixa (16 avos) + Nônio (128 avos)\nFrações pares simplificam automaticamente no resultado final',
         allowDot: true,
         allowComma: true,
         fields: [
@@ -436,8 +504,8 @@
         }
       },
       paq_mil: {
-        title: 'Paquimetro Milesimal',
-        rule: 'Escala Fixa = Usar ( / ) para separar Polegada inteira c/ Traço (ex: 1"/3 Traços)\nNônio = Colocar o numero do Traço que coincidir',
+        title: 'Conversor Industrial Medidas',
+        rule: 'Paquimetro Milesimal · Escala Fixa: use ( / ) para inteira/traços (ex: 7/3)\nNônio: número do traço que coincidir',
         allowDot: true,
         allowComma: false,
         fields: [
@@ -481,7 +549,11 @@
       noticeBox.className = isError ? 'notice visible error' : 'notice visible';
     }
 
-    function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
+    function openDrawer() {
+      syncInstallUi();
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+    }
     function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
 
     document.getElementById('openDrawer').onclick = openDrawer;
@@ -491,12 +563,8 @@
     function updateFieldDisplay(fieldId) {
       const txtEl = document.getElementById('txt_' + fieldId);
       const wrapEl = document.getElementById('inp_' + fieldId);
-      if (txtEl) {
-        txtEl.textContent = values[fieldId] || '';
-      }
-      if (wrapEl) {
-        wrapEl.scrollLeft = wrapEl.scrollWidth;
-      }
+      if (txtEl) txtEl.textContent = values[fieldId] || '';
+      if (wrapEl) wrapEl.scrollLeft = wrapEl.scrollWidth;
     }
 
     function renderMode(modeKey) {
@@ -666,16 +734,12 @@
       const inputStr = Object.values(values).filter((val) => String(val || '').trim() !== '').join(' + ');
       const outputStr = lastResults.map((r) => r.val).join(' / ');
       if (!inputStr || !outputStr) return;
-      const modeTitle = MODES[currentMode].title;
+      const modeTitle = MODES[currentMode].rule.split(' · ')[0];
       const items = getHistory();
       if (items.length > 0 && items[0].mode === modeTitle && items[0].input === inputStr && items[0].output === outputStr) {
         return;
       }
-      items.unshift({
-        mode: modeTitle,
-        input: inputStr,
-        output: outputStr
-      });
+      items.unshift({ mode: modeTitle, input: inputStr, output: outputStr });
       historiesByMode[currentMode] = items.slice(0, 50);
       renderHistory();
     }
@@ -686,10 +750,8 @@
       noticeBox.className = 'notice';
     };
 
-    // Remove o antigo histórico persistente da versão anterior.
     try { localStorage.removeItem('conv_ind_hist'); } catch (e) {}
 
-    // Ao sair da página, os dados de toda a sessão são descartados.
     window.addEventListener('pagehide', () => {
       historiesByMode = {};
       fieldValuesByMode = {};

@@ -1,5 +1,5 @@
 {
-  "name": "Conversor Industrial",
+  "name": "Conversor Industrial Medidas",
   "short_name": "Conv. Ind.",
   "description": "Conversões de medidas industriais e leitura de paquímetro.",
   "start_url": "./index.html",
