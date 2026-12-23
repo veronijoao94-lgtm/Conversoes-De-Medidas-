@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Conv. Ind." />
+  <meta name="apple-mobile-web-app-title" content="Conversor Industrial Medidas" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -280,7 +280,7 @@
   <div class="backdrop" id="backdrop"></div>
   <nav class="drawer" id="drawer">
     <div class="drawer-head">
-      <span>Conversor Industrial Medidas</span>
+      <span>Conversões</span>
       <button class="icon-btn" id="closeDrawer" style="width:34px;height:34px;font-size:16px;">✕</button>
     </div>
     <button class="nav-item active" data-mode="mm_pol">Milimetro → Polegada</button>
@@ -298,7 +298,7 @@
     <header>
       <button class="icon-btn" id="openDrawer" aria-label="Menu">☰</button>
       <div class="header-title">
-        <h1 id="modeTitle">Conversor Industrial Medidas</h1>
+        <h1 id="modeTitle">Milimetro → Polegada</h1>
         <p id="modeRule">Milímetros: use vírgula ( , )</p>
       </div>
     </header>
@@ -439,8 +439,8 @@
 
     const MODES = {
       mm_pol: {
-        title: 'Conversor Industrial Medidas',
-        rule: 'Milimetro → Polegada · Milímetros: use vírgula ( , )',
+        title: 'Milimetro → Polegada',
+        rule: 'Milímetros: use vírgula ( , )',
         allowDot: false,
         allowComma: true,
         fields: [{ id: 'f1', label: 'Milímetros', value: '25,4', unit: ' mm' }],
@@ -455,8 +455,8 @@
         }
       },
       frac_mm: {
-        title: 'Conversor Industrial Medidas',
-        rule: 'Polegada Fração → Milimetro · Use espaço para inteira + fração (ex: 1 1/4)',
+        title: 'Polegada Fração → Milimetro',
+        rule: 'Use espaço para inteira + fração (ex: 1 1/4)',
         allowDot: true,
         allowComma: true,
         fields: [{ id: 'f1', label: 'Fração de Polegada', value: '5/8', unit: '"' }],
@@ -470,8 +470,8 @@
         }
       },
       mil_frac: {
-        title: 'Conversor Industrial Medidas',
-        rule: 'Milesimal → Polegada Fração · Milesimal: use ponto ( . )',
+        title: 'Milesimal → Polegada Fração',
+        rule: 'Milesimal: use ponto ( . )',
         allowDot: true,
         allowComma: false,
         fields: [{ id: 'f1', label: 'Polegada Milesimal', value: '0.6250', unit: '"' }],
@@ -486,8 +486,8 @@
         }
       },
       paq_frac: {
-        title: 'Conversor Industrial Medidas',
-        rule: 'Paquimetro Polegada Fração · Escala Fixa (16 avos) + Nônio (128 avos)\nFrações pares simplificam automaticamente no resultado final',
+        title: 'Paquimetro Polegada Fração',
+        rule: 'Escala Fixa (16 avos) + Nônio (128 avos)\nFrações pares simplificam automaticamente no resultado final',
         allowDot: true,
         allowComma: true,
         fields: [
@@ -504,8 +504,8 @@
         }
       },
       paq_mil: {
-        title: 'Conversor Industrial Medidas',
-        rule: 'Paquimetro Milesimal · Escala Fixa: use ( / ) para inteira/traços (ex: 7/3)\nNônio: número do traço que coincidir',
+        title: 'Paquimetro Milesimal',
+        rule: 'Escala Fixa: use ( / ) para inteira/traços (ex: 7/3)\nNônio: número do traço que coincidir',
         allowDot: true,
         allowComma: false,
         fields: [
@@ -536,7 +536,6 @@
     let activeFieldId = 'f1';
     let values = {};
     let lastResults = [];
-    // Dados temporários apenas desta abertura do aplicativo.
     let historiesByMode = {};
     let fieldValuesByMode = {};
 
@@ -696,7 +695,6 @@
       handleInputKey(btn.dataset.key);
     });
 
-    // Teclado físico do PC sem abrir teclado virtual no celular
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const key = e.key;
@@ -734,7 +732,7 @@
       const inputStr = Object.values(values).filter((val) => String(val || '').trim() !== '').join(' + ');
       const outputStr = lastResults.map((r) => r.val).join(' / ');
       if (!inputStr || !outputStr) return;
-      const modeTitle = MODES[currentMode].rule.split(' · ')[0];
+      const modeTitle = MODES[currentMode].title;
       const items = getHistory();
       if (items.length > 0 && items[0].mode === modeTitle && items[0].input === inputStr && items[0].output === outputStr) {
         return;
