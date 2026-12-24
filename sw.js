@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cim-cache-v12';
+const CACHE_NAME = 'cim-cache-v13';
 const ASSETS = [
   './',
   './index.html',

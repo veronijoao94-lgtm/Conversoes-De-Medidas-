@@ -2229,13 +2229,7 @@
       const MIL_NONIO_STEP = MIL_PX_PER_025 * 0.96;
 
       try {
-        const saved = localStorage.getItem('conv_industrial_history_v1');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && typeof parsed === 'object') {
-            historyByMode = Object.assign({}, historyByMode, parsed);
-          }
-        }
+        localStorage.removeItem('conv_industrial_history_v1');
       } catch (_) {}
 
       function saveHistory() {
@@ -2264,6 +2258,9 @@
       function closeDrawer() {
         drawer.classList.remove('open');
         backdrop.classList.remove('open');
+        document.querySelectorAll('.acc-group').forEach(function (group) {
+          group.classList.remove('expanded');
+        });
       }
 
       // --- Simulador Interativo: Polegada Fração ---
@@ -3166,6 +3163,32 @@
           }
         }
       });
+
+      function clearSessionData() {
+        try {
+          localStorage.removeItem('conv_industrial_history_v1');
+        } catch (_) {}
+        Object.keys(fieldValues).forEach(function (m) {
+          Object.keys(fieldValues[m]).forEach(function (k) {
+            fieldValues[m][k] = '';
+          });
+        });
+        Object.keys(cursorPosByMode).forEach(function (m) {
+          Object.keys(cursorPosByMode[m]).forEach(function (k) {
+            cursorPosByMode[m][k] = 0;
+          });
+        });
+        Object.keys(historyByMode).forEach(function (m) {
+          historyByMode[m] = [];
+        });
+        calcExpr = '';
+        calcVal = '0';
+        calcCursorPos = 1;
+        calcJustEvaluated = false;
+      }
+
+      window.addEventListener('pagehide', clearSessionData);
+      window.addEventListener('beforeunload', clearSessionData);
 
       // Inicialização
       renderMode('mm_pol');
