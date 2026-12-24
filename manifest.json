@@ -1,15 +1,18 @@
 {
   "name": "Conversor Industrial Medidas",
-  "short_name": "Medidas Ind.",
+  "short_name": "Conversor Medidas",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
+  "description": "Conversor industrial de medidas, paquímetros interativos e calculadoras.",
   "icons": [
     {
       "src": "icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

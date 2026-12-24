@@ -507,6 +507,15 @@
       box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
     }
     .field-text { white-space: pre; }
+    .cursor-char {
+      display: inline-block;
+      min-width: 2px;
+      border-left: 2.5px solid var(--accent);
+      padding-left: 1px;
+      margin-right: 1px;
+      animation: blink-cursor 1s steps(1, end) infinite;
+    }
+    .field-display:not(.active-field) .cursor-char { border-left-color: transparent; animation: none; }
     .cursor-bar {
       display: inline-block;
       width: 2.5px;
@@ -546,6 +555,12 @@
       text-align: right;
       min-height: 42px;
       word-break: break-all;
+    }
+    .calc-val .cursor-char {
+      border-left: 2.5px solid var(--accent);
+      padding-left: 1px;
+      margin-right: 0;
+      animation: blink-cursor 1s steps(1, end) infinite;
     }
 
     /* Aviso */
@@ -678,8 +693,8 @@
       border-color: var(--accent);
     }
     .key.space {
-      grid-column: span 4;
-      height: 42px;
+      grid-column: span 2;
+      height: 48px;
       font-size: 14px;
       letter-spacing: 1px;
     }
@@ -821,7 +836,9 @@
       <button type="button" class="key" data-key="," id="keyComma">,</button>
       <button type="button" class="key" data-key="0">0</button>
       <button type="button" class="key eq" data-key="=">=</button>
-      <button type="button" class="key space" data-key=" ">⎵ ESPAÇO</button>
+      <button type="button" class="key op" data-key="LEFT" aria-label="Mover cursor para esquerda">←</button>
+      <button type="button" class="key space" data-key=" " style="grid-column: span 2;">⎵ ESPAÇO</button>
+      <button type="button" class="key op" data-key="RIGHT" aria-label="Mover cursor para direita">→</button>
     </div>
 
     <!-- Teclado Calculadora Normal -->
@@ -845,6 +862,8 @@
       <button type="button" class="key" data-ckey="0">0</button>
       <button type="button" class="key" data-ckey=".">.</button>
       <button type="button" class="key eq span-2" data-ckey="=">=</button>
+      <button type="button" class="key op span-2" data-ckey="LEFT" aria-label="Mover cursor para esquerda">←</button>
+      <button type="button" class="key op span-2" data-ckey="RIGHT" aria-label="Mover cursor para direita">→</button>
     </div>
 
     <!-- Teclado Calculadora Científica -->
@@ -879,6 +898,8 @@
       <button type="button" class="key" data-skey=".">.</button>
       <button type="button" class="key op" data-skey="+">+</button>
       <button type="button" class="key eq" data-skey="=">=</button>
+      <button type="button" class="key op span-2" data-skey="LEFT" aria-label="Mover cursor para esquerda">←</button>
+      <button type="button" class="key op" data-skey="RIGHT" style="grid-column: span 3;" aria-label="Mover cursor para direita">→</button>
     </div>
   </div>
 
@@ -1326,6 +1347,13 @@
       // --- Estado da aplicação ---
       let currentMode = 'mm_pol';
       let activeFieldId = 'mm';
+      let cursorPosByMode = {
+        mm_pol: { mm: 0 },
+        frac_mm: { frac: 0 },
+        mil_frac: { mil: 0 },
+        paq_frac: { fixa: 0, nonio: 0 },
+        paq_mil: { fixa: 0, nonio: 0 }
+      };
       let fieldValues = {
         mm_pol: { mm: '' },
         frac_mm: { frac: '' },
@@ -1346,6 +1374,7 @@
       // Estado das Calculadoras
       let calcExpr = '';
       let calcVal = '0';
+      let calcCursorPos = 1;
       let calcJustEvaluated = false;
       let isDeg = true;
 
@@ -1656,12 +1685,31 @@
       }
 
       // --- Renderização de Inputs, Resultados e Histórico ---
+      function getCursorPos(modeKey, fieldId) {
+        if (!cursorPosByMode[modeKey]) cursorPosByMode[modeKey] = {};
+        const val = (fieldValues[modeKey] && fieldValues[modeKey][fieldId]) || '';
+        let pos = cursorPosByMode[modeKey][fieldId];
+        if (typeof pos !== 'number' || Number.isNaN(pos)) pos = val.length;
+        pos = Math.max(0, Math.min(val.length, pos));
+        cursorPosByMode[modeKey][fieldId] = pos;
+        return pos;
+      }
+      function setCursorPos(modeKey, fieldId, pos) {
+        if (!cursorPosByMode[modeKey]) cursorPosByMode[modeKey] = {};
+        const val = (fieldValues[modeKey] && fieldValues[modeKey][fieldId]) || '';
+        cursorPosByMode[modeKey][fieldId] = Math.max(0, Math.min(val.length, pos));
+      }
+
       function renderInputs() {
         const cfg = MODES[currentMode];
         if (cfg.type !== 'conv') {
+          calcCursorPos = Math.max(0, Math.min(calcVal.length, calcCursorPos));
+          const cBefore = calcVal.slice(0, calcCursorPos);
+          const cAt = calcVal.slice(calcCursorPos, calcCursorPos + 1);
+          const cAfter = calcVal.slice(calcCursorPos + 1);
           inputsArea.innerHTML =
             '<div class="calc-expr">' + (calcExpr || '') + '</div>' +
-            '<div class="calc-val">' + calcVal + '</div>';
+            '<div class="calc-val">' + cBefore + '<span class="cursor-char">' + (cAt || '\u00A0') + '</span>' + cAfter + '</div>';
           return;
         }
 
@@ -1673,9 +1721,16 @@
           return (
             '<div class="field-group">' +
               '<label for="field-' + f.id + '">' + f.label + '</label>' +
-              '<div class="field-display ' + (isActive ? 'active-field' : '') + '" id="field-' + f.id + '" data-field-id="' + f.id + '" tabindex="0">' +
-                '<span class="field-text">' + val + '</span><span class="cursor-bar"></span>' + unitHtml +
-              '</div>' +
+              (function () {
+                const cPos = getCursorPos(currentMode, f.id);
+                const before = val.slice(0, cPos);
+                const atChar = val.slice(cPos, cPos + 1);
+                const after = val.slice(cPos + 1);
+                const inner = isActive
+                  ? ('<span class="field-text">' + before + '</span><span class="cursor-char">' + (atChar || '\u00A0') + '</span><span class="field-text">' + after + '</span>')
+                  : ('<span class="field-text">' + val + '</span>');
+                return '<div class="field-display ' + (isActive ? 'active-field' : '') + '" id="field-' + f.id + '" data-field-id="' + f.id + '" tabindex="0">' + inner + unitHtml + '</div>';
+              })() +
             '</div>'
           );
         }).join('');
@@ -1805,38 +1860,60 @@
         const cfg = MODES[currentMode];
         const vals = fieldValues[currentMode];
         const currentVal = vals[activeFieldId] || '';
+        const pos = getCursorPos(currentMode, activeFieldId);
+
+        if (key === 'LEFT') {
+          setCursorPos(currentMode, activeFieldId, pos - 1);
+          renderInputs();
+          return;
+        }
+        if (key === 'RIGHT') {
+          setCursorPos(currentMode, activeFieldId, pos + 1);
+          renderInputs();
+          return;
+        }
 
         if (key === '.') {
           if (!cfg.allowDot) {
             setNotice('Ponto (.) bloqueado neste modo. Use vírgula (,).', true);
             return;
           }
-          vals[activeFieldId] = currentVal + '.';
+          vals[activeFieldId] = currentVal.slice(0, pos) + '.' + currentVal.slice(pos);
+          setCursorPos(currentMode, activeFieldId, pos + 1);
           setNotice('', false);
         } else if (key === ',') {
           if (!cfg.allowComma) {
             setNotice('Vírgula (,) bloqueada neste modo. Use ponto (.).', true);
             return;
           }
-          vals[activeFieldId] = currentVal + ',';
+          vals[activeFieldId] = currentVal.slice(0, pos) + ',' + currentVal.slice(pos);
+          setCursorPos(currentMode, activeFieldId, pos + 1);
           setNotice('', false);
         } else if (key === 'C') {
-          cfg.fields.forEach(function (f) { vals[f.id] = ''; });
+          cfg.fields.forEach(function (f) {
+            vals[f.id] = '';
+            setCursorPos(currentMode, f.id, 0);
+          });
           activeFieldId = cfg.fields[0].id;
           setNotice('Campos limpos.', false);
         } else if (key === 'BACK') {
-          vals[activeFieldId] = currentVal.slice(0, -1);
+          if (pos > 0) {
+            vals[activeFieldId] = currentVal.slice(0, pos - 1) + currentVal.slice(pos);
+            setCursorPos(currentMode, activeFieldId, pos - 1);
+          }
           setNotice('', false);
         } else if (key === '=') {
           updateCalculation(true);
           return;
         } else if (key === ' ') {
           if (currentVal && !currentVal.endsWith(' ')) {
-            vals[activeFieldId] = currentVal + ' ';
+            vals[activeFieldId] = currentVal.slice(0, pos) + ' ' + currentVal.slice(pos);
+            setCursorPos(currentMode, activeFieldId, pos + 1);
           }
           setNotice('', false);
         } else {
-          vals[activeFieldId] = currentVal + key;
+          vals[activeFieldId] = currentVal.slice(0, pos) + key + currentVal.slice(pos);
+          setCursorPos(currentMode, activeFieldId, pos + 1);
           setNotice('', false);
         }
 
@@ -1851,9 +1928,20 @@
           degRadBtn.classList.toggle('deg-active', isDeg);
           return;
         }
+        if (k === 'LEFT') {
+          calcCursorPos = Math.max(0, calcCursorPos - 1);
+          renderInputs();
+          return;
+        }
+        if (k === 'RIGHT') {
+          calcCursorPos = Math.min(calcVal.length, calcCursorPos + 1);
+          renderInputs();
+          return;
+        }
         if (k === 'C') {
           calcExpr = '';
           calcVal = '0';
+          calcCursorPos = 1;
           calcJustEvaluated = false;
           setNotice('', false);
           renderInputs();
@@ -1863,9 +1951,17 @@
           if (calcJustEvaluated) {
             calcExpr = '';
             calcVal = '0';
+            calcCursorPos = 1;
             calcJustEvaluated = false;
-          } else {
-            calcVal = calcVal.length > 1 ? calcVal.slice(0, -1) : '0';
+          } else if (calcCursorPos > 0) {
+            const nextVal = calcVal.slice(0, calcCursorPos - 1) + calcVal.slice(calcCursorPos);
+            if (!nextVal) {
+              calcVal = '0';
+              calcCursorPos = 1;
+            } else {
+              calcVal = nextVal;
+              calcCursorPos = Math.max(0, calcCursorPos - 1);
+            }
           }
           renderInputs();
           return;
@@ -1884,10 +1980,12 @@
             renderHistory();
             calcExpr = expr + ' =';
             calcVal = resStr;
+            calcCursorPos = calcVal.length;
             calcJustEvaluated = true;
             setNotice('', false);
           } catch (err) {
             calcVal = 'Erro';
+            calcCursorPos = calcVal.length;
             calcJustEvaluated = true;
             setNotice(err.message || 'Erro de cálculo.', true);
           }
@@ -1899,12 +1997,16 @@
         if (calcJustEvaluated && /[0-9.(π]|sin|cos|tan|sqrt|log|ln/.test(tok)) {
           calcExpr = '';
           calcVal = tok;
+          calcCursorPos = calcVal.length;
         } else if (calcVal === '0' && /[0-9.π(]|sin|cos|tan|sqrt|log|ln/.test(tok)) {
           calcVal = tok === '.' ? '0.' : tok;
+          calcCursorPos = calcVal.length;
         } else if (calcVal === 'Erro') {
           calcVal = tok;
+          calcCursorPos = calcVal.length;
         } else {
-          calcVal += tok;
+          calcVal = calcVal.slice(0, calcCursorPos) + tok + calcVal.slice(calcCursorPos);
+          calcCursorPos += tok.length;
         }
         calcJustEvaluated = false;
         renderInputs();
@@ -2051,7 +2153,13 @@
 
         const cfg = MODES[currentMode];
         if (cfg.type === 'conv') {
-          if (/^[0-9]$/.test(e.key) || e.key === '/' || e.key === '.' || e.key === ',' || e.key === ' ') {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            handleKey('LEFT');
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            handleKey('RIGHT');
+          } else if (/^[0-9]$/.test(e.key) || e.key === '/' || e.key === '.' || e.key === ',' || e.key === ' ') {
             e.preventDefault();
             handleKey(e.key);
           } else if (e.key === 'Backspace') {
@@ -2065,7 +2173,13 @@
             handleKey('C');
           }
         } else {
-          if (/^[0-9.+\-*/()^%]$/.test(e.key)) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            handleCalcKey('LEFT');
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            handleCalcKey('RIGHT');
+          } else if (/^[0-9.+\-*/()^%]$/.test(e.key)) {
             e.preventDefault();
             handleCalcKey(e.key);
           } else if (e.key === 'Backspace') {
