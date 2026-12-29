@@ -1043,6 +1043,153 @@
       flex-shrink: 0;
       border-radius: 2px;
     }
+    /* Estilos para o Nível Digital */
+    .level-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 12px;
+    }
+    .level-status {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+    }
+    .level-status.is-level {
+      background: rgba(74, 222, 128, 0.18);
+      color: var(--success);
+    }
+    .level-tube {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #0b1220 0%, #1e293b 50%, #0b1220 100%);
+      border: 2px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .level-tube.is-level {
+      border-color: var(--success);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+    }
+    .level-center-mark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      border-left: 2px solid rgba(248, 250, 252, 0.55);
+      border-right: 2px solid rgba(248, 250, 252, 0.55);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .level-bubble {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 65%, #b45309 100%);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+      transition: transform 0.08s linear;
+      z-index: 1;
+    }
+    .level-tube.is-level .level-bubble {
+      background: radial-gradient(circle at 35% 30%, #bbf7d0, #4ade80 65%, #15803d 100%);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
+    }
+    .level-bull-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1e293b 0%, #0b1220 100%);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .level-bull-wrap.is-level {
+      border-color: var(--success);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.25);
+    }
+    .level-bull-ring {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid rgba(248, 250, 252, 0.55);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .level-bull-bubble {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 65%, #b45309 100%);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+      transition: transform 0.08s linear;
+      z-index: 1;
+    }
+    .level-bull-wrap.is-level .level-bull-bubble {
+      background: radial-gradient(circle at 35% 30%, #bbf7d0, #4ade80 65%, #15803d 100%);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
+    }
+    .level-readouts {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .level-readout-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .level-readout-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .level-readout-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .level-readout-val.is-level { color: var(--success); }
+    .level-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .level-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .level-btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .level-btn:active { filter: brightness(1.15); }
   </style>
 </head>
 <body>
@@ -1099,6 +1246,7 @@
     </div>
     <button type="button" class="nav-direct" data-mode="calc_basic">🔢 Calculadora Normal</button>
     <button type="button" class="nav-direct" data-mode="calc_sci">📐 Calculadora Científica</button>
+    <button type="button" class="nav-direct" data-mode="nivel_digital">🧭 Nível Digital</button>
     <div class="drawer-install-wrap">
       <button type="button" class="install-app-btn" id="installAppBtn">📲 Instalar Aplicativo</button>
     </div>
@@ -1918,9 +2066,15 @@
           }
         },
         calc_basic: { title: 'Calculadora Normal', type: 'calc_basic' },
-        calc_sci: { title: 'Calculadora Científica', type: 'calc_sci' }
+        calc_sci: { title: 'Calculadora Científica', type: 'calc_sci' },
+        nivel_digital: { title: 'Nível Digital', type: 'level' }
       };
       let currentMode = 'mm_pol';
+      // Estado do Nível Digital
+      let levelActive = false;
+      let levelBeta = 0, levelGamma = 0;
+      let levelZeroBeta = 0, levelZeroGamma = 0;
+      let levelHandlerBound = false;
       let activeFieldId = 'mm';
       let cursorPosByMode = { mm_pol:{mm:0}, frac_mm:{frac:0}, mil_frac:{mil:0}, paq_frac:{fixa:0,nonio:0}, paq_mil:{fixa:0,nonio:0}, tol_ajuste:{nom:0,sup:0,inf:0}, ang_inclinacao:{L:3,H:2,C:0,A:0}, rugosidade:{ra:0}, rpm_vc:{vc:0,diam:0}, peso_mat:{diam:0,comp:0}, pressao_forca:{bar:0}, torque:{nm:0}, temperatura:{c:0} };
       let fieldValues = { mm_pol:{mm:''}, frac_mm:{frac:''}, mil_frac:{mil:''}, paq_frac:{fixa:'',nonio:''}, paq_mil:{fixa:'',nonio:''}, tol_ajuste:{nom:'',sup:'',inf:''}, ang_inclinacao:{L:'100',H:'30',C:'',A:''}, rugosidade:{ra:''}, rpm_vc:{vc:'',diam:''}, peso_mat:{diam:'',comp:''}, pressao_forca:{bar:''}, torque:{nm:''}, temperatura:{c:''} };
@@ -1941,6 +2095,19 @@
       const MIL_X0 = 52, MIL_PX_PER_025 = 7.4, MIL_PX_PER_001 = MIL_PX_PER_025 / 25, MIL_NONIO_STEP = MIL_PX_PER_025 * 0.96;
       try { localStorage.removeItem('conv_industrial_history_v1'); } catch (_) {}
       function saveHistory() { try { localStorage.setItem('conv_industrial_history_v1', JSON.stringify(historyByMode)); } catch (_) {} }
+      function getCursorPos(mode, fieldId) {
+        const val = (fieldValues[mode] && fieldValues[mode][fieldId]) ? String(fieldValues[mode][fieldId]) : '';
+        const map = cursorPosByMode[mode] || (cursorPosByMode[mode] = {});
+        const raw = typeof map[fieldId] === 'number' ? map[fieldId] : val.length;
+        const clamped = Math.max(0, Math.min(val.length, raw));
+        map[fieldId] = clamped;
+        return clamped;
+      }
+      function setCursorPos(mode, fieldId, pos) {
+        const val = (fieldValues[mode] && fieldValues[mode][fieldId]) ? String(fieldValues[mode][fieldId]) : '';
+        const map = cursorPosByMode[mode] || (cursorPosByMode[mode] = {});
+        map[fieldId] = Math.max(0, Math.min(val.length, pos));
+      }
       function setNotice(msg, isError) {
         if (!msg) { noticeBox.classList.remove('visible', 'error'); return; }
         noticeBox.textContent = msg;
@@ -2092,25 +2259,25 @@
         if (!err) {
           if (pair.has('L') && pair.has('H')) {
             C = Math.sqrt(L * L + H * H);
-            A = (Math.atan(H / L) * 180) / Math.PI;
-          } else if (pair.has('A') && pair.has('H')) {
-            const rad = (A * Math.PI) / 180;
-            C = H / Math.sin(rad);
-            L = H / Math.tan(rad);
+            A = (Math.atan2(H, L) * 180) / Math.PI;
+          } else if (pair.has('L') && pair.has('C')) {
+            if (C <= L) err = 'Comprimento (C) deve ser maior que Largura (L).';
+            else { H = Math.sqrt(C * C - L * L); A = (Math.atan2(H, L) * 180) / Math.PI; }
+          } else if (pair.has('H') && pair.has('C')) {
+            if (C <= H) err = 'Comprimento (C) deve ser maior que Altura (H).';
+            else { L = Math.sqrt(C * C - H * H); A = (Math.atan2(H, L) * 180) / Math.PI; }
           } else if (pair.has('L') && pair.has('A')) {
             const rad = (A * Math.PI) / 180;
             H = L * Math.tan(rad);
             C = L / Math.cos(rad);
-          } else if (pair.has('L') && pair.has('C')) {
-            if (C <= L) err = 'Comprimento (C) deve ser maior que a Largura (L).';
-            else { H = Math.sqrt(C * C - L * L); A = (Math.acos(L / C) * 180) / Math.PI; }
-          } else if (pair.has('H') && pair.has('C')) {
-            if (C <= H) err = 'Comprimento (C) deve ser maior que a Altura (H).';
-            else { L = Math.sqrt(C * C - H * H); A = (Math.asin(H / C) * 180) / Math.PI; }
-          } else if (pair.has('A') && pair.has('C')) {
+          } else if (pair.has('H') && pair.has('A')) {
             const rad = (A * Math.PI) / 180;
-            H = C * Math.sin(rad);
+            L = H / Math.tan(rad);
+            C = H / Math.sin(rad);
+          } else if (pair.has('C') && pair.has('A')) {
+            const rad = (A * Math.PI) / 180;
             L = C * Math.cos(rad);
+            H = C * Math.sin(rad);
           }
         }
         if (err) {
@@ -2118,76 +2285,109 @@
           return;
         }
         angSolvedValues = { L: L, H: H, C: C, A: A };
+        angMissingFields.forEach(function (f) { angOrigins[f] = 'calc'; });
         angHasValidSolution = true;
-        ANG_FIELDS.forEach(function (f) { if (!pair.has(f)) angOrigins[f] = 'calc'; });
         if (showFeedback && currentMode === 'ang_inclinacao') setNotice('', false);
       }
-      function renderModalTriangle() {
-        if (!triangleModalSvg || !modalValuesSummary) return;
-        const vals = fieldValues.ang_inclinacao;
-        const deg = angHasValidSolution ? angSolvedValues.A : 18;
-        const clamped = Math.max(8, Math.min(70, deg));
-        const rad = (clamped * Math.PI) / 180;
-        let w = 210, h = w * Math.tan(rad);
-        if (h > 100) { h = 100; w = h / Math.tan(rad); }
-        if (w < 92) w = 92;
-        if (h < 38) h = 38;
-        const x1 = (380 - w) / 2 - 10, y1 = 148, x2 = x1 + w, y2 = y1, x3 = x2, y3 = y1 - h;
-        const colorOf = function (f) {
-          if (angOrigins[f] === 'input') return '#f59e0b';
-          if (angOrigins[f] === 'calc') return '#4ade80';
-          return '#94a3b8';
-        };
-        const cL = colorOf('L'), cH = colorOf('H'), cC = colorOf('C'), cA = colorOf('A');
-        const arcR = Math.min(34, Math.max(22, w * 0.2));
-        const ax = x1 + arcR * Math.cos(-rad), ay = y1 + arcR * Math.sin(-rad);
-        const arcPath = 'M ' + (x1 + arcR).toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + arcR.toFixed(1) + ' ' + arcR.toFixed(1) + ' 0 0 0 ' + ax.toFixed(1) + ' ' + ay.toFixed(1);
-        const midCx = (x1 + x3) / 2, midCy = (y1 + y3) / 2;
-        const rotDeg = (-Math.atan2(y1 - y3, x3 - x1) * 180) / Math.PI;
-        const aLabelX = x1 + (arcR + 18) * Math.cos(-rad / 2), aLabelY = y1 + (arcR + 18) * Math.sin(-rad / 2) + 3;
-        const valLabel = function (f, unit) {
-          if (angOrigins[f] === 'input') return fmtAngShort(parseAngNum(vals[f]), 2) + unit;
-          if (angOrigins[f] === 'calc' && angHasValidSolution) return fmtAngShort(angSolvedValues[f], 2) + unit;
-          return '?';
-        };
-        triangleModalSvg.innerHTML =
-          '<rect width="380" height="185" fill="#0f172a"/>' +
-          '<polygon points="' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' + x3.toFixed(1) + ',' + y3.toFixed(1) + '" fill="rgba(245,158,11,0.1)"/>' +
-          '<path d="M ' + (x2 - 12).toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + (x2 - 12).toFixed(1) + ' ' + (y2 - 12).toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + (y2 - 12).toFixed(1) + '" fill="none" stroke="#475569" stroke-width="1.4"/>' +
-          '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + cL + '" stroke-width="3"/>' +
-          '<line x1="' + x2.toFixed(1) + '" y1="' + y2.toFixed(1) + '" x2="' + x3.toFixed(1) + '" y2="' + y3.toFixed(1) + '" stroke="' + cH + '" stroke-width="3"/>' +
-          '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x3.toFixed(1) + '" y2="' + y3.toFixed(1) + '" stroke="' + cC + '" stroke-width="3"/>' +
-          '<path d="' + arcPath + '" fill="none" stroke="' + cA + '" stroke-width="2.2"/>' +
-          '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (y1 + 22).toFixed(1) + '" text-anchor="middle" fill="' + cL + '" font-size="12" font-weight="800" font-family="Inter, system-ui">L = ' + valLabel('L', ' mm') + '</text>' +
-          '<text x="' + (x2 + 10).toFixed(1) + '" y="' + ((y2 + y3) / 2 + 4).toFixed(1) + '" text-anchor="start" fill="' + cH + '" font-size="12" font-weight="800" font-family="Inter, system-ui">H = ' + valLabel('H', ' mm') + '</text>' +
-          '<g transform="translate(' + midCx.toFixed(1) + ',' + midCy.toFixed(1) + ') rotate(' + rotDeg.toFixed(2) + ')">' +
-            '<rect x="-54" y="-23" width="108" height="17" rx="4" fill="#0f172a" stroke="' + cC + '" stroke-width="0.9"/>' +
-            '<text x="0" y="-11" text-anchor="middle" fill="' + cC + '" font-size="10.5" font-weight="800" font-family="Inter, system-ui">C = ' + valLabel('C', ' mm') + '</text>' +
-          '</g>' +
-          '<text x="' + aLabelX.toFixed(1) + '" y="' + aLabelY.toFixed(1) + '" text-anchor="start" fill="' + cA + '" font-size="12" font-weight="800" font-family="Inter, system-ui">° = ' + valLabel('A', '°') + '</text>';
-        modalValuesSummary.innerHTML = ANG_FIELDS.map(function (f) {
-          const unit = ANG_UNITS[f];
-          const cls = angOrigins[f] === 'input' ? 'is-input' : (angOrigins[f] === 'calc' ? 'is-calc' : 'is-idle');
-          const txt = angOrigins[f] === 'input'
-            ? (vals[f] + unit)
-            : (angOrigins[f] === 'calc' && angHasValidSolution ? (fmtAngShort(angSolvedValues[f], 2) + unit) : '-');
-          return '<div class="info-legend-box"><strong>' + ANG_LABELS[f] + '</strong><span class="' + cls + '">' + txt + '</span></div>';
-        }).join('');
+      function updateLevelUI() {
+        if (currentMode !== 'nivel_digital') return;
+        const tube = document.getElementById('levelTube');
+        const bubble = document.getElementById('levelBubble');
+        const bullWrap = document.getElementById('levelBullWrap');
+        const bullBubble = document.getElementById('levelBullBubble');
+        const statusEl = document.getElementById('levelStatus');
+        const degEl = document.getElementById('levelDegVal');
+        const pctEl = document.getElementById('levelPctVal');
+        if (!tube || !bubble || !bullWrap || !bullBubble || !statusEl || !degEl || !pctEl) return;
+
+        const adjGamma = levelGamma - levelZeroGamma;
+        const adjBeta = levelBeta - levelZeroBeta;
+        const isLevel = Math.abs(adjGamma) <= 0.5 && Math.abs(adjBeta) <= 0.5;
+        const pct = Math.tan((Math.min(89, Math.abs(adjGamma)) * Math.PI) / 180) * 100;
+
+        const maxTubePx = Math.max(40, (tube.clientWidth - 48) / 2);
+        const tx = Math.max(-1, Math.min(1, adjGamma / 45)) * maxTubePx;
+        bubble.style.transform = 'translateX(' + tx.toFixed(1) + 'px)';
+
+        const maxBullPx = 50;
+        const bx = Math.max(-1, Math.min(1, adjGamma / 30)) * maxBullPx;
+        const by = Math.max(-1, Math.min(1, adjBeta / 30)) * maxBullPx;
+        bullBubble.style.transform = 'translate(' + bx.toFixed(1) + 'px, ' + by.toFixed(1) + 'px)';
+
+        tube.classList.toggle('is-level', isLevel);
+        bullWrap.classList.toggle('is-level', isLevel);
+        statusEl.classList.toggle('is-level', isLevel);
+        degEl.classList.toggle('is-level', isLevel);
+        pctEl.classList.toggle('is-level', isLevel);
+        statusEl.textContent = !levelActive ? 'Sensor aguardando' : (isLevel ? 'Nivelado ✓' : 'Ajustando...');
+        degEl.textContent = formatComma(adjGamma, 1) + '°';
+        pctEl.textContent = formatComma(pct, 1) + '%';
       }
-      function getCursorPos(modeKey, fieldId) {
-        if (!cursorPosByMode[modeKey]) cursorPosByMode[modeKey] = {};
-        const val = (fieldValues[modeKey] && fieldValues[modeKey][fieldId]) || '';
-        let pos = cursorPosByMode[modeKey][fieldId];
-        if (typeof pos !== 'number' || Number.isNaN(pos)) pos = val.length;
-        pos = Math.max(0, Math.min(val.length, pos)); cursorPosByMode[modeKey][fieldId] = pos; return pos;
+      function onDeviceOrientationLevel(e) {
+        if (typeof e.beta === 'number') levelBeta = e.beta;
+        if (typeof e.gamma === 'number') levelGamma = e.gamma;
+        levelActive = true;
+        updateLevelUI();
       }
-      function setCursorPos(modeKey, fieldId, pos) {
-        if (!cursorPosByMode[modeKey]) cursorPosByMode[modeKey] = {};
-        const val = (fieldValues[modeKey] && fieldValues[modeKey][fieldId]) || '';
-        cursorPosByMode[modeKey][fieldId] = Math.max(0, Math.min(val.length, pos));
+      async function startLevelSensor() {
+        if (typeof DeviceOrientationEvent === 'undefined') {
+          setNotice('Este dispositivo não possui sensor de inclinação.', true);
+          return;
+        }
+        try {
+          if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+            const res = await DeviceOrientationEvent.requestPermission();
+            if (res !== 'granted') {
+              setNotice('Permissão do sensor negada pelo navegador.', true);
+              return;
+            }
+          }
+          if (!levelHandlerBound) {
+            window.addEventListener('deviceorientation', onDeviceOrientationLevel, true);
+            levelHandlerBound = true;
+          }
+          levelActive = true;
+          setNotice('Sensor ativado! Apoie o celular na superfície.', false);
+          updateLevelUI();
+        } catch (err) {
+          setNotice('Não foi possível ativar o sensor neste dispositivo.', true);
+        }
       }
       function renderInputs() {
         const cfg = MODES[currentMode];
+        if (cfg.type === 'level') {
+          inputsArea.innerHTML =
+            '<div class="level-card">' +
+              '<span class="level-status" id="levelStatus">Sensor aguardando</span>' +
+              '<div class="level-tube" id="levelTube">' +
+                '<div class="level-center-mark"></div>' +
+                '<div class="level-bubble" id="levelBubble"></div>' +
+              '</div>' +
+              '<div class="level-bull-wrap" id="levelBullWrap">' +
+                '<div class="level-bull-ring"></div>' +
+                '<div class="level-bull-bubble" id="levelBullBubble"></div>' +
+              '</div>' +
+              '<div class="level-readouts">' +
+                '<div class="level-readout-box"><div class="level-readout-label">Inclinação (°)</div><div class="level-readout-val" id="levelDegVal">0,0°</div></div>' +
+                '<div class="level-readout-box"><div class="level-readout-label">Rampa (%)</div><div class="level-readout-val" id="levelPctVal">0,0%</div></div>' +
+              '</div>' +
+              '<div class="level-actions">' +
+                '<button type="button" class="level-btn primary" id="levelStartBtn">Ativar Sensor</button>' +
+                '<button type="button" class="level-btn" id="levelZeroBtn">Zerar / Calibrar</button>' +
+              '</div>' +
+            '</div>';
+          const startBtn = document.getElementById('levelStartBtn');
+          const zeroBtn = document.getElementById('levelZeroBtn');
+          if (startBtn) startBtn.addEventListener('click', startLevelSensor);
+          if (zeroBtn) zeroBtn.addEventListener('click', function () {
+            levelZeroBeta = levelBeta;
+            levelZeroGamma = levelGamma;
+            setNotice('Nível calibrado na posição atual.', false);
+            updateLevelUI();
+          });
+          updateLevelUI();
+          return;
+        }
         if (cfg.type !== 'conv') {
           calcCursorPos = Math.max(0, Math.min(calcVal.length, calcCursorPos));
           const cBefore = calcVal.slice(0, calcCursorPos), cAt = calcVal.slice(calcCursorPos, calcCursorPos + 1), cAfter = calcVal.slice(calcCursorPos + 1);
@@ -2351,6 +2551,11 @@
       }
       function renderHistory() {
         const cfg = MODES[currentMode];
+        if (cfg.type === 'level') {
+          historyLabel.textContent = 'Dica de Uso';
+          historyList.innerHTML = '<div class="history-empty">Toque em <strong>Ativar Sensor</strong> (necessário no iPhone). Use <strong>Zerar / Calibrar</strong> para compensar capinha ou superfície de referência.</div>';
+          return;
+        }
         historyLabel.textContent = cfg.type === 'conv' ? 'Histórico de Medições' : 'Histórico de Cálculos';
         const list = historyByMode[currentMode] || [];
         if (!list.length) { historyList.innerHTML = '<div class="history-empty">Nenhum registro neste modo.</div>'; return; }
@@ -2391,8 +2596,11 @@
         if (!MODES[modeKey]) return;
         currentMode = modeKey; const cfg = MODES[modeKey]; modeTitle.textContent = cfg.title;
         const isConv = cfg.type === 'conv';
+        const isLevel = cfg.type === 'level';
         openInfoModalBtn.hidden = !isConv; keypad.hidden = !isConv; basicKeypad.hidden = cfg.type !== 'calc_basic'; sciKeypad.hidden = cfg.type !== 'calc_sci';
+        resultsArea.hidden = !isConv;
         if (isConv) activeFieldId = cfg.fields[0].id;
+        if (isLevel) startLevelSensor();
         if (modeKey === 'ang_inclinacao') solveAngTriangle(false);
         const spaceBtn = keypad.querySelector('.key[data-key=" "], .key[data-key="NEXT"]');
         if (spaceBtn) {
