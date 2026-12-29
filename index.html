@@ -1948,6 +1948,36 @@
         if (modeKey === 'temperatura') {
           return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><rect x="74" y="26" width="12" height="36" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/><rect x="77" y="36" width="6" height="28" rx="3" fill="#f59e0b"/><circle cx="80" cy="68" r="10" fill="#f59e0b" stroke="#94a3b8" stroke-width="1.5"/><text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">TERMÔMETRO</text><rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 100 °C</text><text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800" font-family="system-ui">212,0 °F</text><text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="system-ui">373,15 K</text></svg>';
         }
+        if (modeKey === 'nivel_digital') {
+          return '<svg class="info-example-svg" viewBox="0 0 360 154" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="360" height="154" rx="8" fill="#0f172a"/>' +
+            '<text x="180" y="18" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">COMO POSICIONAR O CELULAR NAS 3 OPÇÕES</text>' +
+            // Opção 1: Deitado (Mesa)
+            '<rect x="12" y="28" width="104" height="114" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>' +
+            '<line x1="26" y1="88" x2="102" y2="88" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<rect x="34" y="70" width="60" height="14" rx="3" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>' +
+            '<circle cx="64" cy="77" r="2.2" fill="#4ade80"/>' +
+            '<text x="64" y="108" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="800" font-family="system-ui">Deitado (Mesa)</text>' +
+            '<text x="64" y="121" text-anchor="middle" fill="#cbd5e1" font-size="8.2" font-family="system-ui">Costas na horizontal</text>' +
+            '<text x="64" y="133" text-anchor="middle" fill="#4ade80" font-size="8.5" font-weight="700" font-family="system-ui">Reto = 0,0°</text>' +
+            // Opção 2: Em pé (90°)
+            '<rect x="128" y="28" width="104" height="114" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>' +
+            '<line x1="166" y1="42" x2="166" y2="96" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<rect x="170" y="45" width="22" height="48" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>' +
+            '<circle cx="181" cy="87" r="1.8" fill="#94a3b8"/>' +
+            '<text x="180" y="108" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="800" font-family="system-ui">Em pé (90°)</text>' +
+            '<text x="180" y="121" text-anchor="middle" fill="#cbd5e1" font-size="8.2" font-family="system-ui">Costas na parede/pilar</text>' +
+            '<text x="180" y="133" text-anchor="middle" fill="#4ade80" font-size="8.5" font-weight="700" font-family="system-ui">Prumo = 90,0°</text>' +
+            // Opção 3: Base (Borda)
+            '<rect x="244" y="28" width="104" height="114" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>' +
+            '<line x1="258" y1="90" x2="334" y2="90" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<rect x="282" y="42" width="28" height="45" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>' +
+            '<line x1="291" y1="84" x2="301" y2="84" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>' +
+            '<text x="296" y="108" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="800" font-family="system-ui">Base (Borda)</text>' +
+            '<text x="296" y="121" text-anchor="middle" fill="#cbd5e1" font-size="8.2" font-family="system-ui">Apoiado no carregador</text>' +
+            '<text x="296" y="133" text-anchor="middle" fill="#4ade80" font-size="8.5" font-weight="700" font-family="system-ui">Nivelado = 0,0°</text>' +
+          '</svg>';
+        }
         return '<svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="110" rx="8" fill="#0f172a"/><rect x="105" y="14" width="150" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="180" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">EXEMPLO</text><text x="180" y="64" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="800" font-family="system-ui">0.375"</text><text x="180" y="84" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="system-ui">Correto</text></svg>';
       }
       const MODES = {
@@ -2116,7 +2146,11 @@
         },
         calc_basic: { title: 'Calculadora Normal', type: 'calc_basic' },
         calc_sci: { title: 'Calculadora Científica', type: 'calc_sci' },
-        nivel_digital: { title: 'Nível Digital', type: 'level' }
+        nivel_digital: {
+          title: 'Nível Digital',
+          type: 'level',
+          rule: '• Deitado (Mesa): apoie o celular de costas sobre uma superfície horizontal. Nivelado = 0,0°.\n• Em pé (90°): encoste as costas do celular na parede ou pilar para medir o prumo. Reto = 90,0°.\n• Base (Borda): apoie a parte de baixo (do carregador) sobre a peça ou prateleira para medir o desvio lateral sem precisar encostar as costas. Nivelado = 0,0°.'
+        }
       };
       let currentMode = 'mm_pol';
       // Estado do Nível Digital
@@ -2251,6 +2285,9 @@
       }
       function openInfoModal() {
         closeDrawer();
+        const cfg = MODES[currentMode] || {};
+        infoModalTitle.textContent = 'Informações — ' + (cfg.title || '');
+        infoModalRule.textContent = cfg.rule || '';
         const isPaqFrac = currentMode === 'paq_frac', isPaqMil = currentMode === 'paq_mil', isTolAjuste = currentMode === 'tol_ajuste', isAng = currentMode === 'ang_inclinacao', isRugosidade = currentMode === 'rugosidade', hasInteractive = isPaqFrac || isPaqMil;
         infoExampleSvgContainer.hidden = hasInteractive || isAng;
         caliperInteractive.hidden = !hasInteractive;
@@ -2673,7 +2710,7 @@
         currentMode = modeKey; const cfg = MODES[modeKey]; modeTitle.textContent = cfg.title;
         const isConv = cfg.type === 'conv';
         const isLevel = cfg.type === 'level';
-        openInfoModalBtn.hidden = !isConv; keypad.hidden = !isConv; basicKeypad.hidden = cfg.type !== 'calc_basic'; sciKeypad.hidden = cfg.type !== 'calc_sci';
+        openInfoModalBtn.hidden = !(isConv || isLevel); keypad.hidden = !isConv; basicKeypad.hidden = cfg.type !== 'calc_basic'; sciKeypad.hidden = cfg.type !== 'calc_sci';
         resultsArea.hidden = !isConv;
         if (isConv) activeFieldId = cfg.fields[0].id;
         if (isLevel) startLevelSensor();
