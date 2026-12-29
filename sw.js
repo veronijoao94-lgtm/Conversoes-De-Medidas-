@@ -1,5 +1,5 @@
 // Nome do cache com versão atualizada para forçar a limpeza do cache antigo
-const CACHE_NAME = 'conversor-industrial-v2';
+const CACHE_NAME = 'conversor-industrial-v3';
 
 // Instalação: ativa imediatamente o novo Service Worker sem esperar fechar o app
 self.addEventListener('install', function (event) {
