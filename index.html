@@ -1291,6 +1291,7 @@
         <button type="button" class="nav-item" data-mode="pressao_forca">⏲️ Pressão e Força</button>
         <button type="button" class="nav-item" data-mode="torque">🔩 Torque</button>
         <button type="button" class="nav-item" data-mode="temperatura">🌡️ Temperatura</button>
+        <button type="button" class="nav-item" data-mode="tubo_aspiracao">🌀 Tubo de Aspiração (Ø)</button>
       </div>
     </div>
     <button type="button" class="nav-direct" data-mode="calc_basic">🔢 Calculadora Normal</button>
@@ -1948,6 +1949,33 @@
         if (modeKey === 'temperatura') {
           return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><rect x="74" y="26" width="12" height="36" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/><rect x="77" y="36" width="6" height="28" rx="3" fill="#f59e0b"/><circle cx="80" cy="68" r="10" fill="#f59e0b" stroke="#94a3b8" stroke-width="1.5"/><text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">TERMÔMETRO</text><rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 100 °C</text><text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800" font-family="system-ui">212,0 °F</text><text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="system-ui">373,15 K</text></svg>';
         }
+        if (modeKey === 'tubo_aspiracao') {
+          return '<svg class="info-example-svg" viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg">' +
+            '<rect width="360" height="156" rx="8" fill="#0f172a"/>' +
+            '<text x="180" y="18" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO PRÁTICO: SOMA DAS ÁREAS (ASPIRAÇÃO)</text>' +
+            // Ramal 1
+            '<rect x="14" y="30" width="136" height="44" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.4"/>' +
+            '<text x="82" y="47" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800" font-family="system-ui">4 saídas × Ø96 mm</text>' +
+            '<text x="82" y="64" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600" font-family="system-ui">Área: 0,028953 m²</text>' +
+            // Ramal 2
+            '<rect x="14" y="84" width="136" height="44" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.4"/>' +
+            '<text x="82" y="101" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800" font-family="system-ui">10 saídas × Ø148 mm</text>' +
+            '<text x="82" y="118" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600" font-family="system-ui">Área: 0,172034 m²</text>' +
+            // Linhas de união
+            '<path d="M 150 52 L 172 52 L 172 79 L 188 79" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M 150 106 L 172 106 L 172 79" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>' +
+            '<polygon points="194,79 185,74 185,84" fill="#4ade80"/>' +
+            // Tubo Coletor Final
+            '<rect x="196" y="34" width="150" height="90" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.8"/>' +
+            '<text x="271" y="51" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700" font-family="system-ui">TUBO PRINCIPAL (COLETOR)</text>' +
+            '<text x="271" y="66" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600" font-family="system-ui">Área total: 0,200987 m²</text>' +
+            '<text x="271" y="83" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800" font-family="system-ui">Exato: 505,87 mm</text>' +
+            '<rect x="216" y="92" width="110" height="24" rx="6" fill="rgba(74,222,128,0.16)" stroke="#4ade80" stroke-width="1.2"/>' +
+            '<text x="271" y="108" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="800" font-family="system-ui">Ø 510 mm</text>' +
+            // Rodapé regra de arredondamento
+            '<text x="180" y="145" text-anchor="middle" fill="#94a3b8" font-size="8.8" font-weight="700" font-family="system-ui">Regra: final ≥ 5 mm sobe (506 → 510) · final &lt; 5 mm desce (504 → 500)</text>' +
+          '</svg>';
+        }
         if (modeKey === 'nivel_digital') {
           return '<svg class="info-example-svg" viewBox="0 0 360 154" xmlns="http://www.w3.org/2000/svg">' +
             '<rect width="360" height="154" rx="8" fill="#0f172a"/>' +
@@ -2144,6 +2172,11 @@
             return { inputLabel: formatComma(c, 1) + ' °C', results: [{ label: 'Fahrenheit', value: formatComma(c * 1.8 + 32, 1) + ' °F' }, { label: 'Kelvin', value: formatComma(c + 273.15, 2) + ' K' }] };
           }
         },
+        tubo_aspiracao: {
+          title: 'Tubo de Aspiração (Ø)',
+          type: 'aspiracao',
+          rule: 'Como funciona este cálculo?\nPara manter a mesma velocidade de aspiração e evitar perda de sucção ou entupimento, a área da seção transversal do tubo coletor principal deve ser igual à soma das áreas de todas as saídas (ramais) conectadas a ele.\n\nPasso a passo:\n1. Em QTDS, informe quantas saídas possuem aquele diâmetro.\n2. Em Øinter. Tubo, informe o diâmetro INTERNO real do duto em mm (ex.: tubo de Ø4" com parede de 2 mm → Ø96 mm; tubo de Ø6" → Ø148 mm).\n3. A coluna Área Total (m²) calcula automaticamente a área de cada linha.\n\nRegra de arredondamento (dezena):\n• Final ≥ 5 mm → arredonda para cima (ex.: 505,87 → Ø510 mm).\n• Final < 5 mm → arredonda para baixo (ex.: 504,20 → Ø500 mm).'
+        },
         calc_basic: { title: 'Calculadora Normal', type: 'calc_basic' },
         calc_sci: { title: 'Calculadora Científica', type: 'calc_sci' },
         nivel_digital: {
@@ -2152,13 +2185,17 @@
           rule: '• Deitado (Mesa): apoie o celular de costas sobre uma superfície horizontal. Nivelado = 0,0°.\n• Em pé (90°): encoste as costas do celular na parede ou pilar para medir o prumo. Reto = 90,0°.\n• Base (Borda): apoie a parte de baixo (do carregador) sobre a peça ou prateleira para medir o desvio lateral sem precisar encostar as costas. Nivelado = 0,0°.'
         }
       };
+      // Estado do Cálculo de Tubo de Aspiração (6 linhas zeradas para digitação)
+      let aspiracaoRows = [
+        { qtd: '', diamMm: '' },
+        { qtd: '', diamMm: '' },
+        { qtd: '', diamMm: '' },
+        { qtd: '', diamMm: '' },
+        { qtd: '', diamMm: '' },
+        { qtd: '', diamMm: '' }
+      ];
+      let aspActiveCell = { idx: 0, field: 'qtd' };
       let currentMode = 'mm_pol';
-      // Estado do Nível Digital
-      let levelActive = false;
-      let levelBeta = 0, levelGamma = 0;
-      let levelZeroBeta = 0, levelZeroGamma = 0;
-      let levelHandlerBound = false;
-      let levelOrientationMode = 'flat'; // 'flat' (Deitado), 'vertical' (Em pé / 90°) ou 'edge' (Base / Borda)
       let activeFieldId = 'mm';
       let cursorPosByMode = { mm_pol:{mm:0}, frac_mm:{frac:0}, mil_frac:{mil:0}, paq_frac:{fixa:0,nonio:0}, paq_mil:{fixa:0,nonio:0}, tol_ajuste:{nom:0,sup:0,inf:0}, ang_inclinacao:{L:3,H:2,C:0,A:0}, rugosidade:{ra:0}, rpm_vc:{vc:0,diam:0}, peso_mat:{diam:0,comp:0}, pressao_forca:{bar:0}, torque:{nm:0}, temperatura:{c:0} };
       let fieldValues = { mm_pol:{mm:''}, frac_mm:{frac:''}, mil_frac:{mil:''}, paq_frac:{fixa:'',nonio:''}, paq_mil:{fixa:'',nonio:''}, tol_ajuste:{nom:'',sup:'',inf:''}, ang_inclinacao:{L:'100',H:'30',C:'',A:''}, rugosidade:{ra:''}, rpm_vc:{vc:'',diam:''}, peso_mat:{diam:'',comp:''}, pressao_forca:{bar:''}, torque:{nm:''}, temperatura:{c:''} };
@@ -2171,8 +2208,9 @@
       let angSolvedValues = { L: NaN, H: NaN, C: NaN, A: NaN };
       let angMissingFields = ['C', 'A'];
       let angHasValidSolution = false;
-      let historyByMode = { mm_pol:[], frac_mm:[], mil_frac:[], paq_frac:[], paq_mil:[], tol_ajuste:[], ang_inclinacao:[], rugosidade:[], rpm_vc:[], peso_mat:[], pressao_forca:[], torque:[], temperatura:[], calc_basic:[], calc_sci:[] };
+      let historyByMode = { mm_pol:[], frac_mm:[], mil_frac:[], paq_frac:[], paq_mil:[], tol_ajuste:[], ang_inclinacao:[], rugosidade:[], rpm_vc:[], peso_mat:[], pressao_forca:[], torque:[], temperatura:[], tubo_aspiracao:[], calc_basic:[], calc_sci:[] };
       let calcExpr = '', calcVal = '0', calcCursorPos = 1, calcJustEvaluated = false, isDeg = true;
+      let levelOrientationMode = 'flat', levelBeta = 0, levelGamma = 0, levelZeroBeta = 0, levelZeroGamma = 0, levelActive = false, levelHandlerBound = false;
       let deferredInstallPrompt = null;
       let caliperPos128 = 157, caliperMilPos = 87, isDraggingCaliper = false;
       const CAL_X0 = 56, CAL_PX_PER_16 = 9.5, CAL_PX_PER_128 = CAL_PX_PER_16 / 8, CAL_NONIO_STEP = (7 * CAL_PX_PER_16) / 8;
@@ -2448,6 +2486,52 @@
       }
       function renderInputs() {
         const cfg = MODES[currentMode];
+        if (cfg.type === 'aspiracao') {
+          const rowsHtml = aspiracaoRows.map(function (row, idx) {
+            const q = Number(String(row.qtd || '').replace(',', '.'));
+            const d = Number(String(row.diamMm || '').replace(',', '.'));
+            const areaM2 = (q > 0 && d > 0) ? (q * Math.PI * Math.pow(d / 1000, 2)) / 4 : 0;
+            const isQtdActive = aspActiveCell.idx === idx && aspActiveCell.field === 'qtd';
+            const isDiamActive = aspActiveCell.idx === idx && aspActiveCell.field === 'diamMm';
+            return '<tr>' +
+              '<td style="padding:4px;"><div class="field-display' + (isQtdActive ? ' active-field' : '') + '" style="min-height:34px;padding:4px 6px;font-size:13px;justify-content:center;" data-asp-idx="' + idx + '" data-asp-field="qtd">' + (row.qtd || '0') + '</div></td>' +
+              '<td style="padding:4px;"><div class="field-display' + (isDiamActive ? ' active-field' : '') + '" style="min-height:34px;padding:4px 6px;font-size:13px;justify-content:center;" data-asp-idx="' + idx + '" data-asp-field="diamMm">' + (row.diamMm || '0') + '</div></td>' +
+              '<td style="padding:4px;font-weight:800;color:var(--accent);font-size:11.5px;" id="aspAreaCell-' + idx + '">' + (areaM2 > 0 ? formatComma(areaM2, 6) + ' m²' : '0') + '</td>' +
+            '</tr>';
+          }).join('');
+          inputsArea.innerHTML =
+            '<div style="display:flex;flex-direction:column;gap:8px;">' +
+              '<div class="info-table-wrap">' +
+                '<table class="info-tol-table">' +
+                  '<thead><tr>' +
+                    '<th style="width:24%;">QTDS</th>' +
+                    '<th style="width:36%;">Øinter. Tubo</th>' +
+                    '<th style="width:40%;">Área Total (m²)</th>' +
+                  '</tr></thead>' +
+                  '<tbody>' + rowsHtml + '</tbody>' +
+                '</table>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<span style="font-size:11px;color:var(--muted);">Toque na célula e digite no teclado abaixo</span>' +
+                '<button type="button" class="clear-btn" id="aspClearAllBtn">Limpar QTDS</button>' +
+              '</div>' +
+            '</div>';
+          inputsArea.querySelectorAll('[data-asp-idx]').forEach(function (cell) {
+            cell.addEventListener('click', function () {
+              aspActiveCell = { idx: Number(cell.getAttribute('data-asp-idx')), field: cell.getAttribute('data-asp-field') };
+              renderInputs();
+            });
+          });
+          const clearBtn = document.getElementById('aspClearAllBtn');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+              aspiracaoRows.forEach(function (r) { r.qtd = ''; });
+              renderInputs();
+            });
+          }
+          updateAspiracaoResults();
+          return;
+        }
         if (cfg.type === 'level') {
           inputsArea.innerHTML =
             '<div class="level-card">' +
@@ -2602,26 +2686,41 @@
           });
         });
         const isoHoleEl = document.getElementById('isoHoleSelect'), isoShaftEl = document.getElementById('isoShaftSelect');
-        if (isoHoleEl && isoShaftEl) {
-          isoHoleEl.addEventListener('change', function () { selectedIsoHoleClass = isoHoleEl.value; selectedIsoClass = selectedIsoHoleClass || selectedIsoShaftClass; if (selectedIsoHoleClass || selectedIsoShaftClass) applySelectedIsoTolerance(); else renderInputs(); });
-          isoShaftEl.addEventListener('change', function () { selectedIsoShaftClass = isoShaftEl.value; selectedIsoClass = selectedIsoShaftClass || selectedIsoHoleClass; if (selectedIsoHoleClass || selectedIsoShaftClass) applySelectedIsoTolerance(); else renderInputs(); });
-        }
-        keyDot.classList.toggle('disabled', !cfg.allowDot); keyComma.classList.toggle('disabled', !cfg.allowComma);
       }
-      function applySelectedIsoTolerance(showNotice = true) {
-        if (currentMode !== 'tol_ajuste' || (!selectedIsoHoleClass && !selectedIsoShaftClass)) return;
-        const vals = fieldValues.tol_ajuste, nom = Number(String(vals.nom || '').trim().replace(',', '.'));
-        if (!String(vals.nom || '').trim() || Number.isNaN(nom) || nom <= 0) { if (showNotice) setNotice('Digite a Medida Nominal (1 a 250 mm) para aplicar a tolerância ISO.', true); return; }
-        const idx = getIsoRangeIndex(nom);
-        if (idx === -1) { if (showNotice) setNotice('Faixa ISO disponível neste seletor: 1 a 250 mm.', true); return; }
-        const holePair = selectedIsoHoleClass && ISO_TOLERANCES[selectedIsoHoleClass] ? ISO_TOLERANCES[selectedIsoHoleClass][idx] : null;
-        const shaftPair = selectedIsoShaftClass && ISO_TOLERANCES[selectedIsoShaftClass] ? ISO_TOLERANCES[selectedIsoShaftClass][idx] : null;
-        if (!holePair && !shaftPair) { if (showNotice) setNotice('Sem valor definido para as classes selecionadas nesta faixa de diâmetro.', true); return; }
-        if (holePair) vals.sup = formatComma(holePair[0], 3); else if (shaftPair) vals.sup = formatComma(shaftPair[0], 3);
-        if (shaftPair) vals.inf = formatComma(shaftPair[1], 3); else if (holePair) vals.inf = formatComma(holePair[1], 3);
-        setCursorPos('tol_ajuste', 'sup', vals.sup.length); setCursorPos('tol_ajuste', 'inf', vals.inf.length);
-        if (showNotice) setNotice('Tolerância ISO (' + [selectedIsoHoleClass, selectedIsoShaftClass].filter(Boolean).join(' / ') + ') aplicada para Ø ' + formatComma(nom, 2) + ' mm.', false);
-        renderInputs(); updateCalculation(false);
+      function updateAspiracaoResults() {
+        if (currentMode !== 'tubo_aspiracao') return;
+        resultsArea.hidden = true;
+        let totalAreaM2 = 0;
+        let totalSaidas = 0;
+        const saidasDetalhes = [];
+        aspiracaoRows.forEach(function (row) {
+          const q = Number(String(row.qtd || '').replace(',', '.'));
+          const d = Number(String(row.diamMm || '').replace(',', '.'));
+          if (q > 0 && d > 0) {
+            totalAreaM2 += (q * Math.PI * Math.pow(d / 1000, 2)) / 4;
+            totalSaidas += q;
+            const dStr = String(row.diamMm).trim().replace('.', ',');
+            saidasDetalhes.push(q + ' = Ø' + dStr);
+          }
+        });
+        const exactDiam = totalAreaM2 > 0 ? Math.sqrt((4 * totalAreaM2) / Math.PI) * 1000 : 0;
+        const rem = exactDiam % 10;
+        const roundedDiam = totalAreaM2 > 0
+          ? (rem >= 5 ? Math.ceil(exactDiam / 10) * 10 : Math.floor(exactDiam / 10) * 10)
+          : 0;
+        historyLabel.textContent = 'Resumo do Cálculo';
+        if (totalAreaM2 <= 0) {
+          historyList.innerHTML = '<div class="history-empty">Preencha QTDS e Øinter. Tubo para ver o resultado.</div>';
+          return;
+        }
+        const totalSaidasText = saidasDetalhes.length
+          ? (saidasDetalhes.join(' / ') + ' (' + totalSaidas + ')')
+          : String(totalSaidas);
+        historyList.innerHTML =
+          '<div class="history-item"><span class="history-item-in">Ø Calculado (exato)</span><span class="history-item-out">' + formatComma(exactDiam, 2) + ' mm</span></div>' +
+          '<div class="history-item"><span class="history-item-in">Ø Tubo Recomendado</span><span class="history-item-out" style="color:var(--success);">Ø ' + roundedDiam + ' mm</span></div>' +
+          '<div class="history-item"><span class="history-item-in">Total de Saídas</span><span class="history-item-out">' + totalSaidasText + '</span></div>' +
+          '<div class="history-item"><span class="history-item-in">Área Total (m²)</span><span class="history-item-out">' + formatComma(totalAreaM2, 6) + ' m²</span></div>';
       }
       function renderResults(res) {
         const cfg = MODES[currentMode];
@@ -2664,6 +2763,10 @@
       }
       function renderHistory() {
         const cfg = MODES[currentMode];
+        if (cfg.type === 'aspiracao') {
+          updateAspiracaoResults();
+          return;
+        }
         if (cfg.type === 'level') {
           historyLabel.textContent = 'Dica de Uso';
           historyList.innerHTML = '<div class="history-empty">Toque em <strong>Ativar Sensor</strong> (necessário no iPhone). Use <strong>Zerar / Calibrar</strong> para compensar capinha ou superfície de referência.</div>';
@@ -2710,7 +2813,8 @@
         currentMode = modeKey; const cfg = MODES[modeKey]; modeTitle.textContent = cfg.title;
         const isConv = cfg.type === 'conv';
         const isLevel = cfg.type === 'level';
-        openInfoModalBtn.hidden = !(isConv || isLevel); keypad.hidden = !isConv; basicKeypad.hidden = cfg.type !== 'calc_basic'; sciKeypad.hidden = cfg.type !== 'calc_sci';
+        const isAsp = cfg.type === 'aspiracao';
+        openInfoModalBtn.hidden = !(isConv || isLevel || isAsp); keypad.hidden = !(isConv || isAsp); basicKeypad.hidden = cfg.type !== 'calc_basic'; sciKeypad.hidden = cfg.type !== 'calc_sci';
         resultsArea.hidden = !isConv;
         if (isConv) activeFieldId = cfg.fields[0].id;
         if (isLevel) startLevelSensor();
@@ -2724,6 +2828,26 @@
         closeDrawer(); setNotice('', false); renderInputs(); renderHistory(); updateCalculation(false);
       }
       function handleKey(key) {
+        if (currentMode === 'tubo_aspiracao') {
+          const row = aspiracaoRows[aspActiveCell.idx];
+          if (!row) return;
+          const field = aspActiveCell.field;
+          let cur = String(row[field] || '');
+          if (key === 'C') { row[field] = ''; }
+          else if (key === 'BACK') { row[field] = cur.slice(0, -1); }
+          else if (key === 'LEFT' || key === 'RIGHT') {
+            aspActiveCell.field = field === 'qtd' ? 'diamMm' : 'qtd';
+          }
+          else if (key === '=') {
+            const nextIdx = (aspActiveCell.idx + 1) % aspiracaoRows.length;
+            aspActiveCell.idx = nextIdx;
+          }
+          else if (/^[0-9.,]$/.test(key)) {
+            row[field] = cur + (key === '.' ? ',' : key);
+          }
+          renderInputs();
+          return;
+        }
         const cfg = MODES[currentMode], vals = fieldValues[currentMode], currentVal = vals[activeFieldId] || '', pos = getCursorPos(currentMode, activeFieldId);
         if (currentMode === 'ang_inclinacao') {
           if (key === 'LEFT') { setCursorPos('ang_inclinacao', activeFieldId, pos - 1); renderInputs(); return; }
@@ -2860,7 +2984,7 @@
         if (e.key === 'Escape') { closeIsoRefModal(); closeInfoModal(); closeDrawer(); return; }
         if ((isoRefBackdrop && isoRefBackdrop.classList.contains('open')) || infoBackdrop.classList.contains('open') || drawer.classList.contains('open')) return;
         const cfg = MODES[currentMode];
-        if (cfg.type === 'conv') {
+        if (cfg.type === 'conv' || cfg.type === 'aspiracao') {
           if (e.key === 'ArrowLeft') { e.preventDefault(); handleKey('LEFT'); }
           else if (e.key === 'ArrowRight') { e.preventDefault(); handleKey('RIGHT'); }
           else if (/^[0-9]$/.test(e.key) || e.key === '/' || e.key === '.' || e.key === ',' || e.key === ' ' || e.key === '-') { e.preventDefault(); handleKey(e.key); }
