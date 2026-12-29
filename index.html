@@ -1221,16 +1221,16 @@
     .level-mode-tabs {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
     .level-mode-btn {
       background: var(--panel-2);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 8px;
-      font-size: 12px;
+      padding: 9px 4px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -2124,7 +2124,7 @@
       let levelBeta = 0, levelGamma = 0;
       let levelZeroBeta = 0, levelZeroGamma = 0;
       let levelHandlerBound = false;
-      let levelOrientationMode = 'flat'; // 'flat' (Deitado) ou 'vertical' (Em pé / 90°)
+      let levelOrientationMode = 'flat'; // 'flat' (Deitado), 'vertical' (Em pé / 90°) ou 'edge' (Base / Borda)
       let activeFieldId = 'mm';
       let cursorPosByMode = { mm_pol:{mm:0}, frac_mm:{frac:0}, mil_frac:{mil:0}, paq_frac:{fixa:0,nonio:0}, paq_mil:{fixa:0,nonio:0}, tol_ajuste:{nom:0,sup:0,inf:0}, ang_inclinacao:{L:3,H:2,C:0,A:0}, rugosidade:{ra:0}, rpm_vc:{vc:0,diam:0}, peso_mat:{diam:0,comp:0}, pressao_forca:{bar:0}, torque:{nm:0}, temperatura:{c:0} };
       let fieldValues = { mm_pol:{mm:''}, frac_mm:{frac:''}, mil_frac:{mil:''}, paq_frac:{fixa:'',nonio:''}, paq_mil:{fixa:'',nonio:''}, tol_ajuste:{nom:'',sup:'',inf:''}, ang_inclinacao:{L:'100',H:'30',C:'',A:''}, rugosidade:{ra:''}, rpm_vc:{vc:'',diam:''}, peso_mat:{diam:'',comp:''}, pressao_forca:{bar:''}, torque:{nm:''}, temperatura:{c:''} };
@@ -2353,11 +2353,12 @@
         const adjGamma = levelGamma - levelZeroGamma;
         const adjBeta = levelBeta - levelZeroBeta;
         const isVertical = levelOrientationMode === 'vertical';
+        const isEdge = levelOrientationMode === 'edge';
         const primaryAngle = isVertical ? (adjBeta - 90) : adjGamma;
         const displayAngle = isVertical ? adjBeta : adjGamma;
         const isLevel = isVertical
           ? Math.abs(primaryAngle) <= 0.5
-          : (Math.abs(adjGamma) <= 0.5 && Math.abs(adjBeta) <= 0.5);
+          : (isEdge ? Math.abs(adjGamma) <= 0.5 : (Math.abs(adjGamma) <= 0.5 && Math.abs(adjBeta) <= 0.5));
         const pct = Math.tan((Math.min(89, Math.abs(primaryAngle)) * Math.PI) / 180) * 100;
 
         const maxTubePx = Math.max(40, (tube.clientWidth - 48) / 2);
@@ -2366,7 +2367,7 @@
 
         const maxBullPx = 50;
         const bx = Math.max(-1, Math.min(1, adjGamma / 30)) * maxBullPx;
-        const by = Math.max(-1, Math.min(1, (isVertical ? primaryAngle : adjBeta) / 30)) * maxBullPx;
+        const by = Math.max(-1, Math.min(1, (isVertical ? primaryAngle : (isEdge ? (adjBeta - 90) : adjBeta)) / 30)) * maxBullPx;
         bullBubble.style.transform = 'translate(' + bx.toFixed(1) + 'px, ' + by.toFixed(1) + 'px)';
 
         tube.classList.toggle('is-level', isLevel);
@@ -2416,6 +2417,7 @@
               '<div class="level-mode-tabs">' +
                 '<button type="button" class="level-mode-btn' + (levelOrientationMode === 'flat' ? ' active' : '') + '" id="levelModeFlatBtn">Deitado (Mesa)</button>' +
                 '<button type="button" class="level-mode-btn' + (levelOrientationMode === 'vertical' ? ' active' : '') + '" id="levelModeVertBtn">Em pé (90°)</button>' +
+                '<button type="button" class="level-mode-btn' + (levelOrientationMode === 'edge' ? ' active' : '') + '" id="levelModeEdgeBtn">Base (Borda)</button>' +
               '</div>' +
               '<span class="level-status" id="levelStatus">Sensor aguardando</span>' +
               '<div class="level-tube" id="levelTube">' +
@@ -2427,7 +2429,7 @@
                 '<div class="level-bull-bubble" id="levelBullBubble"></div>' +
               '</div>' +
               '<div class="level-readouts">' +
-                '<div class="level-readout-box"><div class="level-readout-label">' + (levelOrientationMode === 'vertical' ? 'Ângulo Vertical (°)' : 'Inclinação (°)') + '</div><div class="level-readout-val" id="levelDegVal">0,0°</div></div>' +
+                '<div class="level-readout-box"><div class="level-readout-label">' + (levelOrientationMode === 'vertical' ? 'Ângulo Vertical (°)' : (levelOrientationMode === 'edge' ? 'Nível da Base (°)' : 'Inclinação (°)')) + '</div><div class="level-readout-val" id="levelDegVal">0,0°</div></div>' +
                 '<div class="level-readout-box"><div class="level-readout-label">Rampa (%)</div><div class="level-readout-val" id="levelPctVal">0,0%</div></div>' +
               '</div>' +
               '<div class="level-actions">' +
@@ -2437,12 +2439,17 @@
             '</div>';
           const flatBtn = document.getElementById('levelModeFlatBtn');
           const vertBtn = document.getElementById('levelModeVertBtn');
+          const edgeBtn = document.getElementById('levelModeEdgeBtn');
           if (flatBtn) flatBtn.addEventListener('click', function () {
             levelOrientationMode = 'flat';
             renderInputs();
           });
           if (vertBtn) vertBtn.addEventListener('click', function () {
             levelOrientationMode = 'vertical';
+            renderInputs();
+          });
+          if (edgeBtn) edgeBtn.addEventListener('click', function () {
+            levelOrientationMode = 'edge';
             renderInputs();
           });
           const startBtn = document.getElementById('levelStartBtn');
