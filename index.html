@@ -191,6 +191,27 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+    .drawer-install-wrap {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .install-app-btn {
+      width: 100%;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .install-app-btn:active { filter: brightness(1.15); }
     .info-backdrop {
       display: none;
       position: fixed;
@@ -1078,6 +1099,9 @@
     </div>
     <button type="button" class="nav-direct" data-mode="calc_basic">🔢 Calculadora Normal</button>
     <button type="button" class="nav-direct" data-mode="calc_sci">📐 Calculadora Científica</button>
+    <div class="drawer-install-wrap">
+      <button type="button" class="install-app-btn" id="installAppBtn">📲 Instalar Aplicativo</button>
+    </div>
   </nav>
   <div class="info-backdrop" id="infoBackdrop" aria-hidden="true">
     <section class="info-sheet" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
@@ -1269,6 +1293,7 @@
       const backdrop = document.getElementById('backdrop');
       const openDrawerBtn = document.getElementById('openDrawer');
       const closeDrawerBtn = document.getElementById('closeDrawer');
+      const installAppBtn = document.getElementById('installAppBtn');
       const modeTitle = document.getElementById('modeTitle');
       const inputsArea = document.getElementById('inputsArea');
       const noticeBox = document.getElementById('noticeBox');
@@ -1910,6 +1935,7 @@
       let angHasValidSolution = false;
       let historyByMode = { mm_pol:[], frac_mm:[], mil_frac:[], paq_frac:[], paq_mil:[], tol_ajuste:[], ang_inclinacao:[], rugosidade:[], rpm_vc:[], peso_mat:[], pressao_forca:[], torque:[], temperatura:[], calc_basic:[], calc_sci:[] };
       let calcExpr = '', calcVal = '0', calcCursorPos = 1, calcJustEvaluated = false, isDeg = true;
+      let deferredInstallPrompt = null;
       let caliperPos128 = 157, caliperMilPos = 87, isDraggingCaliper = false;
       const CAL_X0 = 56, CAL_PX_PER_16 = 9.5, CAL_PX_PER_128 = CAL_PX_PER_16 / 8, CAL_NONIO_STEP = (7 * CAL_PX_PER_16) / 8;
       const MIL_X0 = 52, MIL_PX_PER_025 = 7.4, MIL_PX_PER_001 = MIL_PX_PER_025 / 25, MIL_NONIO_STEP = MIL_PX_PER_025 * 0.96;
@@ -2419,6 +2445,9 @@
         if (key === '.') { if (!cfg.allowDot) { setNotice('Ponto (.) bloqueado neste modo. Use vírgula (,).', true); return; } vals[activeFieldId] = currentVal.slice(0, pos) + '.' + currentVal.slice(pos); setCursorPos(currentMode, activeFieldId, pos + 1); setNotice('', false); }
         else if (key === ',') { if (!cfg.allowComma) { setNotice('Vírgula (,) bloqueada neste modo. Use ponto (.).', true); return; } vals[activeFieldId] = currentVal.slice(0, pos) + ',' + currentVal.slice(pos); setCursorPos(currentMode, activeFieldId, pos + 1); setNotice('', false); }
         else if (key === 'C') { if (currentMode === 'rugosidade') selectedRugClass = ''; cfg.fields.forEach(function (f) { vals[f.id] = ''; setCursorPos(currentMode, f.id, 0); }); activeFieldId = cfg.fields[0].id; setNotice('Campos limpos.', false); }
+        else if (key === 'BACK') { if (pos > 0) { vals[activeFieldId] = currentVal.slice(0, pos - 1) + currentVal.slice(pos); setCursorPos(currentMode, activeFieldId, pos - 1); } setNotice('', false); }
+        else if (key === '=') { updateCalculation(true); renderInputs(); return; }
+        else { vals[activeFieldId] = currentVal.slice(0, pos) + key + currentVal.slice(pos); setCursorPos(currentMode, activeFieldId, pos + 1); setNotice('', false); }
         renderInputs();
         if (currentMode === 'tol_ajuste' && activeFieldId === 'nom' && (selectedIsoHoleClass || selectedIsoShaftClass)) applySelectedIsoTolerance(false);
         else updateCalculation(false);
@@ -2453,6 +2482,30 @@
       openDrawerBtn.addEventListener('click', openDrawer);
       closeDrawerBtn.addEventListener('click', closeDrawer);
       backdrop.addEventListener('click', closeDrawer);
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+      if (installAppBtn) {
+        installAppBtn.addEventListener('click', async function () {
+          closeDrawer();
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+              setNotice('Aplicativo instalado na tela inicial!', false);
+            }
+          } else {
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (isIos) {
+              setNotice('No iPhone/iPad: toque em Compartilhar (⬆️) e escolha "Adicionar à Tela de Início".', false);
+            } else {
+              setNotice('No menu do navegador (⋮), escolha "Instalar aplicativo" ou "Adicionar à tela inicial".', false);
+            }
+          }
+        });
+      }
       document.querySelectorAll('.acc-header').forEach(function (hdr) { hdr.addEventListener('click', function () { hdr.parentElement.classList.toggle('expanded'); }); });
       document.querySelectorAll('.nav-item, .nav-direct').forEach(function (btn) { btn.addEventListener('click', function () { renderMode(btn.dataset.mode); }); });
       openInfoModalBtn.addEventListener('click', openInfoModal);
