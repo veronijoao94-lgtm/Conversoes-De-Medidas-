@@ -1,42 +1,33 @@
 // Nome do cache com versão atualizada para forçar a limpeza do cache antigo
-const CACHE_NAME = 'conversor-industrial-v3';
+const CACHE_NAME = 'conversor-industrial-v6';
+const ASSETS = [
+  './',
+  './index.html'
+];
 
-// Instalação: ativa imediatamente o novo Service Worker sem esperar fechar o app
-self.addEventListener('install', function (event) {
+self.addEventListener('install', (event) => {
   self.skipWaiting();
-});
-
-// Ativação: apaga todos os caches antigos e assume o controle das abas abertas
-self.addEventListener('activate', function (event) {
   event.waitUntil(
-    caches.keys().then(function (cacheNames) {
-      return Promise.all(
-        cacheNames
-          .filter(function (name) { return name !== CACHE_NAME; })
-          .map(function (name) { return caches.delete(name); })
-      );
-    }).then(function () {
-      return self.clients.claim();
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
   );
 });
 
-// Requisições (Network First): tenta sempre baixar a versão mais nova da internet;
-// se estiver sem internet, usa a cópia salva no cache
-self.addEventListener('fetch', function (event) {
-  if (event.request.method !== 'GET') return;
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
 
+self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
-      .then(function (response) {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then(function (cache) {
-          cache.put(event.request, clone);
-        });
-        return response;
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        return res;
       })
-      .catch(function () {
-        return caches.match(event.request);
-      })
+      .catch(() => caches.match(event.request))
   );
 });
