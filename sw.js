@@ -1,5 +1,5 @@
 // Nome do cache com versão atualizada para forçar a limpeza do cache antigo
-const CACHE_NAME = 'conversor-industrial-v6';
+const CACHE_NAME = 'conversor-industrial-v7';
 const ASSETS = [
   './',
   './index.html'

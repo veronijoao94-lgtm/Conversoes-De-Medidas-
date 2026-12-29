@@ -2738,10 +2738,10 @@
           const sinG = Math.sin((angSolvedValues.G * Math.PI) / 180);
           const hIncVal = Math.abs(sinG) > 1e-6 ? (angSolvedValues.H / sinG) : NaN;
           if (Number.isFinite(hIncVal)) {
-            summaryHtml += '<div class="info-legend-box" style="grid-column: 1 / -1; border-color: #f59e0b;"><strong>Comprimento da linha em grau (H ÷ sen γ)</strong><span style="color:#f59e0b;font-weight:800;">' + fmtAngShort(hIncVal, 2) + ' mm</span></div>';
+            summaryHtml += '<div class="info-legend-box" style="grid-column: 1 / -1;"><strong>Comprimento da linha °</strong><span style="color:#f59e0b;font-weight:800;">' + fmtAngShort(hIncVal, 2) + ' mm</span></div>';
           }
           if (Number.isFinite(baseGapVal)) {
-            summaryHtml += '<div class="info-legend-box" style="grid-column: 1 / -1; border-color: #ef4444;"><strong>Espaço da ponta do γ — Δ (H ÷ tan γ)</strong><span style="color:#ef4444;font-weight:800;">' + fmtAngShort(baseGapVal, 2) + ' mm</span></div>';
+            summaryHtml += '<div class="info-legend-box" style="grid-column: 1 / -1;"><strong>Espaço da ponta do γ — Δ</strong><span style="color:#ef4444;font-weight:800;">' + fmtAngShort(baseGapVal, 2) + ' mm</span></div>';
           }
         }
         modalValuesSummary.innerHTML = summaryHtml;
