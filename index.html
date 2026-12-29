@@ -2338,7 +2338,7 @@
         }
         if (!res || res.error) {
           const dummy = {}; cfg.fields.forEach(function (f) { dummy[f.id] = '0'; });
-          const fallback = cfg.calc(dummy), labels = fallback ? fallback.results.map(function (r) { return r.label; }) : ['Resultado 1', 'Resultado 2'];
+          const fallback = cfg.calc(dummy), labels = (fallback && Array.isArray(fallback.results)) ? fallback.results.map(function (r) { return r.label; }) : ['Resultado 1', 'Resultado 2'];
           resultsArea.innerHTML = labels.map(function (label) { return '<div class="result-box"><div class="result-label">' + label + '</div><div class="result-val">-</div></div>'; }).join('');
           return;
         }
