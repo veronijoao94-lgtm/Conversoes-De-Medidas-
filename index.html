@@ -78,8 +78,6 @@
     }
     .info-trigger[hidden] { display: none; }
     .info-trigger:active { filter: brightness(1.2); }
-
-    /* Drawer lateral com menu cascata/sanfona */
     .backdrop {
       display: none;
       position: fixed;
@@ -153,7 +151,6 @@
       gap: 6px;
     }
     .acc-group.expanded .acc-body { display: flex; }
-
     .nav-item {
       text-align: left;
       background: var(--panel-2);
@@ -194,8 +191,6 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-
-    /* Modal de Informações */
     .info-backdrop {
       display: none;
       position: fixed;
@@ -321,8 +316,6 @@
       margin-top: 4px;
     }
     .paqui-example-box .correct.fixa-orange { color: var(--accent); }
-
-    /* Controles do paquímetro interativo */
     .caliper-interactive[hidden] { display: none; }
     .caliper-interactive {
       display: flex;
@@ -430,8 +423,6 @@
       flex-shrink: 0;
     }
     .use-caliper-btn:active { filter: brightness(1.1); }
-
-    /* Área principal */
     main {
       flex: 1;
       overflow-y: auto;
@@ -454,8 +445,6 @@
       margin-bottom: 6px;
     }
     .field-group + .field-group { margin-top: 10px; }
-
-    /* Campo visual com cursor vertical piscante */
     .field-display {
       width: 100%;
       background: var(--bg);
@@ -501,8 +490,6 @@
       font-size: 20px;
       flex-shrink: 0;
     }
-
-    /* Visor das Calculadoras */
     .calc-expr {
       font-size: 13px;
       color: var(--muted);
@@ -524,8 +511,6 @@
       margin-right: 0;
       animation: blink-cursor 1s steps(1, end) infinite;
     }
-
-    /* Aviso */
     .notice {
       display: none;
       font-size: 12px;
@@ -542,8 +527,6 @@
       background: rgba(239, 68, 68, 0.14);
       border-color: rgba(239, 68, 68, 0.45);
     }
-
-    /* Grid de resultados */
     .results-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -586,8 +569,6 @@
       color: var(--muted);
       margin-top: 4px;
     }
-
-    /* Histórico */
     .history-head {
       display: flex;
       align-items: center;
@@ -629,8 +610,6 @@
       text-align: center;
       padding: 8px 0;
     }
-
-    /* Teclados */
     .keypad {
       background: var(--panel-2);
       border-top: 1px solid var(--border);
@@ -766,7 +745,6 @@
     .info-tol-table tr.group-sep td {
       border-top: 2px solid var(--border);
     }
-    /* Botão e janela dedicada de Tabela ISO (Furos / Eixos) */
     .open-iso-table-btn {
       width: 100%;
       background: var(--panel);
@@ -833,17 +811,117 @@
       color: var(--accent);
       margin-top: 2px;
     }
+    /* Estilos exclusivos para Ângulo e Inclinação (grade 2x2 e triângulo no modal) */
+    .ang-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ang-fields-grid .field-group { min-width: 0; }
+    .ang-fields-grid .field-group + .field-group { margin-top: 0; }
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .field-top label {
+      margin-bottom: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .badge.is-input { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+    .badge.is-calc { background: rgba(74, 222, 128, 0.16); color: var(--success); }
+    .badge.is-idle { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
+    .field-display.origin-input .field-text { color: var(--accent); }
+    .field-display.origin-calc .field-text { color: var(--success); }
+    .result-val.calc-hi { color: var(--success); }
+    .ang-triangle-interactive[hidden] { display: none; }
+    .ang-triangle-interactive {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-example-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+    .info-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .info-legend-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .info-legend-box strong { color: var(--muted); font-size: 11px; }
+    .info-legend-box span.is-input { color: var(--accent); font-weight: 800; }
+    .info-legend-box span.is-calc { color: var(--success); font-weight: 800; }
+    .info-legend-box span.is-idle { color: var(--muted); font-weight: 700; }
+    /* Estilos para Rugosidade (Classe + Valor Ra) */
+    .rug-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+    .rug-row .field-group + .field-group { margin-top: 0; }
+    .rug-row .tol-select {
+      min-height: 50px;
+      font-size: 16px;
+    }
+    .rug-val-display {
+      justify-content: center;
+      color: var(--accent);
+    }
+    .rug-val-display .unit-suffix {
+      color: var(--accent);
+      margin-left: 2px;
+    }
   </style>
 </head>
 <body>
-  <!-- Menu lateral (drawer com sanfona/cascata) -->
   <div class="backdrop" id="backdrop"></div>
   <nav class="drawer" id="drawer" aria-label="Menu de navegação">
     <div class="drawer-head">
       <span>Menu</span>
       <button type="button" class="icon-btn" id="closeDrawer" style="width:34px;height:34px;font-size:16px;" aria-label="Fechar menu">✕</button>
     </div>
-
     <div class="acc-group expanded" data-acc="conv">
       <button type="button" class="acc-header">
         <span class="left">🔄 Conversor de Medidas</span>
@@ -855,7 +933,6 @@
         <button type="button" class="nav-item" data-mode="mil_frac">Milesimal → Polegada Fração</button>
       </div>
     </div>
-
     <div class="acc-group expanded" data-acc="paq">
       <button type="button" class="acc-header">
         <span class="left">📏 Paquímetro</span>
@@ -866,7 +943,6 @@
         <button type="button" class="nav-item" data-mode="paq_mil">Paquímetro Milesimal</button>
       </div>
     </div>
-
     <div class="acc-group" data-acc="usinagem">
       <button type="button" class="acc-header">
         <span class="left">🛠️ Usinagem e Precisão</span>
@@ -878,7 +954,6 @@
         <button type="button" class="nav-item" data-mode="rugosidade">✨ Rugosidade (Ra / Rz)</button>
       </div>
     </div>
-
     <div class="acc-group" data-acc="materiais">
       <button type="button" class="acc-header">
         <span class="left">⚙️ Materiais e Processos</span>
@@ -892,12 +967,9 @@
         <button type="button" class="nav-item" data-mode="temperatura">🌡️ Temperatura</button>
       </div>
     </div>
-
     <button type="button" class="nav-direct" data-mode="calc_basic">🔢 Calculadora Normal</button>
     <button type="button" class="nav-direct" data-mode="calc_sci">📐 Calculadora Científica</button>
   </nav>
-
-  <!-- Modal de Informações -->
   <div class="info-backdrop" id="infoBackdrop" aria-hidden="true">
     <section class="info-sheet" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
       <div class="info-head">
@@ -909,6 +981,17 @@
         <div class="info-example-card">
           <span class="info-example-label">Exemplo visual</span>
           <div id="infoExampleSvgContainer"></div>
+          <div class="ang-triangle-interactive" id="angTriangleInteractive" hidden>
+            <div class="info-example-head">
+              <span class="info-example-label">Triângulo Retângulo</span>
+              <div class="legend-row">
+                <span style="color:#f59e0b;"><i class="legend-dot" style="background:#f59e0b;"></i>Informado</span>
+                <span style="color:#4ade80;"><i class="legend-dot" style="background:#4ade80;"></i>Calculado</span>
+              </div>
+            </div>
+            <svg id="triangleModalSvg" class="info-example-svg" viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triângulo retângulo com siglas L, H, C e grau"></svg>
+            <div class="info-legend-grid" id="modalValuesSummary"></div>
+          </div>
           <div class="caliper-interactive" id="caliperInteractive" hidden>
             <div class="caliper-svg-wrap">
               <svg id="caliperInteractiveSvg" viewBox="0 0 420 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulador interativo de paquímetro"></svg>
@@ -952,127 +1035,46 @@
               <div class="info-table-wrap">
                 <table class="info-tol-table">
                   <tbody>
-                    <tr>
-                      <td class="fit-name">LIVRE</td>
-                      <td class="fit-desc">Peças que necessitam de folga por força de dilatação, mau alinhamento, etc.</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">ROTATIVO</td>
-                      <td class="fit-desc">Peças que giram ou deslizam c/ boa lubrificação. Ex.: eixos, mancais, etc.</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">DESLIZANTE</td>
-                      <td class="fit-desc">Peças que deslizam ou giram c/ grande precisão. Ex.: anéis de rolamentos, corrediças.</td>
-                    </tr>
-                    <tr class="group-sep">
-                      <td class="fit-name">DESLIZANTE<br>JUSTO</td>
-                      <td class="fit-desc">Encaixes fixos de precisão, órgãos lubrificados deslocáveis à mão. Ex.: punções, guias, etc.</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">ADERENTE<br>FORÇADO LEVE</td>
-                      <td class="fit-desc">Órgãos que necessitam de frequentes desmontagens. Ex.: polias, engrenagens, rolamentos, etc.</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">FORÇADO DURO</td>
-                      <td class="fit-desc">Órgãos possíveis de montagens e desmontagens sem deterioração das peças.</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">À PRESSÃO<br>COM ESFORÇO</td>
-                      <td class="fit-desc">Peças impossíveis de serem desmontadas sem deterioração. Ex.: buchas à pressão, etc.</td>
-                    </tr>
+                    <tr><td class="fit-name">LIVRE</td><td class="fit-desc">Peças que necessitam de folga por força de dilatação, mau alinhamento, etc.</td></tr>
+                    <tr><td class="fit-name">ROTATIVO</td><td class="fit-desc">Peças que giram ou deslizam c/ boa lubrificação. Ex.: eixos, mancais, etc.</td></tr>
+                    <tr><td class="fit-name">DESLIZANTE</td><td class="fit-desc">Peças que deslizam ou giram c/ grande precisão. Ex.: anéis de rolamentos, corrediças.</td></tr>
+                    <tr class="group-sep"><td class="fit-name">DESLIZANTE<br>JUSTO</td><td class="fit-desc">Encaixes fixos de precisão, órgãos lubrificados deslocáveis à mão. Ex.: punções, guias, etc.</td></tr>
+                    <tr><td class="fit-name">ADERENTE<br>FORÇADO LEVE</td><td class="fit-desc">Órgãos que necessitam de frequentes desmontagens. Ex.: polias, engrenagens, rolamentos, etc.</td></tr>
+                    <tr><td class="fit-name">FORÇADO DURO</td><td class="fit-desc">Órgãos possíveis de montagens e desmontagens sem deterioração das peças.</td></tr>
+                    <tr><td class="fit-name">À PRESSÃO<br>COM ESFORÇO</td><td class="fit-desc">Peças impossíveis de serem desmontadas sem deterioração. Ex.: buchas à pressão, etc.</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
-
             <div>
               <div class="info-tol-title">Ajustes com Folga (Furo / Eixo)</div>
               <div class="info-table-wrap">
                 <table class="info-tol-table">
                   <thead>
-                    <tr>
-                      <th rowspan="2">Tipo de Ajuste</th>
-                      <th colspan="2">Extra Preciso</th>
-                      <th colspan="2">Mecân. Precisa</th>
-                      <th colspan="2">Mecân. Média</th>
-                      <th colspan="2">Mecân. Ordinária</th>
-                    </tr>
-                    <tr>
-                      <th class="sub-head">Furo</th>
-                      <th class="sub-head">Eixo</th>
-                      <th class="sub-head">Furo</th>
-                      <th class="sub-head">Eixo</th>
-                      <th class="sub-head">Furo</th>
-                      <th class="sub-head">Eixo</th>
-                      <th class="sub-head">Furo</th>
-                      <th class="sub-head">Eixo</th>
-                    </tr>
+                    <tr><th rowspan="2">Tipo de Ajuste</th><th colspan="2">Extra Preciso</th><th colspan="2">Mecân. Precisa</th><th colspan="2">Mecân. Média</th><th colspan="2">Mecân. Ordinária</th></tr>
+                    <tr><th class="sub-head">Furo</th><th class="sub-head">Eixo</th><th class="sub-head">Furo</th><th class="sub-head">Eixo</th><th class="sub-head">Furo</th><th class="sub-head">Eixo</th><th class="sub-head">Furo</th><th class="sub-head">Eixo</th></tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td class="fit-name">LIVRE</td>
-                      <td>H6</td><td>e7</td>
-                      <td>H7</td><td>e7 / e8</td>
-                      <td>H8</td><td>e9</td>
-                      <td>H11</td><td>d11</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">ROTATIVO</td>
-                      <td>H6</td><td>f6</td>
-                      <td>H7</td><td>f7</td>
-                      <td>H8</td><td>f8</td>
-                      <td>H10 / H11</td><td>d10 / d11</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">DESLIZANTE</td>
-                      <td>H6</td><td>g5</td>
-                      <td>H7</td><td>g6</td>
-                      <td>H8</td><td>g8</td>
-                      <td>H10 / H11</td><td>h10 / h11</td>
-                    </tr>
+                    <tr><td class="fit-name">LIVRE</td><td>H6</td><td>e7</td><td>H7</td><td>e7 / e8</td><td>H8</td><td>e9</td><td>H11</td><td>d11</td></tr>
+                    <tr><td class="fit-name">ROTATIVO</td><td>H6</td><td>f6</td><td>H7</td><td>f7</td><td>H8</td><td>f8</td><td>H10 / H11</td><td>d10 / d11</td></tr>
+                    <tr><td class="fit-name">DESLIZANTE</td><td>H6</td><td>g5</td><td>H7</td><td>g6</td><td>H8</td><td>g8</td><td>H10 / H11</td><td>h10 / h11</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
-
             <div>
               <div class="info-tol-title">Ajustes Incerto / Com Interferência (Furo / Eixo)</div>
               <div class="info-table-wrap">
                 <table class="info-tol-table">
                   <thead>
-                    <tr>
-                      <th rowspan="2">Tipo de Ajuste</th>
-                      <th colspan="2">Extra Preciso</th>
-                      <th colspan="2">Mecân. Precisa</th>
-                    </tr>
-                    <tr>
-                      <th class="sub-head">Furo</th>
-                      <th class="sub-head">Eixo</th>
-                      <th class="sub-head">Furo</th>
-                      <th class="sub-head">Eixo</th>
-                    </tr>
+                    <tr><th rowspan="2">Tipo de Ajuste</th><th colspan="2">Extra Preciso</th><th colspan="2">Mecân. Precisa</th></tr>
+                    <tr><th class="sub-head">Furo</th><th class="sub-head">Eixo</th><th class="sub-head">Furo</th><th class="sub-head">Eixo</th></tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td class="fit-name">DESLIZANTE<br>JUSTO</td>
-                      <td>H6</td><td>h5</td>
-                      <td>H7</td><td>h6</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">ADERENTE<br>FORÇADO LEVE</td>
-                      <td>H6</td><td>j5</td>
-                      <td>H7</td><td>j6</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">FORÇADO DURO</td>
-                      <td>H6</td><td>m5</td>
-                      <td>H7</td><td>m6</td>
-                    </tr>
-                    <tr>
-                      <td class="fit-name">À PRESSÃO<br>COM ESFORÇO</td>
-                      <td>H6</td><td>p5</td>
-                      <td>H7</td><td>p6</td>
-                    </tr>
+                    <tr><td class="fit-name">DESLIZANTE<br>JUSTO</td><td>H6</td><td>h5</td><td>H7</td><td>h6</td></tr>
+                    <tr><td class="fit-name">ADERENTE<br>FORÇADO LEVE</td><td>H6</td><td>j5</td><td>H7</td><td>j6</td></tr>
+                    <tr><td class="fit-name">FORÇADO DURO</td><td>H6</td><td>m5</td><td>H7</td><td>m6</td></tr>
+                    <tr><td class="fit-name">À PRESSÃO<br>COM ESFORÇO</td><td>H6</td><td>p5</td><td>H7</td><td>p6</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1082,8 +1084,6 @@
       </div>
     </section>
   </div>
-
-  <!-- Janela dedicada: Tabela de Tolerâncias ISO (Abas Furos e Eixos) -->
   <div class="info-backdrop" id="isoRefBackdrop" aria-hidden="true" style="z-index: 50;">
     <section class="info-sheet" role="dialog" aria-modal="true" aria-labelledby="isoRefTitle" style="max-height: 88vh;">
       <div class="info-head">
@@ -1099,8 +1099,6 @@
       </div>
     </section>
   </div>
-
-  <!-- Estrutura principal -->
   <div class="app">
     <header>
       <button type="button" class="icon-btn" id="openDrawer" aria-label="Menu">☰</button>
@@ -1112,7 +1110,6 @@
         </button>
       </div>
     </header>
-
     <main>
       <div class="card input-card" id="inputsArea"></div>
       <div class="results-grid" id="resultsArea"></div>
@@ -1125,8 +1122,6 @@
         <div class="history-list" id="historyList"></div>
       </div>
     </main>
-
-    <!-- Teclado dos Conversores e Paquímetros -->
     <div class="keypad" id="keypad">
       <button type="button" class="key" data-key="7">7</button>
       <button type="button" class="key" data-key="8">8</button>
@@ -1149,8 +1144,6 @@
       <button type="button" class="key" data-key=" " style="font-size:12px;letter-spacing:0.5px;">⎵ ESP</button>
       <button type="button" class="key op" data-key="RIGHT" aria-label="Mover cursor para direita">→</button>
     </div>
-
-    <!-- Teclado Calculadora Normal -->
     <div class="keypad" id="basicKeypad" hidden>
       <button type="button" class="key fn" data-ckey="C">C</button>
       <button type="button" class="key fn" data-ckey="BACK">⌫</button>
@@ -1174,8 +1167,6 @@
       <button type="button" class="key op span-2" data-ckey="LEFT" aria-label="Mover cursor para esquerda">←</button>
       <button type="button" class="key op span-2" data-ckey="RIGHT" aria-label="Mover cursor para direita">→</button>
     </div>
-
-    <!-- Teclado Calculadora Científica -->
     <div class="keypad sci" id="sciKeypad" hidden>
       <button type="button" class="key fn deg-active" id="degRadBtn" data-skey="DEGRAD">DEG</button>
       <button type="button" class="key fn" data-skey="sin(">sin</button>
@@ -1211,12 +1202,9 @@
       <button type="button" class="key op" data-skey="RIGHT" style="grid-column: span 3;" aria-label="Mover cursor para direita">→</button>
     </div>
   </div>
-
   <script>
     (function () {
       'use strict';
-
-      // --- Elementos do DOM ---
       const drawer = document.getElementById('drawer');
       const backdrop = document.getElementById('backdrop');
       const openDrawerBtn = document.getElementById('openDrawer');
@@ -1236,6 +1224,9 @@
       const infoModalTitle = document.getElementById('infoModalTitle');
       const infoModalRule = document.getElementById('infoModalRule');
       const infoExampleSvgContainer = document.getElementById('infoExampleSvgContainer');
+      const angTriangleInteractive = document.getElementById('angTriangleInteractive');
+      const triangleModalSvg = document.getElementById('triangleModalSvg');
+      const modalValuesSummary = document.getElementById('modalValuesSummary');
       const paquiExampleValues = document.getElementById('paquiExampleValues');
       const infoTolTables = document.getElementById('infoTolTables');
       const openIsoRefModalBtn = document.getElementById('openIsoRefModalBtn');
@@ -1261,14 +1252,8 @@
       const basicKeypad = document.getElementById('basicKeypad');
       const sciKeypad = document.getElementById('sciKeypad');
       const degRadBtn = document.getElementById('degRadBtn');
-
-      // --- Tabela ISO / ABNT de Tolerâncias (1 a 250 mm) ---
-      const ISO_RANGES = [
-        [1, 3], [3, 6], [6, 10], [10, 18], [18, 30],
-        [30, 50], [50, 80], [80, 120], [120, 180], [180, 250]
-      ];
+      const ISO_RANGES = [[1,3],[3,6],[6,10],[10,18],[18,30],[30,50],[50,80],[80,120],[120,180],[180,250]];
       const ISO_TOLERANCES = {
-        // Furos (maiúsculas)
         D8:  [[0.034,0.020],[0.048,0.030],[0.062,0.040],[0.077,0.050],[0.098,0.065],[0.119,0.080],[0.146,0.100],[0.174,0.120],[0.208,0.145],[0.242,0.170]],
         D9:  [[0.045,0.020],[0.060,0.030],[0.076,0.040],[0.093,0.050],[0.117,0.065],[0.142,0.080],[0.174,0.100],[0.207,0.120],[0.245,0.145],[0.285,0.170]],
         D10: [[0.060,0.020],[0.078,0.030],[0.098,0.040],[0.120,0.050],[0.149,0.065],[0.180,0.080],[0.220,0.100],[0.260,0.120],[0.305,0.145],[0.355,0.170]],
@@ -1294,7 +1279,6 @@
         N6:  [[-0.004,-0.010],[-0.005,-0.013],[-0.007,-0.016],[-0.009,-0.020],[-0.011,-0.024],[-0.012,-0.028],[-0.014,-0.033],[-0.016,-0.038],[-0.020,-0.045],[-0.022,-0.051]],
         P7:  [[-0.006,-0.016],[-0.008,-0.020],[-0.009,-0.024],[-0.011,-0.029],[-0.014,-0.035],[-0.017,-0.042],[-0.021,-0.051],[-0.024,-0.059],[-0.028,-0.068],[-0.033,-0.079]],
         R7:  [[-0.010,-0.020],[-0.011,-0.023],[-0.013,-0.028],[-0.016,-0.034],[-0.020,-0.041],[-0.025,-0.050],[-0.032,-0.062],[-0.037,-0.072],[-0.043,-0.083],[-0.050,-0.096]],
-        // Eixos (minúsculas)
         d8:  [[-0.020,-0.034],[-0.030,-0.048],[-0.040,-0.062],[-0.050,-0.077],[-0.065,-0.098],[-0.080,-0.119],[-0.100,-0.146],[-0.120,-0.174],[-0.145,-0.208],[-0.170,-0.242]],
         d9:  [[-0.020,-0.045],[-0.030,-0.060],[-0.040,-0.076],[-0.050,-0.093],[-0.065,-0.117],[-0.080,-0.142],[-0.100,-0.174],[-0.120,-0.207],[-0.145,-0.245],[-0.170,-0.285]],
         d10: [[-0.020,-0.060],[-0.030,-0.078],[-0.040,-0.098],[-0.050,-0.120],[-0.065,-0.149],[-0.080,-0.180],[-0.100,-0.220],[-0.120,-0.260],[-0.145,-0.305],[-0.170,-0.355]],
@@ -1325,55 +1309,43 @@
         r6:  [[0.016,0.010],[0.023,0.015],[0.028,0.019],[0.034,0.023],[0.041,0.028],[0.050,0.034],[0.062,0.041],[0.072,0.047],[0.083,0.058],[0.096,0.067]],
         s6:  [[0.020,0.014],[0.027,0.019],[0.032,0.023],[0.039,0.028],[0.048,0.035],[0.059,0.043],[0.078,0.053],[0.101,0.071],[0.133,0.092],[0.169,0.122]]
       };
-
       let selectedIsoHoleClass = 'H7';
       let selectedIsoShaftClass = 'h6';
       let selectedIsoClass = 'H7';
       let activeIsoRefTab = 'furo';
-
+      const RUGOSIDADE_CLASSES = [
+        { code: 'N12', ra: '50' },
+        { code: 'N11', ra: '25' },
+        { code: 'N10', ra: '12,5' },
+        { code: 'N9',  ra: '6,3' },
+        { code: 'N8',  ra: '3,2' },
+        { code: 'N7',  ra: '1,6' },
+        { code: 'N6',  ra: '0,8' },
+        { code: 'N5',  ra: '0,4' },
+        { code: 'N4',  ra: '0,2' },
+        { code: 'N3',  ra: '0,1' },
+        { code: 'N2',  ra: '0,05' },
+        { code: 'N1',  ra: '0,025' }
+      ];
+      let selectedRugClass = '';
       function getFitTypeInfo(nom, holeClass, shaftClass, sup, inf) {
         const rIdx = (!Number.isNaN(nom) && nom > 0) ? getIsoRangeIndex(nom) : -1;
         const hPair = (rIdx !== -1 && holeClass && ISO_TOLERANCES[holeClass]) ? ISO_TOLERANCES[holeClass][rIdx] : null;
         const sPair = (rIdx !== -1 && shaftClass && ISO_TOLERANCES[shaftClass]) ? ISO_TOLERANCES[shaftClass][rIdx] : null;
-
-        let folgaMin = null;
-        let folgaMax = null;
-        if (hPair && sPair) {
-          folgaMin = hPair[1] - sPair[0];
-          folgaMax = hPair[0] - sPair[1];
-        } else {
-          folgaMin = inf;
-          folgaMax = sup;
-        }
-
-        let name = 'Ajuste com Folga';
-        let tone = '';
+        let folgaMin = null, folgaMax = null;
+        if (hPair && sPair) { folgaMin = hPair[1] - sPair[0]; folgaMax = hPair[0] - sPair[1]; }
+        else { folgaMin = inf; folgaMax = sup; }
+        let name = 'Ajuste com Folga', tone = '';
         const sc = (shaftClass || '').toLowerCase();
-        if (sc.startsWith('d') || sc.startsWith('e')) {
-          name = 'Livre';
-        } else if (sc.startsWith('f')) {
-          name = 'Rotativo';
-        } else if (sc.startsWith('g')) {
-          name = 'Deslizante';
-        } else if (sc.startsWith('h')) {
-          name = 'Deslizante Justo';
-        } else if (sc.startsWith('j') || sc.startsWith('k')) {
-          name = 'Aderente / Forçado Leve';
-          tone = 'incerto';
-        } else if (sc.startsWith('m') || sc.startsWith('n')) {
-          name = 'Forçado Duro';
-          tone = 'interf';
-        } else if (sc.startsWith('p') || sc.startsWith('r') || sc.startsWith('s')) {
-          name = 'À Pressão com Esforço';
-          tone = 'interf';
-        } else if (folgaMax < 0) {
-          name = 'Com Interferência';
-          tone = 'interf';
-        } else if (folgaMin < 0 && folgaMax >= 0) {
-          name = 'Incerto';
-          tone = 'incerto';
-        }
-
+        if (sc.startsWith('d') || sc.startsWith('e')) name = 'Livre';
+        else if (sc.startsWith('f')) name = 'Rotativo';
+        else if (sc.startsWith('g')) name = 'Deslizante';
+        else if (sc.startsWith('h')) name = 'Deslizante Justo';
+        else if (sc.startsWith('j') || sc.startsWith('k')) { name = 'Aderente / Forçado Leve'; tone = 'incerto'; }
+        else if (sc.startsWith('m') || sc.startsWith('n')) { name = 'Forçado Duro'; tone = 'interf'; }
+        else if (sc.startsWith('p') || sc.startsWith('r') || sc.startsWith('s')) { name = 'À Pressão com Esforço'; tone = 'interf'; }
+        else if (folgaMax < 0) { name = 'Com Interferência'; tone = 'interf'; }
+        else if (folgaMin < 0 && folgaMax >= 0) { name = 'Incerto'; tone = 'incerto'; }
         const fmtSigned = function (n) { return (n > 0 ? '+' : '') + formatComma(n, 3); };
         const afastStr = fmtSigned(sup) + ' / ' + fmtSigned(inf);
         const subText = (folgaMin < 0 && folgaMax < 0)
@@ -1381,30 +1353,21 @@
           : (folgaMin < 0
             ? 'Interf. Máx: ' + formatComma(Math.abs(folgaMin), 3) + ' mm · Folga Máx: ' + formatComma(folgaMax, 3) + ' mm'
             : 'Folga Mín: ' + formatComma(folgaMin, 3) + ' mm · Folga Máx: ' + formatComma(folgaMax, 3) + ' mm (Tol. Total)');
-
         return { name: name, tone: tone, afastStr: afastStr, subText: subText };
       }
-
       function renderIsoRefTable() {
         if (!isoRefTableContainer) return;
         const classes = activeIsoRefTab === 'furo'
-          ? ['D8', 'D9', 'D10', 'E7', 'E8', 'E9', 'F7', 'F8', 'G6', 'G7', 'H6', 'H7', 'H8', 'H9', 'H10', 'H11', 'J6', 'J7', 'K6', 'K7', 'M6', 'M7', 'N6', 'P7', 'R7']
-          : ['d8', 'd9', 'd10', 'e6', 'e7', 'e8', 'e9', 'f6', 'f7', 'f8', 'g6', 'h5', 'h6', 'h7', 'h8', 'h9', 'h10', 'j5', 'j6', 'j7', 'j8', 'k5', 'k6', 'm6', 'm7', 'n6', 'p6', 'r6', 's6'];
-
+          ? ['D8','D9','D10','E7','E8','E9','F7','F8','G6','G7','H6','H7','H8','H9','H10','H11','J6','J7','K6','K7','M6','M7','N6','P7','R7']
+          : ['d8','d9','d10','e6','e7','e8','e9','f6','f7','f8','g6','h5','h6','h7','h8','h9','h10','j5','j6','j7','j8','k5','k6','m6','m7','n6','p6','r6','s6'];
         let html = '<table class="info-tol-table"><thead><tr><th style="position:sticky;left:0;z-index:2;background:var(--panel);">Ø (mm)</th>';
-        classes.forEach(function (c) {
-          html += '<th>' + c + '</th>';
-        });
+        classes.forEach(function (c) { html += '<th>' + c + '</th>'; });
         html += '</tr></thead><tbody>';
-
         ISO_RANGES.forEach(function (range, rIdx) {
           html += '<tr><td class="fit-name" style="position:sticky;left:0;z-index:1;background:var(--panel-2);">' + range[0] + ' – ' + range[1] + '</td>';
           classes.forEach(function (c) {
             const pair = ISO_TOLERANCES[c] ? ISO_TOLERANCES[c][rIdx] : null;
-            if (!pair) {
-              html += '<td style="color:var(--muted);">-</td>';
-              return;
-            }
+            if (!pair) { html += '<td style="color:var(--muted);">-</td>'; return; }
             const supStr = (pair[0] > 0 ? '+' : '') + formatComma(pair[0], 3);
             const infStr = (pair[1] > 0 ? '+' : '') + formatComma(pair[1], 3);
             html += '<td><div>' + supStr + '</div><div style="color:var(--muted);">' + infStr + '</div></td>';
@@ -1414,43 +1377,29 @@
         html += '</tbody></table>';
         isoRefTableContainer.innerHTML = html;
       }
-
       function openIsoRefModal() {
         if (!isoRefBackdrop) return;
         renderIsoRefTable();
         isoRefBackdrop.classList.add('open');
         isoRefBackdrop.setAttribute('aria-hidden', 'false');
       }
-
       function closeIsoRefModal() {
         if (!isoRefBackdrop) return;
         isoRefBackdrop.classList.remove('open');
         isoRefBackdrop.setAttribute('aria-hidden', 'true');
       }
-
       function getIsoRangeIndex(nom) {
         for (let i = 0; i < ISO_RANGES.length; i++) {
-          const min = ISO_RANGES[i][0];
-          const max = ISO_RANGES[i][1];
-          if ((i === 0 && nom >= min && nom <= max) || (i > 0 && nom > min && nom <= max)) {
-            return i;
-          }
+          const min = ISO_RANGES[i][0], max = ISO_RANGES[i][1];
+          if ((i === 0 && nom >= min && nom <= max) || (i > 0 && nom > min && nom <= max)) return i;
         }
         return -1;
       }
-
-      // --- Utilitários matemáticos ---
       function gcd(a, b) {
-        a = Math.abs(Math.round(a));
-        b = Math.abs(Math.round(b));
-        while (b !== 0) {
-          const t = b;
-          b = a % b;
-          a = t;
-        }
+        a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+        while (b !== 0) { const t = b; b = a % b; a = t; }
         return a || 1;
       }
-
       function parseFractionStr(str) {
         if (!str) return 0;
         const clean = String(str).trim().replace(',', '.');
@@ -1468,7 +1417,6 @@
         }
         return total;
       }
-
       function toFraction128(val) {
         if (!val || Math.abs(val) < 1e-9) return '0"';
         const sign = val < 0 ? '-' : '';
@@ -1479,46 +1427,27 @@
         if (num128 === 0) return sign + intPart + '"';
         if (num128 === 128) return sign + (intPart + 1) + '"';
         const g = gcd(num128, 128);
-        const num = num128 / g;
-        const den = 128 / g;
-        return intPart === 0
-          ? sign + num + '/' + den + '"'
-          : sign + intPart + ' ' + num + '/' + den + '"';
+        const num = num128 / g, den = 128 / g;
+        return intPart === 0 ? sign + num + '/' + den + '"' : sign + intPart + ' ' + num + '/' + den + '"';
       }
-
       function formatComma(num, decimals) {
         if (Number.isNaN(num) || !Number.isFinite(num)) return '-';
         return num.toFixed(decimals).replace('.', ',');
       }
-
       function formatFixa16(sixteenths) {
-        const intPart = Math.floor(sixteenths / 16);
-        const rem16 = sixteenths % 16;
+        const intPart = Math.floor(sixteenths / 16), rem16 = sixteenths % 16;
         if (rem16 === 0) return intPart + '"';
-        const g = gcd(rem16, 16);
-        const n = rem16 / g;
-        const d = 16 / g;
+        const g = gcd(rem16, 16), n = rem16 / g, d = 16 / g;
         return intPart === 0 ? n + '/' + d + '"' : intPart + ' ' + n + '/' + d + '"';
       }
-
       function formatFixaInput(sixteenths) {
-        const intPart = Math.floor(sixteenths / 16);
-        const rem16 = sixteenths % 16;
+        const intPart = Math.floor(sixteenths / 16), rem16 = sixteenths % 16;
         if (rem16 === 0) return String(intPart);
-        const g = gcd(rem16, 16);
-        const n = rem16 / g;
-        const d = 16 / g;
+        const g = gcd(rem16, 16), n = rem16 / g, d = 16 / g;
         return intPart === 0 ? n + '/' + d : intPart + ' ' + n + '/' + d;
       }
-
-      // --- Avaliador matemático seguro ---
       function evalMathExpression(expr, useDeg) {
-        const s = expr
-          .replace(/×/g, '*')
-          .replace(/÷/g, '/')
-          .replace(/−/g, '-')
-          .replace(/π/g, 'pi');
-
+        const s = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/π/g, 'pi');
         const tokens = [];
         let i = 0;
         while (i < s.length) {
@@ -1536,32 +1465,21 @@
             let id = '';
             while (i < s.length && /[a-zA-Z]/.test(s[i])) id += s[i++];
             const lower = id.toLowerCase();
-            if (lower === 'pi') {
-              tokens.push({ type: 'num', value: Math.PI });
-            } else if (['sin', 'cos', 'tan', 'sqrt', 'log', 'ln'].includes(lower)) {
-              tokens.push({ type: 'fn', value: lower });
-            } else {
-              throw new Error('Função inválida');
-            }
+            if (lower === 'pi') tokens.push({ type: 'num', value: Math.PI });
+            else if (['sin','cos','tan','sqrt','log','ln'].includes(lower)) tokens.push({ type: 'fn', value: lower });
+            else throw new Error('Função inválida');
             continue;
           }
-          if ('+-*/^()%'.includes(ch)) {
-            tokens.push({ type: 'op', value: ch });
-            i++;
-            continue;
-          }
+          if ('+-*/^()%'.includes(ch)) { tokens.push({ type: 'op', value: ch }); i++; continue; }
           throw new Error('Caractere inválido');
         }
-
         let pos = 0;
         const peek = () => tokens[pos];
         const next = () => tokens[pos++];
-
         function parseExpr() {
           let left = parseTerm();
           while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
-            const op = next().value;
-            const right = parseTerm();
+            const op = next().value, right = parseTerm();
             left = op === '+' ? left + right : left - right;
           }
           return left;
@@ -1569,29 +1487,20 @@
         function parseTerm() {
           let left = parsePower();
           while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
-            const op = next().value;
-            const right = parsePower();
-            if (op === '/') {
-              if (right === 0) throw new Error('Divisão por zero');
-              left /= right;
-            } else {
-              left *= right;
-            }
+            const op = next().value, right = parsePower();
+            if (op === '/') { if (right === 0) throw new Error('Divisão por zero'); left /= right; }
+            else left *= right;
           }
           return left;
         }
         function parsePower() {
           let base = parseUnary();
-          if (peek() && peek().type === 'op' && peek().value === '^') {
-            next();
-            base = Math.pow(base, parsePower());
-          }
+          if (peek() && peek().type === 'op' && peek().value === '^') { next(); base = Math.pow(base, parsePower()); }
           return base;
         }
         function parseUnary() {
           if (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
-            const op = next().value;
-            const val = parseUnary();
+            const op = next().value, val = parseUnary();
             return op === '-' ? -val : val;
           }
           return parsePrimary();
@@ -1600,10 +1509,8 @@
           const tok = peek();
           if (!tok) throw new Error('Expressão incompleta');
           let val;
-          if (tok.type === 'num') {
-            next();
-            val = tok.value;
-          } else if (tok.type === 'fn') {
+          if (tok.type === 'num') { next(); val = tok.value; }
+          else if (tok.type === 'fn') {
             const fn = next().value;
             if (!peek() || peek().value !== '(') throw new Error('Falta (');
             next();
@@ -1613,222 +1520,56 @@
             if (fn === 'sin') val = Math.sin(rad);
             else if (fn === 'cos') val = Math.cos(rad);
             else if (fn === 'tan') val = Math.tan(rad);
-            else if (fn === 'sqrt') {
-              if (arg < 0) throw new Error('Raiz negativa');
-              val = Math.sqrt(arg);
-            } else if (fn === 'log') {
-              if (arg <= 0) throw new Error('Log inválido');
-              val = Math.log10(arg);
-            } else if (fn === 'ln') {
-              if (arg <= 0) throw new Error('Ln inválido');
-              val = Math.log(arg);
-            }
+            else if (fn === 'sqrt') { if (arg < 0) throw new Error('Raiz negativa'); val = Math.sqrt(arg); }
+            else if (fn === 'log') { if (arg <= 0) throw new Error('Log inválido'); val = Math.log10(arg); }
+            else if (fn === 'ln') { if (arg <= 0) throw new Error('Ln inválido'); val = Math.log(arg); }
           } else if (tok.type === 'op' && tok.value === '(') {
-            next();
-            val = parseExpr();
-            if (peek() && peek().value === ')') next();
-          } else {
-            throw new Error('Erro de sintaxe');
-          }
-          if (peek() && peek().type === 'op' && peek().value === '%') {
-            next();
-            val = val / 100;
-          }
+            next(); val = parseExpr(); if (peek() && peek().value === ')') next();
+          } else throw new Error('Erro de sintaxe');
+          if (peek() && peek().type === 'op' && peek().value === '%') { next(); val = val / 100; }
           return val;
         }
-
         const result = parseExpr();
         if (pos < tokens.length) throw new Error('Erro de sintaxe');
         if (!isFinite(result)) throw new Error('Erro matemático');
         return Math.round(result * 1e10) / 1e10;
       }
-
-      // --- Exemplos SVG para modos de conversão ---
       function getExampleSvg(modeKey) {
         if (modeKey === 'mm_pol') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="110" rx="8" fill="#0f172a"/>' +
-            '<rect x="105" y="14" width="150" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="180" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">ENTRADA (mm)</text>' +
-            '<text x="180" y="64" text-anchor="middle" fill="#f59e0b" font-size="21" font-weight="800" font-family="system-ui">25,4 mm</text>' +
-            '<text x="180" y="84" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="system-ui">Correto</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="110" rx="8" fill="#0f172a"/><rect x="105" y="14" width="150" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="180" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">ENTRADA (mm)</text><text x="180" y="64" text-anchor="middle" fill="#f59e0b" font-size="21" font-weight="800" font-family="system-ui">25,4 mm</text><text x="180" y="84" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="system-ui">Correto</text></svg>';
         }
         if (modeKey === 'frac_mm') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="24" y="14" width="144" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="96" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">FRAÇÃO</text>' +
-            '<text x="96" y="64" text-anchor="middle" fill="#f59e0b" font-size="21" font-weight="800" font-family="system-ui">1 1/2"</text>' +
-            '<text x="96" y="86" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="system-ui">Correto</text>' +
-            '<rect x="192" y="14" width="144" height="84" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>' +
-            '<text x="264" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">FRAÇÃO</text>' +
-            '<text x="264" y="64" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="800" font-family="system-ui">13/16</text>' +
-            '<text x="264" y="86" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="700" font-family="system-ui">Errado</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="24" y="14" width="144" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="96" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">FRAÇÃO</text><text x="96" y="64" text-anchor="middle" fill="#f59e0b" font-size="21" font-weight="800" font-family="system-ui">1 1/2"</text><text x="96" y="86" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="system-ui">Correto</text><rect x="192" y="14" width="144" height="84" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/><text x="264" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">FRAÇÃO</text><text x="264" y="64" text-anchor="middle" fill="#f8fafc" font-size="21" font-weight="800" font-family="system-ui">13/16</text><text x="264" y="86" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="700" font-family="system-ui">Errado</text></svg>';
         }
         if (modeKey === 'tol_ajuste') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="166" rx="8" fill="#0f172a"/>' +
-            '<!-- Cabeçalho -->' +
-            '<rect x="14" y="12" width="332" height="24" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>' +
-            '<text x="180" y="28" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800" font-family="system-ui">EXEMPLO: MEDIDA NOMINAL <tspan fill="#f59e0b">Ø 120 mm</tspan></text>' +
-            '<!-- Card Furo H7 -->' +
-            '<rect x="14" y="44" width="160" height="72" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="94" y="60" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">Tolerância-Furo</text>' +
-            '<text x="94" y="73" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800" font-family="system-ui">H7</text>' +
-            '<text x="94" y="90" text-anchor="middle" fill="#f59e0b" font-size="13.5" font-weight="800" font-family="system-ui">+0,035 / 0,000</text>' +
-            '<text x="94" y="106" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600" font-family="system-ui">120,035 máx · 120,000 mín</text>' +
-            '<!-- Card Eixo h6 -->' +
-            '<rect x="186" y="44" width="160" height="72" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>' +
-            '<text x="266" y="60" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">Tolerância-Eixo</text>' +
-            '<text x="266" y="73" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="800" font-family="system-ui">h6</text>' +
-            '<text x="266" y="90" text-anchor="middle" fill="#4ade80" font-size="13.5" font-weight="800" font-family="system-ui">0,000 / -0,022</text>' +
-            '<text x="266" y="106" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600" font-family="system-ui">120,000 máx · 119,978 mín</text>' +
-            '<!-- Rodapé explicativo -->' +
-            '<rect x="14" y="124" width="332" height="32" rx="6" fill="#162032" stroke="#334155" stroke-width="1"/>' +
-            '<text x="180" y="138" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="system-ui">Ajuste <tspan fill="#4ade80">Deslizante Justo</tspan> · Afast. aplicado: <tspan fill="#f59e0b">+0,035 / -0,022</tspan></text>' +
-            '<text x="180" y="151" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" font-family="system-ui">Folga Mín: 0,000 mm · Folga Máx: 0,057 mm (Tol. Total)</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="166" rx="8" fill="#0f172a"/><rect x="14" y="12" width="332" height="24" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/><text x="180" y="28" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="800" font-family="system-ui">EXEMPLO: MEDIDA NOMINAL <tspan fill="#f59e0b">Ø 120 mm</tspan></text><rect x="14" y="44" width="160" height="72" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="94" y="60" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">Tolerância-Furo</text><text x="94" y="73" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800" font-family="system-ui">H7</text><text x="94" y="90" text-anchor="middle" fill="#f59e0b" font-size="13.5" font-weight="800" font-family="system-ui">+0,035 / 0,000</text><text x="94" y="106" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600" font-family="system-ui">120,035 máx · 120,000 mín</text><rect x="186" y="44" width="160" height="72" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/><text x="266" y="60" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">Tolerância-Eixo</text><text x="266" y="73" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="800" font-family="system-ui">h6</text><text x="266" y="90" text-anchor="middle" fill="#4ade80" font-size="13.5" font-weight="800" font-family="system-ui">0,000 / -0,022</text><text x="266" y="106" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600" font-family="system-ui">120,000 máx · 119,978 mín</text><rect x="14" y="124" width="332" height="32" rx="6" fill="#162032" stroke="#334155" stroke-width="1"/><text x="180" y="138" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="system-ui">Ajuste <tspan fill="#4ade80">Deslizante Justo</tspan> · Afast. aplicado: <tspan fill="#f59e0b">+0,035 / -0,022</tspan></text><text x="180" y="151" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" font-family="system-ui">Folga Mín: 0,000 mm · Folga Máx: 0,057 mm (Tol. Total)</text></svg>';
         }
         if (modeKey === 'ang_inclinacao') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="16" y="14" width="136" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>' +
-            '<polygon points="34,82 132,82 132,42" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2"/>' +
-            '<path d="M 60 82 A 26 26 0 0 0 56 71" fill="none" stroke="#4ade80" stroke-width="2"/>' +
-            '<text x="76" y="76" fill="#4ade80" font-size="11" font-weight="800" font-family="system-ui">15°</text>' +
-            '<text x="84" y="94" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">RAMPA / ÂNGULO</text>' +
-            '<rect x="168" y="14" width="176" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="256" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 15°</text>' +
-            '<text x="256" y="55" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="800" font-family="system-ui">0,2618 rad</text>' +
-            '<text x="256" y="73" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700" font-family="system-ui">26,8% inclinação</text>' +
-            '<text x="256" y="89" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui">267,9 mm/m</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="136" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><polygon points="34,82 132,82 132,42" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2"/><path d="M 60 82 A 26 26 0 0 0 56 71" fill="none" stroke="#4ade80" stroke-width="2"/><text x="76" y="76" fill="#4ade80" font-size="11" font-weight="800" font-family="system-ui">15°</text><text x="84" y="94" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">RAMPA / ÂNGULO</text><rect x="168" y="14" width="176" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="256" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 15°</text><text x="256" y="55" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="800" font-family="system-ui">0,2618 rad</text><text x="256" y="73" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700" font-family="system-ui">26,8% inclinação</text><text x="256" y="89" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui">267,9 mm/m</text></svg>';
         }
         if (modeKey === 'rugosidade') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="16" y="14" width="144" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>' +
-            '<line x1="28" y1="56" x2="148" y2="56" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>' +
-            '<polyline points="28,56 40,36 52,72 64,40 76,74 88,38 100,70 112,36 124,72 136,42 148,56" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/>' +
-            '<text x="88" y="89" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">PERFIL DE SUPERFÍCIE</text>' +
-            '<rect x="176" y="14" width="168" height="84" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>' +
-            '<text x="260" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: Ra 1,6 µm</text>' +
-            '<text x="260" y="59" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="800" font-family="system-ui">63,0 µin</text>' +
-            '<text x="260" y="80" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700" font-family="system-ui">Rz ≈ 6,4 µm</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="144" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><line x1="28" y1="56" x2="148" y2="56" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/><polyline points="28,56 40,36 52,72 64,40 76,74 88,38 100,70 112,36 124,72 136,42 148,56" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/><text x="88" y="89" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">PERFIL DE SUPERFÍCIE</text><rect x="176" y="14" width="168" height="84" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/><text x="260" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: Ra 1,6 µm</text><text x="260" y="59" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="800" font-family="system-ui">63,0 µin</text><text x="260" y="80" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700" font-family="system-ui">Rz ≈ 6,4 µm</text></svg>';
         }
         if (modeKey === 'rpm_vc') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>' +
-            '<circle cx="80" cy="52" r="24" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2"/>' +
-            '<circle cx="80" cy="52" r="5" fill="#f59e0b"/>' +
-            '<path d="M 80 22 A 30 30 0 0 1 108 42" fill="none" stroke="#4ade80" stroke-width="2"/>' +
-            '<polygon points="108,42 101,37 109,34" fill="#4ade80"/>' +
-            '<text x="80" y="90" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">Ø 50 mm • GIRO</text>' +
-            '<rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">Vc 120 m/min • Ø 50 mm</text>' +
-            '<text x="252" y="64" text-anchor="middle" fill="#f59e0b" font-size="21" font-weight="800" font-family="system-ui">n ≈ 764 RPM</text>' +
-            '<text x="252" y="84" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700" font-family="system-ui">(Vc × 1000) / (π × Ø)</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><circle cx="80" cy="52" r="24" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2"/><circle cx="80" cy="52" r="5" fill="#f59e0b"/><path d="M 80 22 A 30 30 0 0 1 108 42" fill="none" stroke="#4ade80" stroke-width="2"/><polygon points="108,42 101,37 109,34" fill="#4ade80"/><text x="80" y="90" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">Ø 50 mm • GIRO</text><rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">Vc 120 m/min • Ø 50 mm</text><text x="252" y="64" text-anchor="middle" fill="#f59e0b" font-size="21" font-weight="800" font-family="system-ui">n ≈ 764 RPM</text><text x="252" y="84" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700" font-family="system-ui">(Vc × 1000) / (π × Ø)</text></svg>';
         }
         if (modeKey === 'peso_mat') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="16" y="14" width="136" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>' +
-            '<rect x="38" y="36" width="82" height="32" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>' +
-            '<ellipse cx="38" cy="52" rx="8" ry="16" fill="#475569" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<ellipse cx="120" cy="52" rx="8" ry="16" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>' +
-            '<text x="84" y="88" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">BARRA REDONDA</text>' +
-            '<rect x="168" y="14" width="176" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="256" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">Ø 25,4 mm × 1 m</text>' +
-            '<text x="256" y="61" text-anchor="middle" fill="#f59e0b" font-size="19" font-weight="800" font-family="system-ui">3,978 kg/m</text>' +
-            '<text x="256" y="82" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700" font-family="system-ui">Aço Carbono (7,85 g/cm³)</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="136" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><rect x="38" y="36" width="82" height="32" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/><ellipse cx="38" cy="52" rx="8" ry="16" fill="#475569" stroke="#f59e0b" stroke-width="1.5"/><ellipse cx="120" cy="52" rx="8" ry="16" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/><text x="84" y="88" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">BARRA REDONDA</text><rect x="168" y="14" width="176" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="256" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">Ø 25,4 mm × 1 m</text><text x="256" y="61" text-anchor="middle" fill="#f59e0b" font-size="19" font-weight="800" font-family="system-ui">3,978 kg/m</text><text x="256" y="82" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700" font-family="system-ui">Aço Carbono (7,85 g/cm³)</text></svg>';
         }
         if (modeKey === 'pressao_forca') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>' +
-            '<circle cx="80" cy="54" r="26" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>' +
-            '<line x1="80" y1="54" x2="97" y2="39" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>' +
-            '<circle cx="80" cy="54" r="4" fill="#f59e0b"/>' +
-            '<text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">MANÔMETRO</text>' +
-            '<rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>' +
-            '<text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 6 bar</text>' +
-            '<text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800" font-family="system-ui">87,02 psi</text>' +
-            '<text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700" font-family="system-ui">6,118 kgf/cm²</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><circle cx="80" cy="54" r="26" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><line x1="80" y1="54" x2="97" y2="39" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/><circle cx="80" cy="54" r="4" fill="#f59e0b"/><text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">MANÔMETRO</text><rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/><text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 6 bar</text><text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800" font-family="system-ui">87,02 psi</text><text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="700" font-family="system-ui">6,118 kgf/cm²</text></svg>';
         }
         if (modeKey === 'torque') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>' +
-            '<circle cx="80" cy="54" r="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/>' +
-            '<path d="M 55 54 A 25 25 0 0 1 92 32" fill="none" stroke="#4ade80" stroke-width="2.2"/>' +
-            '<polygon points="94,33 85,29 89,37" fill="#4ade80"/>' +
-            '<line x1="80" y1="54" x2="106" y2="74" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>' +
-            '<text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">TORQUÍMETRO</text>' +
-            '<rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 50 N·m</text>' +
-            '<text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="800" font-family="system-ui">5,099 kgf·m</text>' +
-            '<text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="system-ui">36,88 lbf·ft</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><circle cx="80" cy="54" r="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/><path d="M 55 54 A 25 25 0 0 1 92 32" fill="none" stroke="#4ade80" stroke-width="2.2"/><polygon points="94,33 85,29 89,37" fill="#4ade80"/><line x1="80" y1="54" x2="106" y2="74" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/><text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">TORQUÍMETRO</text><rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 50 N·m</text><text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="800" font-family="system-ui">5,099 kgf·m</text><text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="system-ui">36,88 lbf·ft</text></svg>';
         }
         if (modeKey === 'temperatura') {
-          return (
-            '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg">' +
-            '<rect width="360" height="112" rx="8" fill="#0f172a"/>' +
-            '<rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>' +
-            '<rect x="74" y="26" width="12" height="36" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>' +
-            '<rect x="77" y="36" width="6" height="28" rx="3" fill="#f59e0b"/>' +
-            '<circle cx="80" cy="68" r="10" fill="#f59e0b" stroke="#94a3b8" stroke-width="1.5"/>' +
-            '<text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">TERMÔMETRO</text>' +
-            '<rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-            '<text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 100 °C</text>' +
-            '<text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800" font-family="system-ui">212,0 °F</text>' +
-            '<text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="system-ui">373,15 K</text>' +
-            '</svg>'
-          );
+          return '<svg class="info-example-svg" viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="112" rx="8" fill="#0f172a"/><rect x="16" y="14" width="128" height="84" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/><rect x="74" y="26" width="12" height="36" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/><rect x="77" y="36" width="6" height="28" rx="3" fill="#f59e0b"/><circle cx="80" cy="68" r="10" fill="#f59e0b" stroke="#94a3b8" stroke-width="1.5"/><text x="80" y="91" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="system-ui">TERMÔMETRO</text><rect x="160" y="14" width="184" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="252" y="34" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" font-family="system-ui">EXEMPLO: 100 °C</text><text x="252" y="59" text-anchor="middle" fill="#f59e0b" font-size="17" font-weight="800" font-family="system-ui">212,0 °F</text><text x="252" y="80" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="system-ui">373,15 K</text></svg>';
         }
-        return (
-          '<svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect width="360" height="110" rx="8" fill="#0f172a"/>' +
-          '<rect x="105" y="14" width="150" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>' +
-          '<text x="180" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">EXEMPLO</text>' +
-          '<text x="180" y="64" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="800" font-family="system-ui">0.375"</text>' +
-          '<text x="180" y="84" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="system-ui">Correto</text>' +
-          '</svg>'
-        );
+        return '<svg class="info-example-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="110" rx="8" fill="#0f172a"/><rect x="105" y="14" width="150" height="82" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/><text x="180" y="36" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui">EXEMPLO</text><text x="180" y="64" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="800" font-family="system-ui">0.375"</text><text x="180" y="84" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="system-ui">Correto</text></svg>';
       }
-
-      // --- Configuração dos modos ---
       const MODES = {
         mm_pol: {
-          title: 'Milímetro → Polegada',
-          type: 'conv',
-          allowDot: false,
-          allowComma: true,
+          title: 'Milímetro → Polegada', type: 'conv', allowDot: false, allowComma: true,
           rule: 'Use vírgula (,) para decimais.\nO ponto ( . ) é bloqueado neste modo.',
           fields: [{ id: 'mm', label: 'Medida em Milímetros', unit: ' mm' }],
           calc: function (vals) {
@@ -1837,20 +1578,11 @@
             const mm = Number(raw.replace(',', '.'));
             if (Number.isNaN(mm)) return { error: 'Valor inválido.' };
             const pol = mm / 25.4;
-            return {
-              inputLabel: raw + ' mm',
-              results: [
-                { label: 'Polegada Milesimal', value: pol.toFixed(4) + '"' },
-                { label: 'Polegada Fração (1/128")', value: toFraction128(pol) }
-              ]
-            };
+            return { inputLabel: raw + ' mm', results: [{ label: 'Polegada Milesimal', value: pol.toFixed(4) + '"' }, { label: 'Polegada Fração (1/128")', value: toFraction128(pol) }] };
           }
         },
         frac_mm: {
-          title: 'Polegada Fração → Milímetro',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Polegada Fração → Milímetro', type: 'conv', allowDot: true, allowComma: true,
           rule: 'Digite a fração de polegada.\nPara fração mista, use o botão ESPAÇO entre a Polegada inteira e a fração.\nExemplo: 1 3/16 ou 3/8.',
           fields: [{ id: 'frac', label: 'Polegada Fração', unit: '"' }],
           calc: function (vals) {
@@ -1859,20 +1591,11 @@
             const pol = parseFractionStr(raw);
             if (Number.isNaN(pol)) return { error: 'Fração inválida.' };
             const mm = pol * 25.4;
-            return {
-              inputLabel: raw + '"',
-              results: [
-                { label: 'Polegada Milesimal', value: pol.toFixed(4) + '"' },
-                { label: 'Milímetro', value: formatComma(mm, 3) + ' mm' }
-              ]
-            };
+            return { inputLabel: raw + '"', results: [{ label: 'Polegada Milesimal', value: pol.toFixed(4) + '"' }, { label: 'Milímetro', value: formatComma(mm, 3) + ' mm' }] };
           }
         },
         mil_frac: {
-          title: 'Milesimal → Polegada Fração',
-          type: 'conv',
-          allowDot: true,
-          allowComma: false,
+          title: 'Milesimal → Polegada Fração', type: 'conv', allowDot: true, allowComma: false,
           rule: 'Use ponto ( . ) para decimais.\nA vírgula ( , ) é bloqueada neste modo.',
           fields: [{ id: 'mil', label: 'Polegada Milesimal', unit: '"' }],
           calc: function (vals) {
@@ -1881,212 +1604,99 @@
             const pol = Number(raw);
             if (Number.isNaN(pol)) return { error: 'Valor inválido.' };
             const mm = pol * 25.4;
-            return {
-              inputLabel: raw + '"',
-              results: [
-                { label: 'Polegada Fração (1/128")', value: toFraction128(pol) },
-                { label: 'Milímetro', value: formatComma(mm, 3) + ' mm' }
-              ]
-            };
+            return { inputLabel: raw + '"', results: [{ label: 'Polegada Fração (1/128")', value: toFraction128(pol) }, { label: 'Milímetro', value: formatComma(mm, 3) + ' mm' }] };
           }
         },
         paq_frac: {
-          title: 'Paquímetro Polegada Fração',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Paquímetro Polegada Fração', type: 'conv', allowDot: true, allowComma: true,
           rule: 'Escala Fixa (16 avos): Conte a quant. de traços entre o 0 da Escala Fixa e o 0 do Nônio. Se passar de 1", considere a quant. de traços entre a polegada inteira e o 0 do Nônio (ex: 1 3/16).\nNônio (128 avos): digite o traço que coincidir na escala.',
-          fields: [
-            { id: 'fixa', label: 'Escala Fixa', unit: '"' },
-            { id: 'nonio', label: 'Nônio', unit: '"' }
-          ],
+          fields: [{ id: 'fixa', label: 'Escala Fixa', unit: '"' }, { id: 'nonio', label: 'Nônio', unit: '"' }],
           calc: function (vals) {
-            const rawFixa = String(vals.fixa || '').trim();
-            const rawNonio = String(vals.nonio || '').trim();
+            const rawFixa = String(vals.fixa || '').trim(), rawNonio = String(vals.nonio || '').trim();
             if (!rawFixa && !rawNonio) return null;
-            const fixa = parseFractionStr(rawFixa);
-            const nonio = parseFractionStr(rawNonio);
-            const total = fixa + nonio;
-            const mm = total * 25.4;
-            return {
-              inputLabel: (rawFixa || '0') + ' + ' + (rawNonio || '0'),
-              results: [
-                { label: 'Polegada Fração', value: toFraction128(total) },
-                { label: 'Milímetro', value: formatComma(mm, 2) + ' mm' }
-              ]
-            };
+            const total = parseFractionStr(rawFixa) + parseFractionStr(rawNonio);
+            return { inputLabel: (rawFixa || '0') + ' + ' + (rawNonio || '0'), results: [{ label: 'Polegada Fração', value: toFraction128(total) }, { label: 'Milímetro', value: formatComma(total * 25.4, 2) + ' mm' }] };
           }
         },
         paq_mil: {
-          title: 'Paquímetro Milesimal',
-          type: 'conv',
-          allowDot: true,
-          allowComma: false,
+          title: 'Paquímetro Milesimal', type: 'conv', allowDot: true, allowComma: false,
           rule: 'Digite usando ponto ( . ). A vírgula ( , ) é bloqueada.\nEscala Fixa (0.025"): digite a quant. de traços entre o 0 da Escala Fixa e o 0 do Nônio. Se passar de 1", use polegada/traços (ex: 1/3).\nNônio (0.001"): digite o traço que coincidir (ex: 10).',
-          fields: [
-            { id: 'fixa', label: 'Escala Fixa (traços)', unit: '' },
-            { id: 'nonio', label: 'Nônio (traços)', unit: '' }
-          ],
+          fields: [{ id: 'fixa', label: 'Escala Fixa (traços)', unit: '' }, { id: 'nonio', label: 'Nônio (traços)', unit: '' }],
           calc: function (vals) {
-            const rawFixa = String(vals.fixa || '').trim();
-            const rawNonio = String(vals.nonio || '').trim();
+            const rawFixa = String(vals.fixa || '').trim(), rawNonio = String(vals.nonio || '').trim();
             if (!rawFixa && !rawNonio) return null;
             let fixaPol = 0;
             if (rawFixa) {
-              if (rawFixa.includes('/')) {
-                const parts = rawFixa.split('/');
-                fixaPol = (Number(parts[0]) || 0) + (Number(parts[1]) || 0) * 0.025;
-              } else {
-                fixaPol = (Number(rawFixa) || 0) * 0.025;
-              }
+              if (rawFixa.includes('/')) { const parts = rawFixa.split('/'); fixaPol = (Number(parts[0]) || 0) + (Number(parts[1]) || 0) * 0.025; }
+              else fixaPol = (Number(rawFixa) || 0) * 0.025;
             }
-            const nonioPol = (Number(rawNonio) || 0) * 0.001;
-            const total = fixaPol + nonioPol;
-            const mm = total * 25.4;
-            return {
-              inputLabel: (rawFixa || '0') + ' | ' + (rawNonio || '0'),
-              results: [
-                { label: 'Milesimal', value: total.toFixed(4) + '"' },
-                { label: 'Milímetro', value: formatComma(mm, 2) + ' mm' }
-              ]
-            };
+            const total = fixaPol + (Number(rawNonio) || 0) * 0.001;
+            return { inputLabel: (rawFixa || '0') + ' | ' + (rawNonio || '0'), results: [{ label: 'Milesimal', value: total.toFixed(4) + '"' }, { label: 'Milímetro', value: formatComma(total * 25.4, 2) + ' mm' }] };
           }
         },
         tol_ajuste: {
-          title: 'Tolerância e Ajuste',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Tolerância e Ajuste', type: 'conv', allowDot: true, allowComma: true,
           rule: '1º Digite o diâmetro em Medida Nominal (mm).\n2º Escolha a Tolerância-Furo.\n3º Escolha a Tolerância-Eixo.',
-          fields: [
-            { id: 'nom', label: 'Medida Nominal (mm)', unit: ' mm' },
-            { id: 'sup', label: 'Afastamento Superior (mm)', unit: ' mm' },
-            { id: 'inf', label: 'Afastamento Inferior (mm)', unit: ' mm' }
-          ],
+          fields: [{ id: 'nom', label: 'Medida Nominal (mm)', unit: ' mm' }, { id: 'sup', label: 'Afastamento Superior (mm)', unit: ' mm' }, { id: 'inf', label: 'Afastamento Inferior (mm)', unit: ' mm' }],
           calc: function (vals) {
             const nom = Number(String(vals.nom || '').trim().replace(',', '.'));
             if (!String(vals.nom || '').trim() || Number.isNaN(nom)) return null;
             const sup = Number(String(vals.sup || '0').trim().replace(',', '.')) || 0;
             const inf = Number(String(vals.inf || '0').trim().replace(',', '.')) || 0;
-            const max = nom + sup;
-            const min = nom + inf;
-            const tol = Math.abs(sup - inf);
-            return {
-              inputLabel: formatComma(nom, 2) + ' (' + formatComma(sup, 3) + ' / ' + formatComma(inf, 3) + ')',
-              results: [
-                { label: 'Máxima / Mínima', value: formatComma(max, 3) + ' / ' + formatComma(min, 3) + ' mm' },
-                { label: 'Tolerância Total', value: formatComma(tol, 3) + ' mm' }
-              ]
-            };
+            return { inputLabel: formatComma(nom, 2) + ' (' + formatComma(sup, 3) + ' / ' + formatComma(inf, 3) + ')', results: [{ label: 'Máxima / Mínima', value: formatComma(nom + sup, 3) + ' / ' + formatComma(nom + inf, 3) + ' mm' }, { label: 'Tolerância Total', value: formatComma(Math.abs(sup - inf), 3) + ' mm' }] };
           }
         },
         ang_inclinacao: {
-          title: 'Ângulo e Inclinação',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
-          rule: 'Digite o ângulo em graus decimais para converter para radianos, inclinação (%) e mm/m.',
-          fields: [{ id: 'deg', label: 'Ângulo em Graus', unit: '°' }],
-          calc: function (vals) {
-            const raw = String(vals.deg || '').trim();
-            if (!raw) return null;
-            const deg = Number(raw.replace(',', '.'));
-            if (Number.isNaN(deg)) return { error: 'Ângulo inválido.' };
-            const rad = (deg * Math.PI) / 180;
-            const pct = Math.tan(rad) * 100;
-            const mmPerM = Math.tan(rad) * 1000;
-            return {
-              inputLabel: formatComma(deg, 2) + '°',
-              results: [
-                { label: 'Radianos', value: formatComma(rad, 4) + ' rad' },
-                { label: 'Inclinação', value: formatComma(pct, 2) + '% (' + formatComma(mmPerM, 1) + ' mm/m)' }
-              ]
-            };
-          }
+          title: 'Ângulo e Inclinação', type: 'conv', allowDot: true, allowComma: true,
+          rule: 'Preencha quaisquer 2 campos na tela principal (L, H, C ou °) e os outros 2 serão calculados automaticamente.\nBase = L (Largura) · Vertical = H (Altura) · Hipotenusa = C (Comprimento) · Canto = °.',
+          fields: [
+            { id: 'L', label: 'Largura (L)', unit: ' mm' },
+            { id: 'H', label: 'Altura (H)', unit: ' mm' },
+            { id: 'C', label: 'Comprimento (C)', unit: ' mm' },
+            { id: 'A', label: 'Ângulo (°)', unit: '°' }
+          ],
+          calc: function () { return null; }
         },
         rugosidade: {
-          title: 'Rugosidade (Ra / Rz)',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
-          rule: 'Digite o valor de Ra em micrômetros (µm) para estimar µin e Rz (Rz ≈ 4 × Ra, referência prática).',
-          fields: [{ id: 'ra', label: 'Rugosidade Ra (µm)', unit: ' µm' }],
+          title: 'Rugosidade (Ra / Rz)', type: 'conv', allowDot: true, allowComma: true,
+          rule: 'Selecione uma Classe de Rugosidade (N12 a N1) ou deixe em Manual para digitar o valor de Ra (µm).\nO app estima Ra em micropolegada (µin) e Rz (Rz ≈ 4 × Ra, referência prática).',
+          fields: [{ id: 'ra', label: 'Valor Ra (µm)', unit: ' µm' }],
           calc: function (vals) {
             const raw = String(vals.ra || '').trim();
             if (!raw) return null;
             const ra = Number(raw.replace(',', '.'));
             if (Number.isNaN(ra) || ra < 0) return { error: 'Valor inválido.' };
-            const uin = ra * 39.3701;
-            const rz = ra * 4;
-            return {
-              inputLabel: 'Ra ' + formatComma(ra, 2) + ' µm',
-              results: [
-                { label: 'Ra em Micropolegada', value: formatComma(uin, 1) + ' µin' },
-                { label: 'Rz estimado (~4×Ra)', value: formatComma(rz, 2) + ' µm' }
-              ]
-            };
+            const label = selectedRugClass ? (selectedRugClass + ' (Ra ' + raw + ' µm)') : ('Ra ' + formatComma(ra, 2) + ' µm');
+            return { inputLabel: label, results: [{ label: 'Ra em Micropolegada', value: formatComma(ra * 39.3701, 1) + ' µin' }, { label: 'Rz estimado (~4×Ra)', value: formatComma(ra * 4, 2) + ' µm' }] };
           }
         },
         rpm_vc: {
-          title: 'Velocidade de Corte e RPM',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Velocidade de Corte e RPM', type: 'conv', allowDot: true, allowComma: true,
           rule: 'Digite a Velocidade de Corte (Vc em m/min) e o Diâmetro da peça/ferramenta (Ø em mm). Fórmula: n = (Vc × 1000) / (π × Ø).',
-          fields: [
-            { id: 'vc', label: 'Velocidade de Corte (Vc)', unit: ' m/min' },
-            { id: 'diam', label: 'Diâmetro (Ø)', unit: ' mm' }
-          ],
+          fields: [{ id: 'vc', label: 'Velocidade de Corte (Vc)', unit: ' m/min' }, { id: 'diam', label: 'Diâmetro (Ø)', unit: ' mm' }],
           calc: function (vals) {
-            const rawVc = String(vals.vc || '').trim();
-            const rawD = String(vals.diam || '').trim();
+            const rawVc = String(vals.vc || '').trim(), rawD = String(vals.diam || '').trim();
             if (!rawVc || !rawD) return null;
-            const vc = Number(rawVc.replace(',', '.'));
-            const d = Number(rawD.replace(',', '.'));
+            const vc = Number(rawVc.replace(',', '.')), d = Number(rawD.replace(',', '.'));
             if (Number.isNaN(vc) || Number.isNaN(d) || d <= 0) return { error: 'Informe Vc e Ø válidos.' };
-            const rpm = (vc * 1000) / (Math.PI * d);
-            return {
-              inputLabel: 'Vc ' + formatComma(vc, 1) + ' | Ø ' + formatComma(d, 2),
-              results: [
-                { label: 'Rotação (n)', value: Math.round(rpm) + ' RPM' },
-                { label: 'Vc confirmada', value: formatComma(vc, 2) + ' m/min' }
-              ]
-            };
+            return { inputLabel: 'Vc ' + formatComma(vc, 1) + ' | Ø ' + formatComma(d, 2), results: [{ label: 'Rotação (n)', value: Math.round((vc * 1000) / (Math.PI * d)) + ' RPM' }, { label: 'Vc confirmada', value: formatComma(vc, 2) + ' m/min' }] };
           }
         },
         peso_mat: {
-          title: 'Peso de Material (Barra Redonda)',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Peso de Material (Barra Redonda)', type: 'conv', allowDot: true, allowComma: true,
           rule: 'Cálculo rápido para aço carbono (7,85 g/cm³). Digite o diâmetro em mm e o comprimento em metros.',
-          fields: [
-            { id: 'diam', label: 'Diâmetro (mm)', unit: ' mm' },
-            { id: 'comp', label: 'Comprimento (m)', unit: ' m' }
-          ],
+          fields: [{ id: 'diam', label: 'Diâmetro (mm)', unit: ' mm' }, { id: 'comp', label: 'Comprimento (m)', unit: ' m' }],
           calc: function (vals) {
-            const rawD = String(vals.diam || '').trim();
-            const rawL = String(vals.comp || '').trim();
+            const rawD = String(vals.diam || '').trim(), rawL = String(vals.comp || '').trim();
             if (!rawD) return null;
-            const d = Number(rawD.replace(',', '.'));
-            const L = rawL ? Number(rawL.replace(',', '.')) : 1;
+            const d = Number(rawD.replace(',', '.')), L = rawL ? Number(rawL.replace(',', '.')) : 1;
             if (Number.isNaN(d) || Number.isNaN(L) || d <= 0 || L <= 0) return { error: 'Valores inválidos.' };
             const kgPerM = (Math.PI * Math.pow(d / 2, 2) * 1000 * 7.85) / 1e6;
-            const totalKg = kgPerM * L;
-            return {
-              inputLabel: 'Ø ' + formatComma(d, 1) + ' mm × ' + formatComma(L, 2) + ' m',
-              results: [
-                { label: 'Peso por metro', value: formatComma(kgPerM, 3) + ' kg/m' },
-                { label: 'Peso total (Aço)', value: formatComma(totalKg, 3) + ' kg' }
-              ]
-            };
+            return { inputLabel: 'Ø ' + formatComma(d, 1) + ' mm × ' + formatComma(L, 2) + ' m', results: [{ label: 'Peso por metro', value: formatComma(kgPerM, 3) + ' kg/m' }, { label: 'Peso total (Aço)', value: formatComma(kgPerM * L, 3) + ' kg' }] };
           }
         },
         pressao_forca: {
-          title: 'Pressão e Força',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Pressão e Força', type: 'conv', allowDot: true, allowComma: true,
           rule: 'Digite a pressão em bar para converter para psi e kgf/cm².',
           fields: [{ id: 'bar', label: 'Pressão (bar)', unit: ' bar' }],
           calc: function (vals) {
@@ -2094,22 +1704,11 @@
             if (!raw) return null;
             const bar = Number(raw.replace(',', '.'));
             if (Number.isNaN(bar)) return { error: 'Valor inválido.' };
-            const psi = bar * 14.50377;
-            const kgfcm2 = bar * 1.01972;
-            return {
-              inputLabel: formatComma(bar, 2) + ' bar',
-              results: [
-                { label: 'PSI', value: formatComma(psi, 2) + ' psi' },
-                { label: 'kgf/cm²', value: formatComma(kgfcm2, 3) + ' kgf/cm²' }
-              ]
-            };
+            return { inputLabel: formatComma(bar, 2) + ' bar', results: [{ label: 'PSI', value: formatComma(bar * 14.50377, 2) + ' psi' }, { label: 'kgf/cm²', value: formatComma(bar * 1.01972, 3) + ' kgf/cm²' }] };
           }
         },
         torque: {
-          title: 'Torque',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Torque', type: 'conv', allowDot: true, allowComma: true,
           rule: 'Digite o torque em N·m para converter para kgf·m e lbf·ft.',
           fields: [{ id: 'nm', label: 'Torque (N·m)', unit: ' N·m' }],
           calc: function (vals) {
@@ -2117,22 +1716,11 @@
             if (!raw) return null;
             const nm = Number(raw.replace(',', '.'));
             if (Number.isNaN(nm)) return { error: 'Valor inválido.' };
-            const kgfm = nm * 0.101972;
-            const lbfft = nm * 0.737562;
-            return {
-              inputLabel: formatComma(nm, 2) + ' N·m',
-              results: [
-                { label: 'kgf·m', value: formatComma(kgfm, 3) + ' kgf·m' },
-                { label: 'lbf·ft', value: formatComma(lbfft, 2) + ' lbf·ft' }
-              ]
-            };
+            return { inputLabel: formatComma(nm, 2) + ' N·m', results: [{ label: 'kgf·m', value: formatComma(nm * 0.101972, 3) + ' kgf·m' }, { label: 'lbf·ft', value: formatComma(nm * 0.737562, 2) + ' lbf·ft' }] };
           }
         },
         temperatura: {
-          title: 'Temperatura',
-          type: 'conv',
-          allowDot: true,
-          allowComma: true,
+          title: 'Temperatura', type: 'conv', allowDot: true, allowComma: true,
           rule: 'Digite a temperatura em graus Celsius (°C) para converter para °F e K.',
           fields: [{ id: 'c', label: 'Temperatura (°C)', unit: ' °C' }],
           calc: function (vals) {
@@ -2140,1057 +1728,628 @@
             if (!raw) return null;
             const c = Number(raw.replace(',', '.'));
             if (Number.isNaN(c)) return { error: 'Valor inválido.' };
-            const f = c * 1.8 + 32;
-            const k = c + 273.15;
-            return {
-              inputLabel: formatComma(c, 1) + ' °C',
-              results: [
-                { label: 'Fahrenheit', value: formatComma(f, 1) + ' °F' },
-                { label: 'Kelvin', value: formatComma(k, 2) + ' K' }
-              ]
-            };
+            return { inputLabel: formatComma(c, 1) + ' °C', results: [{ label: 'Fahrenheit', value: formatComma(c * 1.8 + 32, 1) + ' °F' }, { label: 'Kelvin', value: formatComma(c + 273.15, 2) + ' K' }] };
           }
         },
         calc_basic: { title: 'Calculadora Normal', type: 'calc_basic' },
         calc_sci: { title: 'Calculadora Científica', type: 'calc_sci' }
       };
-
-      // --- Estado da aplicação ---
       let currentMode = 'mm_pol';
       let activeFieldId = 'mm';
-      let cursorPosByMode = {
-        mm_pol: { mm: 0 },
-        frac_mm: { frac: 0 },
-        mil_frac: { mil: 0 },
-        paq_frac: { fixa: 0, nonio: 0 },
-        paq_mil: { fixa: 0, nonio: 0 },
-        tol_ajuste: { nom: 0, sup: 0, inf: 0 },
-        ang_inclinacao: { deg: 0 },
-        rugosidade: { ra: 0 },
-        rpm_vc: { vc: 0, diam: 0 },
-        peso_mat: { diam: 0, comp: 0 },
-        pressao_forca: { bar: 0 },
-        torque: { nm: 0 },
-        temperatura: { c: 0 }
-      };
-      let fieldValues = {
-        mm_pol: { mm: '' },
-        frac_mm: { frac: '' },
-        mil_frac: { mil: '' },
-        paq_frac: { fixa: '', nonio: '' },
-        paq_mil: { fixa: '', nonio: '' },
-        tol_ajuste: { nom: '', sup: '', inf: '' },
-        ang_inclinacao: { deg: '' },
-        rugosidade: { ra: '' },
-        rpm_vc: { vc: '', diam: '' },
-        peso_mat: { diam: '', comp: '' },
-        pressao_forca: { bar: '' },
-        torque: { nm: '' },
-        temperatura: { c: '' }
-      };
-      let historyByMode = {
-        mm_pol: [],
-        frac_mm: [],
-        mil_frac: [],
-        paq_frac: [],
-        paq_mil: [],
-        tol_ajuste: [],
-        ang_inclinacao: [],
-        rugosidade: [],
-        rpm_vc: [],
-        peso_mat: [],
-        pressao_forca: [],
-        torque: [],
-        temperatura: [],
-        calc_basic: [],
-        calc_sci: []
-      };
-
-      // Estado das Calculadoras
-      let calcExpr = '';
-      let calcVal = '0';
-      let calcCursorPos = 1;
-      let calcJustEvaluated = false;
-      let isDeg = true;
-
-      // Estado dos simuladores interativos
-      let caliperPos128 = 157;
-      let caliperMilPos = 87;
-      let isDraggingCaliper = false;
-
-      const CAL_X0 = 56;
-      const CAL_PX_PER_16 = 9.5;
-      const CAL_PX_PER_128 = CAL_PX_PER_16 / 8;
-      const CAL_NONIO_STEP = (7 * CAL_PX_PER_16) / 8;
-
-      const MIL_X0 = 52;
-      const MIL_PX_PER_025 = 7.4;
-      const MIL_PX_PER_001 = MIL_PX_PER_025 / 25;
-      const MIL_NONIO_STEP = MIL_PX_PER_025 * 0.96;
-
-      try {
-        localStorage.removeItem('conv_industrial_history_v1');
-      } catch (_) {}
-
-      function saveHistory() {
-        try {
-          localStorage.setItem('conv_industrial_history_v1', JSON.stringify(historyByMode));
-        } catch (_) {}
-      }
-
-      // --- UI Helpers ---
+      let cursorPosByMode = { mm_pol:{mm:0}, frac_mm:{frac:0}, mil_frac:{mil:0}, paq_frac:{fixa:0,nonio:0}, paq_mil:{fixa:0,nonio:0}, tol_ajuste:{nom:0,sup:0,inf:0}, ang_inclinacao:{L:3,H:2,C:0,A:0}, rugosidade:{ra:0}, rpm_vc:{vc:0,diam:0}, peso_mat:{diam:0,comp:0}, pressao_forca:{bar:0}, torque:{nm:0}, temperatura:{c:0} };
+      let fieldValues = { mm_pol:{mm:''}, frac_mm:{frac:''}, mil_frac:{mil:''}, paq_frac:{fixa:'',nonio:''}, paq_mil:{fixa:'',nonio:''}, tol_ajuste:{nom:'',sup:'',inf:''}, ang_inclinacao:{L:'100',H:'30',C:'',A:''}, rugosidade:{ra:''}, rpm_vc:{vc:'',diam:''}, peso_mat:{diam:'',comp:''}, pressao_forca:{bar:''}, torque:{nm:''}, temperatura:{c:''} };
+      // Estado específico para Ângulo e Inclinação (triângulo retângulo)
+      const ANG_FIELDS = ['L', 'H', 'C', 'A'];
+      const ANG_LABELS = { L: 'Largura (L)', H: 'Altura (H)', C: 'Comprimento (C)', A: 'Ângulo (°)' };
+      const ANG_UNITS = { L: ' mm', H: ' mm', C: ' mm', A: '°' };
+      let angUserOrder = ['L', 'H'];
+      let angOrigins = { L: 'input', H: 'input', C: 'idle', A: 'idle' };
+      let angSolvedValues = { L: NaN, H: NaN, C: NaN, A: NaN };
+      let angMissingFields = ['C', 'A'];
+      let angHasValidSolution = false;
+      let historyByMode = { mm_pol:[], frac_mm:[], mil_frac:[], paq_frac:[], paq_mil:[], tol_ajuste:[], ang_inclinacao:[], rugosidade:[], rpm_vc:[], peso_mat:[], pressao_forca:[], torque:[], temperatura:[], calc_basic:[], calc_sci:[] };
+      let calcExpr = '', calcVal = '0', calcCursorPos = 1, calcJustEvaluated = false, isDeg = true;
+      let caliperPos128 = 157, caliperMilPos = 87, isDraggingCaliper = false;
+      const CAL_X0 = 56, CAL_PX_PER_16 = 9.5, CAL_PX_PER_128 = CAL_PX_PER_16 / 8, CAL_NONIO_STEP = (7 * CAL_PX_PER_16) / 8;
+      const MIL_X0 = 52, MIL_PX_PER_025 = 7.4, MIL_PX_PER_001 = MIL_PX_PER_025 / 25, MIL_NONIO_STEP = MIL_PX_PER_025 * 0.96;
+      try { localStorage.removeItem('conv_industrial_history_v1'); } catch (_) {}
+      function saveHistory() { try { localStorage.setItem('conv_industrial_history_v1', JSON.stringify(historyByMode)); } catch (_) {} }
       function setNotice(msg, isError) {
-        if (!msg) {
-          noticeBox.classList.remove('visible', 'error');
-          return;
-        }
+        if (!msg) { noticeBox.classList.remove('visible', 'error'); return; }
         noticeBox.textContent = msg;
         noticeBox.classList.add('visible');
         noticeBox.classList.toggle('error', Boolean(isError));
       }
-
-      function openDrawer() {
-        closeInfoModal();
-        drawer.classList.add('open');
-        backdrop.classList.add('open');
-      }
-
+      function openDrawer() { closeInfoModal(); drawer.classList.add('open'); backdrop.classList.add('open'); }
       function closeDrawer() {
-        drawer.classList.remove('open');
-        backdrop.classList.remove('open');
-        document.querySelectorAll('.acc-group').forEach(function (group) {
-          group.classList.remove('expanded');
-        });
+        drawer.classList.remove('open'); backdrop.classList.remove('open');
+        document.querySelectorAll('.acc-group').forEach(function (g) { g.classList.remove('expanded'); });
       }
-
-      // --- Simulador Interativo: Polegada Fração ---
       function renderInteractiveCaliper() {
         const pos = Math.max(0, Math.min(256, Math.round(caliperPos128)));
-        caliperPos128 = pos;
-        caliperRange.min = '0';
-        caliperRange.max = '256';
-        caliperRange.value = String(pos);
-        caliperMinLabel.textContent = '0"';
-        caliperMaxLabel.textContent = '2"';
-
-        const fixa16 = Math.floor(pos / 8);
-        const nonio128 = pos % 8;
-        const totalPol = pos / 128;
-        const totalMm = totalPol * 25.4;
-
-        const xZero = CAL_X0 + pos * CAL_PX_PER_128;
-        const matchFixa16 = nonio128 === 0 ? fixa16 : fixa16 + nonio128;
-        const matchX = CAL_X0 + matchFixa16 * CAL_PX_PER_16;
-        const sliderWidth = 8 * CAL_NONIO_STEP + 18;
-
+        caliperPos128 = pos; caliperRange.min = '0'; caliperRange.max = '256'; caliperRange.value = String(pos);
+        caliperMinLabel.textContent = '0"'; caliperMaxLabel.textContent = '2"';
+        const fixa16 = Math.floor(pos / 8), nonio128 = pos % 8, totalPol = pos / 128, totalMm = totalPol * 25.4;
+        const xZero = CAL_X0 + pos * CAL_PX_PER_128, matchFixa16 = nonio128 === 0 ? fixa16 : fixa16 + nonio128;
+        const matchX = CAL_X0 + matchFixa16 * CAL_PX_PER_16, sliderWidth = 8 * CAL_NONIO_STEP + 18;
         const fixedTicks = [];
         for (let i = 0; i <= 39; i++) {
           const x = CAL_X0 + i * CAL_PX_PER_16;
-          const isInch = i % 16 === 0 && i <= 32;
-          const isHalf = i % 8 === 0 && i <= 32;
-          const isQuarter = i % 4 === 0 && i <= 32;
-          const isEighth = i % 2 === 0 && i <= 32;
+          const isInch = i % 16 === 0 && i <= 32, isHalf = i % 8 === 0 && i <= 32, isQuarter = i % 4 === 0 && i <= 32, isEighth = i % 2 === 0 && i <= 32;
           const h = isInch ? 20 : isHalf ? 15 : isQuarter ? 12 : isEighth ? 9 : 7;
-
-          const isFixaHit = i === fixa16;
-          const isCoincideHit = nonio128 > 0 ? i === matchFixa16 : (i === fixa16 || i === fixa16 + 7);
+          const isFixaHit = i === fixa16, isCoincideHit = nonio128 > 0 ? i === matchFixa16 : (i === fixa16 || i === fixa16 + 7);
           const stroke = isFixaHit ? '#f59e0b' : (isCoincideHit ? '#4ade80' : (i <= 32 ? (isInch ? '#f8fafc' : '#cbd5e1') : '#64748b'));
           const sw = isFixaHit ? 2.6 : (isCoincideHit ? 2.2 : (isInch ? 1.8 : 1.0));
           fixedTicks.push('<line x1="' + x + '" y1="' + (104 - h) + '" x2="' + x + '" y2="104" stroke="' + stroke + '" stroke-width="' + sw + '"/>');
-          if (isInch) {
-            fixedTicks.push('<text x="' + x + '" y="79" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="system-ui">' + (i / 16) + '"</text>');
-          }
+          if (isInch) fixedTicks.push('<text x="' + x + '" y="79" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="system-ui">' + (i / 16) + '"</text>');
         }
-
         const nonioTicks = [];
         for (let j = 0; j <= 8; j++) {
-          const nx = xZero + j * CAL_NONIO_STEP;
-          const isMajor = j === 0 || j === 4 || j === 8;
-          const isMatch = nonio128 === 0 ? (j === 0 || j === 8) : (j === nonio128);
-          const nh = isMatch ? 21 : isMajor ? 15 : 10;
-          const stroke = isMatch ? '#4ade80' : (j === 0 ? '#f59e0b' : '#cbd5e1');
-          const sw = isMatch ? 2.4 : (isMajor ? 1.6 : 1.1);
+          const nx = xZero + j * CAL_NONIO_STEP, isMajor = j === 0 || j === 4 || j === 8, isMatch = nonio128 === 0 ? (j === 0 || j === 8) : (j === nonio128);
+          const nh = isMatch ? 21 : isMajor ? 15 : 10, stroke = isMatch ? '#4ade80' : (j === 0 ? '#f59e0b' : '#cbd5e1'), sw = isMatch ? 2.4 : (isMajor ? 1.6 : 1.1);
           nonioTicks.push('<line x1="' + nx + '" y1="104" x2="' + nx + '" y2="' + (104 + nh) + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>');
-          if (j === 0 || j === 4 || j === 8 || isMatch) {
-            nonioTicks.push('<text x="' + nx + '" y="137" text-anchor="middle" fill="' + (isMatch ? '#4ade80' : '#94a3b8') + '" font-size="' + (isMatch ? '10' : '9') + '" font-weight="' + (isMatch ? '800' : '700') + '" font-family="system-ui">' + j + '</text>');
-          }
+          if (j === 0 || j === 4 || j === 8 || isMatch) nonioTicks.push('<text x="' + nx + '" y="137" text-anchor="middle" fill="' + (isMatch ? '#4ade80' : '#94a3b8') + '" font-size="' + (isMatch ? '10' : '9') + '" font-weight="' + (isMatch ? '800' : '700') + '" font-family="system-ui">' + j + '</text>');
         }
-
-        const fixaText = formatFixa16(fixa16);
-        const nonioText = nonio128 + '/128';
-        const totalFrac = toFraction128(totalPol);
-        const fixaX = CAL_X0 + fixa16 * CAL_PX_PER_16;
-
+        const fixaText = formatFixa16(fixa16), nonioText = nonio128 + '/128', totalFrac = toFraction128(totalPol), fixaX = CAL_X0 + fixa16 * CAL_PX_PER_16;
         caliperInteractiveSvg.innerHTML =
-          '<defs>' +
-            '<linearGradient id="calSteel" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#475569"/>' +
-              '<stop offset="35%" stop-color="#334155"/>' +
-              '<stop offset="100%" stop-color="#1e293b"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="calSlider" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#334155"/>' +
-              '<stop offset="50%" stop-color="#1e293b"/>' +
-              '<stop offset="100%" stop-color="#0f172a"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<rect width="420" height="198" rx="8" fill="#0f172a"/>' +
-          '<path d="M 32 64 L 48 34 L 56 34 L 56 64 Z" fill="url(#calSteel)" stroke="#64748b" stroke-width="1"/>' +
-          '<path d="M 32 104 L 32 152 L 46 152 L 56 128 L 56 104 Z" fill="url(#calSteel)" stroke="#64748b" stroke-width="1"/>' +
-          '<rect x="32" y="64" width="376" height="40" rx="2" fill="url(#calSteel)" stroke="#64748b" stroke-width="1.2"/>' +
-          fixedTicks.join('') +
-          '<line x1="' + fixaX + '" y1="30" x2="' + fixaX + '" y2="104" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3 2"/>' +
-          '<g>' +
-            '<path d="M ' + (xZero - 8) + ' 64 L ' + (xZero - 8) + ' 34 L ' + xZero + ' 34 L ' + (xZero + 8) + ' 64 Z" fill="url(#calSlider)" stroke="#f59e0b" stroke-width="1.1"/>' +
-            '<path d="M ' + (xZero - 8) + ' 104 L ' + (xZero - 8) + ' 128 L ' + xZero + ' 152 L ' + (xZero + 8) + ' 152 L ' + (xZero + 8) + ' 142 Z" fill="url(#calSlider)" stroke="#f59e0b" stroke-width="1.1"/>' +
-            '<rect x="' + (xZero - 9) + '" y="58" width="' + sliderWidth + '" height="6" rx="2" fill="#475569" stroke="#64748b" stroke-width="0.8"/>' +
-            '<rect x="' + (xZero - 9) + '" y="104" width="' + sliderWidth + '" height="39" rx="4" fill="url(#calSlider)" stroke="#f59e0b" stroke-width="1.5"/>' +
-            nonioTicks.join('') +
-          '</g>' +
+          '<defs><linearGradient id="calSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="calSlider" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>' +
+          '<rect width="420" height="198" rx="8" fill="#0f172a"/><path d="M 32 64 L 48 34 L 56 34 L 56 64 Z" fill="url(#calSteel)" stroke="#64748b" stroke-width="1"/><path d="M 32 104 L 32 152 L 46 152 L 56 128 L 56 104 Z" fill="url(#calSteel)" stroke="#64748b" stroke-width="1"/><rect x="32" y="64" width="376" height="40" rx="2" fill="url(#calSteel)" stroke="#64748b" stroke-width="1.2"/>' +
+          fixedTicks.join('') + '<line x1="' + fixaX + '" y1="30" x2="' + fixaX + '" y2="104" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3 2"/>' +
+          '<g><path d="M ' + (xZero - 8) + ' 64 L ' + (xZero - 8) + ' 34 L ' + xZero + ' 34 L ' + (xZero + 8) + ' 64 Z" fill="url(#calSlider)" stroke="#f59e0b" stroke-width="1.1"/><path d="M ' + (xZero - 8) + ' 104 L ' + (xZero - 8) + ' 128 L ' + xZero + ' 152 L ' + (xZero + 8) + ' 152 L ' + (xZero + 8) + ' 142 Z" fill="url(#calSlider)" stroke="#f59e0b" stroke-width="1.1"/><rect x="' + (xZero - 9) + '" y="58" width="' + sliderWidth + '" height="6" rx="2" fill="#475569" stroke="#64748b" stroke-width="0.8"/><rect x="' + (xZero - 9) + '" y="104" width="' + sliderWidth + '" height="39" rx="4" fill="url(#calSlider)" stroke="#f59e0b" stroke-width="1.5"/>' + nonioTicks.join('') + '</g>' +
           '<line x1="' + matchX + '" y1="88" x2="' + matchX + '" y2="152" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>' +
-          '<rect x="86" y="10" width="136" height="20" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>' +
-          '<text x="154" y="24" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="800" font-family="system-ui">ESCALA FIXA: ' + fixaText + '</text>' +
-          '<rect x="198" y="152" width="128" height="20" rx="4" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>' +
-          '<text x="262" y="166" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800" font-family="system-ui">NÔNIO: ' + nonioText + '</text>' +
-          '<rect x="44" y="176" width="332" height="17" rx="4" fill="#162032" stroke="#334155"/>' +
-          '<text x="210" y="188" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="system-ui">' +
-            '<tspan fill="#f59e0b">' + fixaText + '</tspan> + <tspan fill="#4ade80">' + nonioText + '</tspan> = <tspan fill="#f59e0b">' + totalFrac + '</tspan> (' + formatComma(totalMm, 2) + ' mm)' +
-          '</text>';
-
-        paquiFixaVal.textContent = fixaText;
-        paquiFixaStatus.textContent = 'Correto';
-        paquiNonioVal.textContent = nonioText;
-        paquiNonioStatus.textContent = nonio128 === 0 ? 'Exato no 0' : 'Coincidiu';
+          '<rect x="86" y="10" width="136" height="20" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/><text x="154" y="24" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="800" font-family="system-ui">ESCALA FIXA: ' + fixaText + '</text>' +
+          '<rect x="198" y="152" width="128" height="20" rx="4" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/><text x="262" y="166" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="800" font-family="system-ui">NÔNIO: ' + nonioText + '</text>' +
+          '<rect x="44" y="176" width="332" height="17" rx="4" fill="#162032" stroke="#334155"/><text x="210" y="188" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700" font-family="system-ui"><tspan fill="#f59e0b">' + fixaText + '</tspan> + <tspan fill="#4ade80">' + nonioText + '</tspan> = <tspan fill="#f59e0b">' + totalFrac + '</tspan> (' + formatComma(totalMm, 2) + ' mm)</text>';
+        paquiFixaVal.textContent = fixaText; paquiFixaStatus.textContent = 'Correto'; paquiNonioVal.textContent = nonioText; paquiNonioStatus.textContent = nonio128 === 0 ? 'Exato no 0' : 'Coincidiu';
         caliperTotalText.innerHTML = '<span class="accent">' + totalFrac + '</span><span class="mm">(' + formatComma(totalMm, 2) + ' mm)</span>';
       }
-
-      // --- Simulador Interativo: Milesimal ---
       function renderInteractiveCaliperMil() {
         const pos = Math.max(0, Math.min(1000, Math.round(caliperMilPos)));
-        caliperMilPos = pos;
-        caliperRange.min = '0';
-        caliperRange.max = '1000';
-        caliperRange.value = String(pos);
-        caliperMinLabel.textContent = '0.000"';
-        caliperMaxLabel.textContent = '1.000"';
-
-        const fixaTracos = Math.floor(pos / 25);
-        const nonioTracos = pos % 25;
-        const fixaPol = fixaTracos * 0.025;
-        const totalPol = pos / 1000;
-        const totalMm = totalPol * 25.4;
-
-        const xZero = MIL_X0 + pos * MIL_PX_PER_001;
-        const fixaX = MIL_X0 + fixaTracos * MIL_PX_PER_025;
-        const matchX = xZero + nonioTracos * MIL_NONIO_STEP;
-        const sliderWidth = 25 * MIL_NONIO_STEP + 18;
-
+        caliperMilPos = pos; caliperRange.min = '0'; caliperRange.max = '1000'; caliperRange.value = String(pos);
+        caliperMinLabel.textContent = '0.000"'; caliperMaxLabel.textContent = '1.000"';
+        const fixaTracos = Math.floor(pos / 25), nonioTracos = pos % 25, fixaPol = fixaTracos * 0.025, totalPol = pos / 1000, totalMm = totalPol * 25.4;
+        const xZero = MIL_X0 + pos * MIL_PX_PER_001, fixaX = MIL_X0 + fixaTracos * MIL_PX_PER_025, matchX = xZero + nonioTracos * MIL_NONIO_STEP, sliderWidth = 25 * MIL_NONIO_STEP + 18;
         const fixedTicks = [];
         for (let i = 0; i <= 40; i++) {
-          const x = MIL_X0 + i * MIL_PX_PER_025;
-          const isInch = i === 0 || i === 40;
-          const isSub = i % 4 === 0;
-          const h = isInch ? 20 : isSub ? 15 : 9;
-          const isFixaHit = i === fixaTracos;
-          const stroke = isFixaHit ? '#f59e0b' : (isInch ? '#f8fafc' : (isSub ? '#e2e8f0' : '#94a3b8'));
-          const sw = isFixaHit ? 2.6 : (isInch ? 1.8 : (isSub ? 1.3 : 0.9));
+          const x = MIL_X0 + i * MIL_PX_PER_025, isInch = i === 0 || i === 40, isSub = i % 4 === 0, h = isInch ? 20 : isSub ? 15 : 9;
+          const isFixaHit = i === fixaTracos, stroke = isFixaHit ? '#f59e0b' : (isInch ? '#f8fafc' : (isSub ? '#e2e8f0' : '#94a3b8')), sw = isFixaHit ? 2.6 : (isInch ? 1.8 : (isSub ? 1.3 : 0.9));
           fixedTicks.push('<line x1="' + x + '" y1="' + (104 - h) + '" x2="' + x + '" y2="104" stroke="' + stroke + '" stroke-width="' + sw + '"/>');
-          if (isSub && i > 0 && i < 40) {
-            fixedTicks.push('<text x="' + x + '" y="81" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="700" font-family="system-ui">' + (i / 4) + '</text>');
-          } else if (isInch) {
-            fixedTicks.push('<text x="' + x + '" y="79" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800" font-family="system-ui">' + (i === 0 ? '0"' : '1"') + '</text>');
-          }
+          if (isSub && i > 0 && i < 40) fixedTicks.push('<text x="' + x + '" y="81" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="700" font-family="system-ui">' + (i / 4) + '</text>');
+          else if (isInch) fixedTicks.push('<text x="' + x + '" y="79" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800" font-family="system-ui">' + (i === 0 ? '0"' : '1"') + '</text>');
         }
-
         const nonioTicks = [];
         for (let j = 0; j <= 25; j++) {
-          const nx = xZero + j * MIL_NONIO_STEP;
-          const isMajor = j % 5 === 0;
-          const isMatch = nonioTracos === 0 ? (j === 0 || j === 25) : (j === nonioTracos);
-          const nh = isMatch ? 21 : isMajor ? 15 : 10;
-          const stroke = isMatch ? '#4ade80' : (j === 0 ? '#f59e0b' : '#cbd5e1');
-          const sw = isMatch ? 2.3 : (isMajor ? 1.5 : 0.9);
+          const nx = xZero + j * MIL_NONIO_STEP, isMajor = j % 5 === 0, isMatch = nonioTracos === 0 ? (j === 0 || j === 25) : (j === nonioTracos);
+          const nh = isMatch ? 21 : isMajor ? 15 : 10, stroke = isMatch ? '#4ade80' : (j === 0 ? '#f59e0b' : '#cbd5e1'), sw = isMatch ? 2.3 : (isMajor ? 1.5 : 0.9);
           nonioTicks.push('<line x1="' + nx + '" y1="104" x2="' + nx + '" y2="' + (104 + nh) + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>');
           const tooCloseToMatch = nonioTracos !== j && Math.abs(j - nonioTracos) <= 2 && nonioTracos > 0;
-          if (isMatch || (isMajor && !tooCloseToMatch)) {
-            nonioTicks.push('<text x="' + nx + '" y="137" text-anchor="middle" fill="' + (isMatch ? '#4ade80' : '#94a3b8') + '" font-size="' + (isMatch ? '9.5' : '8') + '" font-weight="' + (isMatch ? '800' : '700') + '" font-family="system-ui">' + j + '</text>');
-          }
+          if (isMatch || (isMajor && !tooCloseToMatch)) nonioTicks.push('<text x="' + nx + '" y="137" text-anchor="middle" fill="' + (isMatch ? '#4ade80' : '#94a3b8') + '" font-size="' + (isMatch ? '9.5' : '8') + '" font-weight="' + (isMatch ? '800' : '700') + '" font-family="system-ui">' + j + '</text>');
         }
-
-        const nonioPad = String(nonioTracos).padStart(3, '0');
-        const fixaLabel = fixaTracos + ' (' + fixaPol.toFixed(3) + '")';
-        const nonioLabel = nonioTracos + ' (.' + nonioPad + '")';
-
+        const nonioPad = String(nonioTracos).padStart(3, '0'), fixaLabel = fixaTracos + ' (' + fixaPol.toFixed(3) + '")', nonioLabel = nonioTracos + ' (.' + nonioPad + '")';
         caliperInteractiveSvg.innerHTML =
-          '<defs>' +
-            '<linearGradient id="calSteelMil" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#475569"/>' +
-              '<stop offset="35%" stop-color="#334155"/>' +
-              '<stop offset="100%" stop-color="#1e293b"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="calSliderMil" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#334155"/>' +
-              '<stop offset="50%" stop-color="#1e293b"/>' +
-              '<stop offset="100%" stop-color="#0f172a"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<rect width="420" height="198" rx="8" fill="#0f172a"/>' +
-          '<path d="M 28 64 L 44 34 L 52 34 L 52 64 Z" fill="url(#calSteelMil)" stroke="#64748b" stroke-width="1"/>' +
-          '<path d="M 28 104 L 28 152 L 42 152 L 52 128 L 52 104 Z" fill="url(#calSteelMil)" stroke="#64748b" stroke-width="1"/>' +
-          '<rect x="28" y="64" width="380" height="40" rx="2" fill="url(#calSteelMil)" stroke="#64748b" stroke-width="1.2"/>' +
-          fixedTicks.join('') +
-          '<line x1="' + fixaX + '" y1="30" x2="' + fixaX + '" y2="104" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3 2"/>' +
-          '<g>' +
-            '<path d="M ' + (xZero - 8) + ' 64 L ' + (xZero - 8) + ' 34 L ' + xZero + ' 34 L ' + (xZero + 8) + ' 64 Z" fill="url(#calSliderMil)" stroke="#f59e0b" stroke-width="1.1"/>' +
-            '<path d="M ' + (xZero - 8) + ' 104 L ' + (xZero - 8) + ' 128 L ' + xZero + ' 152 L ' + (xZero + 8) + ' 152 L ' + (xZero + 8) + ' 142 Z" fill="url(#calSliderMil)" stroke="#f59e0b" stroke-width="1.1"/>' +
-            '<rect x="' + (xZero - 9) + '" y="58" width="' + sliderWidth + '" height="6" rx="2" fill="#475569" stroke="#64748b" stroke-width="0.8"/>' +
-            '<rect x="' + (xZero - 9) + '" y="104" width="' + sliderWidth + '" height="39" rx="4" fill="url(#calSliderMil)" stroke="#f59e0b" stroke-width="1.5"/>' +
-            nonioTicks.join('') +
-          '</g>' +
+          '<defs><linearGradient id="calSteelMil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="calSliderMil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>' +
+          '<rect width="420" height="198" rx="8" fill="#0f172a"/><path d="M 28 64 L 44 34 L 52 34 L 52 64 Z" fill="url(#calSteelMil)" stroke="#64748b" stroke-width="1"/><path d="M 28 104 L 28 152 L 42 152 L 52 128 L 52 104 Z" fill="url(#calSteelMil)" stroke="#64748b" stroke-width="1"/><rect x="28" y="64" width="380" height="40" rx="2" fill="url(#calSteelMil)" stroke="#64748b" stroke-width="1.2"/>' +
+          fixedTicks.join('') + '<line x1="' + fixaX + '" y1="30" x2="' + fixaX + '" y2="104" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3 2"/>' +
+          '<g><path d="M ' + (xZero - 8) + ' 64 L ' + (xZero - 8) + ' 34 L ' + xZero + ' 34 L ' + (xZero + 8) + ' 64 Z" fill="url(#calSliderMil)" stroke="#f59e0b" stroke-width="1.1"/><path d="M ' + (xZero - 8) + ' 104 L ' + (xZero - 8) + ' 128 L ' + xZero + ' 152 L ' + (xZero + 8) + ' 152 L ' + (xZero + 8) + ' 142 Z" fill="url(#calSliderMil)" stroke="#f59e0b" stroke-width="1.1"/><rect x="' + (xZero - 9) + '" y="58" width="' + sliderWidth + '" height="6" rx="2" fill="#475569" stroke="#64748b" stroke-width="0.8"/><rect x="' + (xZero - 9) + '" y="104" width="' + sliderWidth + '" height="39" rx="4" fill="url(#calSliderMil)" stroke="#f59e0b" stroke-width="1.5"/>' + nonioTicks.join('') + '</g>' +
           '<line x1="' + matchX + '" y1="88" x2="' + matchX + '" y2="152" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 2"/>' +
-          '<rect x="66" y="10" width="166" height="20" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>' +
-          '<text x="149" y="24" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="800" font-family="system-ui">ESCALA FIXA: ' + fixaLabel + '</text>' +
-          '<rect x="180" y="152" width="150" height="20" rx="4" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>' +
-          '<text x="255" y="166" text-anchor="middle" fill="#4ade80" font-size="9.5" font-weight="800" font-family="system-ui">NÔNIO: ' + nonioLabel + '</text>' +
-          '<rect x="28" y="176" width="364" height="17" rx="4" fill="#162032" stroke="#334155"/>' +
-          '<text x="210" y="188" text-anchor="middle" fill="#f8fafc" font-size="9.8" font-weight="700" font-family="system-ui">' +
-            '<tspan fill="#f59e0b">' + fixaTracos + ' × 0.025"</tspan> + <tspan fill="#4ade80">' + nonioTracos + ' × 0.001"</tspan> = <tspan fill="#f59e0b">' + totalPol.toFixed(4) + '"</tspan> (' + formatComma(totalMm, 2) + ' mm)' +
-          '</text>';
-
-        paquiFixaVal.textContent = fixaLabel;
-        paquiFixaStatus.textContent = 'Correto';
-        paquiNonioVal.textContent = nonioLabel;
-        paquiNonioStatus.textContent = nonioTracos === 0 ? 'Exato no 0' : 'Coincidiu';
+          '<rect x="66" y="10" width="166" height="20" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/><text x="149" y="24" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="800" font-family="system-ui">ESCALA FIXA: ' + fixaLabel + '</text>' +
+          '<rect x="180" y="152" width="150" height="20" rx="4" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/><text x="255" y="166" text-anchor="middle" fill="#4ade80" font-size="9.5" font-weight="800" font-family="system-ui">NÔNIO: ' + nonioLabel + '</text>' +
+          '<rect x="28" y="176" width="364" height="17" rx="4" fill="#162032" stroke="#334155"/><text x="210" y="188" text-anchor="middle" fill="#f8fafc" font-size="9.8" font-weight="700" font-family="system-ui"><tspan fill="#f59e0b">' + fixaTracos + ' × 0.025"</tspan> + <tspan fill="#4ade80">' + nonioTracos + ' × 0.001"</tspan> = <tspan fill="#f59e0b">' + totalPol.toFixed(4) + '"</tspan> (' + formatComma(totalMm, 2) + ' mm)</text>';
+        paquiFixaVal.textContent = fixaLabel; paquiFixaStatus.textContent = 'Correto'; paquiNonioVal.textContent = nonioLabel; paquiNonioStatus.textContent = nonioTracos === 0 ? 'Exato no 0' : 'Coincidiu';
         caliperTotalText.innerHTML = '<span class="accent">' + totalPol.toFixed(4) + '"</span><span class="mm">(' + formatComma(totalMm, 2) + ' mm)</span>';
       }
-
       function updateCaliperFromClientX(clientX) {
         const rect = caliperInteractiveSvg.getBoundingClientRect();
         if (!rect.width) return;
         const svgX = ((clientX - rect.left) / rect.width) * 420;
-        if (currentMode === 'paq_mil') {
-          caliperMilPos = Math.max(0, Math.min(1000, Math.round((svgX - MIL_X0) / MIL_PX_PER_001)));
-          renderInteractiveCaliperMil();
-        } else {
-          caliperPos128 = Math.max(0, Math.min(256, Math.round((svgX - CAL_X0) / CAL_PX_PER_128)));
-          renderInteractiveCaliper();
-        }
+        if (currentMode === 'paq_mil') { caliperMilPos = Math.max(0, Math.min(1000, Math.round((svgX - MIL_X0) / MIL_PX_PER_001))); renderInteractiveCaliperMil(); }
+        else { caliperPos128 = Math.max(0, Math.min(256, Math.round((svgX - CAL_X0) / CAL_PX_PER_128))); renderInteractiveCaliper(); }
       }
-
-      // --- Modal de Informações ---
       function openInfoModal() {
         closeDrawer();
         const cfg = MODES[currentMode];
         if (!cfg || cfg.type !== 'conv') return;
         infoModalTitle.textContent = 'Informações — ' + cfg.title;
         infoModalRule.textContent = cfg.rule;
-
-        const isPaqFrac = currentMode === 'paq_frac';
-        const isPaqMil = currentMode === 'paq_mil';
-        const isTolAjuste = currentMode === 'tol_ajuste';
-        const hasInteractive = isPaqFrac || isPaqMil;
-
-        infoExampleSvgContainer.hidden = hasInteractive;
+        const isPaqFrac = currentMode === 'paq_frac', isPaqMil = currentMode === 'paq_mil', isTolAjuste = currentMode === 'tol_ajuste', isAng = currentMode === 'ang_inclinacao', hasInteractive = isPaqFrac || isPaqMil;
+        infoExampleSvgContainer.hidden = hasInteractive || isAng;
         caliperInteractive.hidden = !hasInteractive;
         paquiExampleValues.hidden = !hasInteractive;
+        if (angTriangleInteractive) angTriangleInteractive.hidden = !isAng;
         if (infoTolTables) infoTolTables.hidden = !isTolAjuste;
-
-        if (isPaqFrac) {
-          caliperMinusBtn.setAttribute('aria-label', 'Diminuir 1/128 de polegada');
-          caliperPlusBtn.setAttribute('aria-label', 'Aumentar 1/128 de polegada');
-          renderInteractiveCaliper();
-        } else if (isPaqMil) {
-          caliperMinusBtn.setAttribute('aria-label', 'Diminuir 0.001 polegada');
-          caliperPlusBtn.setAttribute('aria-label', 'Aumentar 0.001 polegada');
-          renderInteractiveCaliperMil();
-        } else {
-          infoExampleSvgContainer.innerHTML = getExampleSvg(currentMode);
+        if (isPaqFrac) { caliperMinusBtn.setAttribute('aria-label', 'Diminuir 1/128 de polegada'); caliperPlusBtn.setAttribute('aria-label', 'Aumentar 1/128 de polegada'); renderInteractiveCaliper(); }
+        else if (isPaqMil) { caliperMinusBtn.setAttribute('aria-label', 'Diminuir 0.001 polegada'); caliperPlusBtn.setAttribute('aria-label', 'Aumentar 0.001 polegada'); renderInteractiveCaliperMil(); }
+        else if (isAng) { solveAngTriangle(false); renderModalTriangle(); }
+        else infoExampleSvgContainer.innerHTML = getExampleSvg(currentMode);
+        infoBackdrop.classList.toggle('paq-top', hasInteractive); infoBackdrop.classList.add('open'); infoBackdrop.setAttribute('aria-hidden', 'false');
+      }
+      function closeInfoModal() { infoBackdrop.classList.remove('open', 'paq-top'); infoBackdrop.setAttribute('aria-hidden', 'true'); }
+      function parseAngNum(str) {
+        const s = String(str || '').trim().replace(',', '.');
+        if (!s) return NaN;
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      }
+      function fmtAngShort(num, dec) {
+        if (!Number.isFinite(num)) return '-';
+        return parseFloat(num.toFixed(dec)).toString().replace('.', ',');
+      }
+      function solveAngTriangle(showFeedback = true) {
+        const vals = fieldValues.ang_inclinacao;
+        angOrigins = { L: 'idle', H: 'idle', C: 'idle', A: 'idle' };
+        angSolvedValues = { L: NaN, H: NaN, C: NaN, A: NaN };
+        angHasValidSolution = false;
+        const known = [];
+        angUserOrder.forEach(function (f) {
+          const n = parseAngNum(vals[f]);
+          if (Number.isFinite(n)) {
+            known.push(f);
+            angOrigins[f] = 'input';
+          }
+        });
+        angMissingFields = ANG_FIELDS.filter(function (f) { return !known.includes(f); });
+        if (known.length < 2) {
+          if (showFeedback && currentMode === 'ang_inclinacao') {
+            setNotice('Preencha mais ' + (2 - known.length) + ' campo(s) para calcular o triângulo.', false);
+          }
+          return;
         }
-
-        infoBackdrop.classList.toggle('paq-top', hasInteractive);
-        infoBackdrop.classList.add('open');
-        infoBackdrop.setAttribute('aria-hidden', 'false');
+        const pair = new Set(known);
+        const L_in = parseAngNum(vals.L), H_in = parseAngNum(vals.H), C_in = parseAngNum(vals.C), A_in = parseAngNum(vals.A);
+        let err = '';
+        if (pair.has('L') && L_in <= 0) err = 'Largura (L) deve ser maior que zero.';
+        if (pair.has('H') && H_in <= 0) err = 'Altura (H) deve ser maior que zero.';
+        if (pair.has('C') && C_in <= 0) err = 'Comprimento (C) deve ser maior que zero.';
+        if (pair.has('A') && (A_in <= 0 || A_in >= 90)) err = 'Ângulo (°) deve estar entre 0° e 90°.';
+        let L = L_in, H = H_in, C = C_in, A = A_in;
+        if (!err) {
+          if (pair.has('L') && pair.has('H')) {
+            C = Math.sqrt(L * L + H * H);
+            A = (Math.atan(H / L) * 180) / Math.PI;
+          } else if (pair.has('A') && pair.has('H')) {
+            const rad = (A * Math.PI) / 180;
+            C = H / Math.sin(rad);
+            L = H / Math.tan(rad);
+          } else if (pair.has('L') && pair.has('A')) {
+            const rad = (A * Math.PI) / 180;
+            H = L * Math.tan(rad);
+            C = L / Math.cos(rad);
+          } else if (pair.has('L') && pair.has('C')) {
+            if (C <= L) err = 'Comprimento (C) deve ser maior que a Largura (L).';
+            else { H = Math.sqrt(C * C - L * L); A = (Math.acos(L / C) * 180) / Math.PI; }
+          } else if (pair.has('H') && pair.has('C')) {
+            if (C <= H) err = 'Comprimento (C) deve ser maior que a Altura (H).';
+            else { L = Math.sqrt(C * C - H * H); A = (Math.asin(H / C) * 180) / Math.PI; }
+          } else if (pair.has('A') && pair.has('C')) {
+            const rad = (A * Math.PI) / 180;
+            H = C * Math.sin(rad);
+            L = C * Math.cos(rad);
+          }
+        }
+        if (err) {
+          if (showFeedback && currentMode === 'ang_inclinacao') setNotice(err, true);
+          return;
+        }
+        angSolvedValues = { L: L, H: H, C: C, A: A };
+        angHasValidSolution = true;
+        ANG_FIELDS.forEach(function (f) { if (!pair.has(f)) angOrigins[f] = 'calc'; });
+        if (showFeedback && currentMode === 'ang_inclinacao') setNotice('', false);
       }
-
-      function closeInfoModal() {
-        infoBackdrop.classList.remove('open', 'paq-top');
-        infoBackdrop.setAttribute('aria-hidden', 'true');
+      function renderModalTriangle() {
+        if (!triangleModalSvg || !modalValuesSummary) return;
+        const vals = fieldValues.ang_inclinacao;
+        const deg = angHasValidSolution ? angSolvedValues.A : 18;
+        const clamped = Math.max(8, Math.min(70, deg));
+        const rad = (clamped * Math.PI) / 180;
+        let w = 210, h = w * Math.tan(rad);
+        if (h > 100) { h = 100; w = h / Math.tan(rad); }
+        if (w < 92) w = 92;
+        if (h < 38) h = 38;
+        const x1 = (380 - w) / 2 - 10, y1 = 148, x2 = x1 + w, y2 = y1, x3 = x2, y3 = y1 - h;
+        const colorOf = function (f) {
+          if (angOrigins[f] === 'input') return '#f59e0b';
+          if (angOrigins[f] === 'calc') return '#4ade80';
+          return '#94a3b8';
+        };
+        const cL = colorOf('L'), cH = colorOf('H'), cC = colorOf('C'), cA = colorOf('A');
+        const arcR = Math.min(34, Math.max(22, w * 0.2));
+        const ax = x1 + arcR * Math.cos(-rad), ay = y1 + arcR * Math.sin(-rad);
+        const arcPath = 'M ' + (x1 + arcR).toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + arcR.toFixed(1) + ' ' + arcR.toFixed(1) + ' 0 0 0 ' + ax.toFixed(1) + ' ' + ay.toFixed(1);
+        const midCx = (x1 + x3) / 2, midCy = (y1 + y3) / 2;
+        const rotDeg = (-Math.atan2(y1 - y3, x3 - x1) * 180) / Math.PI;
+        const aLabelX = x1 + (arcR + 18) * Math.cos(-rad / 2), aLabelY = y1 + (arcR + 18) * Math.sin(-rad / 2) + 3;
+        const valLabel = function (f, unit) {
+          if (angOrigins[f] === 'input') return fmtAngShort(parseAngNum(vals[f]), 2) + unit;
+          if (angOrigins[f] === 'calc' && angHasValidSolution) return fmtAngShort(angSolvedValues[f], 2) + unit;
+          return '?';
+        };
+        triangleModalSvg.innerHTML =
+          '<rect width="380" height="185" fill="#0f172a"/>' +
+          '<polygon points="' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' + x3.toFixed(1) + ',' + y3.toFixed(1) + '" fill="rgba(245,158,11,0.1)"/>' +
+          '<path d="M ' + (x2 - 12).toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + (x2 - 12).toFixed(1) + ' ' + (y2 - 12).toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + (y2 - 12).toFixed(1) + '" fill="none" stroke="#475569" stroke-width="1.4"/>' +
+          '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + cL + '" stroke-width="3"/>' +
+          '<line x1="' + x2.toFixed(1) + '" y1="' + y2.toFixed(1) + '" x2="' + x3.toFixed(1) + '" y2="' + y3.toFixed(1) + '" stroke="' + cH + '" stroke-width="3"/>' +
+          '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x3.toFixed(1) + '" y2="' + y3.toFixed(1) + '" stroke="' + cC + '" stroke-width="3"/>' +
+          '<path d="' + arcPath + '" fill="none" stroke="' + cA + '" stroke-width="2.2"/>' +
+          '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (y1 + 22).toFixed(1) + '" text-anchor="middle" fill="' + cL + '" font-size="12" font-weight="800" font-family="Inter, system-ui">L = ' + valLabel('L', ' mm') + '</text>' +
+          '<text x="' + (x2 + 10).toFixed(1) + '" y="' + ((y2 + y3) / 2 + 4).toFixed(1) + '" text-anchor="start" fill="' + cH + '" font-size="12" font-weight="800" font-family="Inter, system-ui">H = ' + valLabel('H', ' mm') + '</text>' +
+          '<g transform="translate(' + midCx.toFixed(1) + ',' + midCy.toFixed(1) + ') rotate(' + rotDeg.toFixed(2) + ')">' +
+            '<rect x="-54" y="-23" width="108" height="17" rx="4" fill="#0f172a" stroke="' + cC + '" stroke-width="0.9"/>' +
+            '<text x="0" y="-11" text-anchor="middle" fill="' + cC + '" font-size="10.5" font-weight="800" font-family="Inter, system-ui">C = ' + valLabel('C', ' mm') + '</text>' +
+          '</g>' +
+          '<text x="' + aLabelX.toFixed(1) + '" y="' + aLabelY.toFixed(1) + '" text-anchor="start" fill="' + cA + '" font-size="12" font-weight="800" font-family="Inter, system-ui">° = ' + valLabel('A', '°') + '</text>';
+        modalValuesSummary.innerHTML = ANG_FIELDS.map(function (f) {
+          const unit = ANG_UNITS[f];
+          const cls = angOrigins[f] === 'input' ? 'is-input' : (angOrigins[f] === 'calc' ? 'is-calc' : 'is-idle');
+          const txt = angOrigins[f] === 'input'
+            ? (vals[f] + unit)
+            : (angOrigins[f] === 'calc' && angHasValidSolution ? (fmtAngShort(angSolvedValues[f], 2) + unit) : '-');
+          return '<div class="info-legend-box"><strong>' + ANG_LABELS[f] + '</strong><span class="' + cls + '">' + txt + '</span></div>';
+        }).join('');
       }
-
-      // --- Cursor e Renderização ---
       function getCursorPos(modeKey, fieldId) {
         if (!cursorPosByMode[modeKey]) cursorPosByMode[modeKey] = {};
         const val = (fieldValues[modeKey] && fieldValues[modeKey][fieldId]) || '';
         let pos = cursorPosByMode[modeKey][fieldId];
         if (typeof pos !== 'number' || Number.isNaN(pos)) pos = val.length;
-        pos = Math.max(0, Math.min(val.length, pos));
-        cursorPosByMode[modeKey][fieldId] = pos;
-        return pos;
+        pos = Math.max(0, Math.min(val.length, pos)); cursorPosByMode[modeKey][fieldId] = pos; return pos;
       }
-
       function setCursorPos(modeKey, fieldId, pos) {
         if (!cursorPosByMode[modeKey]) cursorPosByMode[modeKey] = {};
         const val = (fieldValues[modeKey] && fieldValues[modeKey][fieldId]) || '';
         cursorPosByMode[modeKey][fieldId] = Math.max(0, Math.min(val.length, pos));
       }
-
       function renderInputs() {
         const cfg = MODES[currentMode];
         if (cfg.type !== 'conv') {
           calcCursorPos = Math.max(0, Math.min(calcVal.length, calcCursorPos));
-          const cBefore = calcVal.slice(0, calcCursorPos);
-          const cAt = calcVal.slice(calcCursorPos, calcCursorPos + 1);
-          const cAfter = calcVal.slice(calcCursorPos + 1);
-          inputsArea.innerHTML =
-            '<div class="calc-expr">' + (calcExpr || '') + '</div>' +
-            '<div class="calc-val">' + cBefore + '<span class="cursor-char">' + (cAt || '\u00A0') + '</span>' + cAfter + '</div>';
+          const cBefore = calcVal.slice(0, calcCursorPos), cAt = calcVal.slice(calcCursorPos, calcCursorPos + 1), cAfter = calcVal.slice(calcCursorPos + 1);
+          inputsArea.innerHTML = '<div class="calc-expr">' + (calcExpr || '') + '</div><div class="calc-val">' + cBefore + '<span class="cursor-char">' + (cAt || '\u00A0') + '</span>' + cAfter + '</div>';
           return;
         }
-
         const vals = fieldValues[currentMode];
-        const isoHtml = currentMode === 'tol_ajuste'
-          ? (
-            '<div class="tol-preset-row">' +
-              '<div>' +
-                '<label for="isoHoleSelect">Tolerância-Furo</label>' +
-                '<select id="isoHoleSelect" class="tol-select">' +
-                  '<option value="">Manual</option>' +
-                  ['D8', 'D9', 'D10', 'E7', 'E8', 'E9', 'F7', 'F8', 'G6', 'G7', 'H6', 'H7', 'H8', 'H9', 'H10', 'H11', 'J6', 'J7', 'K6', 'K7', 'M6', 'M7', 'N6', 'P7', 'R7'].map(function (c) {
-                    return '<option value="' + c + '"' + (selectedIsoHoleClass === c ? ' selected' : '') + '>' + c + '</option>';
-                  }).join('') +
-                '</select>' +
-              '</div>' +
-              '<div>' +
-                '<label for="isoShaftSelect">Tolerância-Eixo</label>' +
-                '<select id="isoShaftSelect" class="tol-select">' +
-                  '<option value="">Manual</option>' +
-                  ['d8', 'd9', 'd10', 'e6', 'e7', 'e8', 'e9', 'f6', 'f7', 'f8', 'g6', 'h5', 'h6', 'h7', 'h8', 'h9', 'h10', 'j5', 'j6', 'j7', 'j8', 'k5', 'k6', 'm6', 'm7', 'n6', 'p6', 'r6', 's6'].map(function (c) {
-                    return '<option value="' + c + '"' + (selectedIsoShaftClass === c ? ' selected' : '') + '>' + c + '</option>';
-                  }).join('') +
-                '</select>' +
-              '</div>' +
-            '</div>' +
-            (function () {
-              const nomVal = Number(String(vals.nom || '').trim().replace(',', '.'));
-              const rIdx = (!Number.isNaN(nomVal) && nomVal > 0) ? getIsoRangeIndex(nomVal) : -1;
-              if (rIdx === -1 || (!selectedIsoHoleClass && !selectedIsoShaftClass)) return '';
-              const hPair = selectedIsoHoleClass ? ISO_TOLERANCES[selectedIsoHoleClass][rIdx] : null;
-              const sPair = selectedIsoShaftClass ? ISO_TOLERANCES[selectedIsoShaftClass][rIdx] : null;
-              const fmt = function (n) { return (n > 0 ? '+' : '') + formatComma(n, 3); };
-              return (
-                '<div class="iso-pair-box">' +
-                  '<div class="iso-pair-card">' +
-                    '<div class="tag">FURO Ø' + formatComma(nomVal, 0) + ' ' + (selectedIsoHoleClass || '') + '</div>' +
-                    '<div class="val">' + (hPair ? (fmt(hPair[0]) + ' / ' + fmt(hPair[1])) : '-') + '</div>' +
-                  '</div>' +
-                  '<div class="iso-pair-card">' +
-                    '<div class="tag">EIXO Ø' + formatComma(nomVal, 0) + ' ' + (selectedIsoShaftClass || '') + '</div>' +
-                    '<div class="val">' + (sPair ? (fmt(sPair[0]) + ' / ' + fmt(sPair[1])) : '-') + '</div>' +
-                  '</div>' +
-                '</div>'
-              );
-            })()
-          )
-          : '';
-        inputsArea.innerHTML = isoHtml + cfg.fields.map(function (f) {
-          const val = vals[f.id] || '';
-          const isLocked = currentMode === 'tol_ajuste' && (f.id === 'sup' || f.id === 'inf');
-          const isActive = !isLocked && f.id === activeFieldId;
-          const unitHtml = f.unit ? '<span class="unit-suffix">' + f.unit + '</span>' : '';
-          const cPos = getCursorPos(currentMode, f.id);
-          const before = val.slice(0, cPos);
-          const atChar = val.slice(cPos, cPos + 1);
-          const after = val.slice(cPos + 1);
+        if (currentMode === 'ang_inclinacao') {
+          inputsArea.innerHTML = '<div class="ang-fields-grid">' + ANG_FIELDS.map(function (f) {
+            const val = vals[f] || '', origin = angOrigins[f] || 'idle', isActive = f === activeFieldId;
+            const cPos = getCursorPos('ang_inclinacao', f);
+            const before = val.slice(0, cPos), atChar = val.slice(cPos, cPos + 1), after = val.slice(cPos + 1);
+            const inner = isActive
+              ? ('<span class="field-text">' + before + '</span><span class="cursor-char">' + atChar + '</span><span class="field-text">' + after + '</span>')
+              : ('<span class="field-text">' + (val || (origin === 'calc' && angHasValidSolution ? fmtAngShort(angSolvedValues[f], 2) : '')) + '</span>');
+            const badgeCls = origin === 'input' ? 'is-input' : (origin === 'calc' ? 'is-calc' : 'is-idle');
+            const badgeTxt = origin === 'input' ? 'informado' : (origin === 'calc' ? 'calculado' : 'livre');
+            const origCls = origin === 'input' ? ' origin-input' : (origin === 'calc' ? ' origin-calc' : '');
+            return '<div class="field-group"><div class="field-top"><label for="field-' + f + '">' + ANG_LABELS[f] + '</label><span class="badge ' + badgeCls + '">' + badgeTxt + '</span></div><div class="field-display' + (isActive ? ' active-field' : '') + origCls + '" id="field-' + f + '" data-field-id="' + f + '" tabindex="0">' + inner + '<span class="unit-suffix">' + ANG_UNITS[f] + '</span></div></div>';
+          }).join('') + '</div>';
+          inputsArea.querySelectorAll('.field-display').forEach(function (el) {
+            el.addEventListener('click', function () { activeFieldId = el.dataset.fieldId; renderInputs(); });
+          });
+          keyDot.classList.toggle('disabled', !cfg.allowDot); keyComma.classList.toggle('disabled', !cfg.allowComma);
+          return;
+        }
+        if (currentMode === 'rugosidade') {
+          const val = vals.ra || '';
+          const isLocked = Boolean(selectedRugClass);
+          const isActive = !isLocked && activeFieldId === 'ra';
+          const cPos = getCursorPos('rugosidade', 'ra');
+          const before = val.slice(0, cPos), atChar = val.slice(cPos, cPos + 1), after = val.slice(cPos + 1);
           const inner = isActive
             ? ('<span class="field-text">' + before + '</span><span class="cursor-char">' + atChar + '</span><span class="field-text">' + after + '</span>')
             : ('<span class="field-text">' + val + '</span>');
-          return (
-            '<div class="field-group">' +
-              '<label for="field-' + f.id + '">' + f.label + (isLocked ? ' 🔒' : '') + '</label>' +
-              '<div class="field-display ' + (isActive ? 'active-field' : '') + (isLocked ? ' locked-field' : '') + '" id="field-' + f.id + '" data-field-id="' + f.id + '" data-locked="' + (isLocked ? '1' : '0') + '" tabindex="' + (isLocked ? '-1' : '0') + '">' + inner + unitHtml + '</div>' +
-            '</div>'
-          );
+          const optionsHtml = '<option value=""' + (!selectedRugClass ? ' selected' : '') + '>Manual</option>' +
+            RUGOSIDADE_CLASSES.map(function (c) {
+              return '<option value="' + c.code + '"' + (selectedRugClass === c.code ? ' selected' : '') + '>' + c.code + '</option>';
+            }).join('');
+          inputsArea.innerHTML =
+            '<div class="rug-row">' +
+              '<div class="field-group">' +
+                '<label for="rugClassSelect">Classe de Rugosidade</label>' +
+                '<select id="rugClassSelect" class="tol-select">' + optionsHtml + '</select>' +
+              '</div>' +
+              '<div class="field-group">' +
+                '<label for="field-ra">Valor Ra (µm)</label>' +
+                '<div class="field-display rug-val-display' + (isActive ? ' active-field' : '') + (isLocked ? ' locked-field' : '') + '" id="field-ra" data-field-id="ra" data-locked="' + (isLocked ? '1' : '0') + '" tabindex="' + (isLocked ? '-1' : '0') + '">' +
+                  inner + '<span class="unit-suffix"> µm</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          const rugSelect = document.getElementById('rugClassSelect');
+          if (rugSelect) {
+            rugSelect.addEventListener('change', function () {
+              selectedRugClass = rugSelect.value;
+              if (selectedRugClass) {
+                const found = RUGOSIDADE_CLASSES.find(function (c) { return c.code === selectedRugClass; });
+                if (found) {
+                  vals.ra = found.ra;
+                  setCursorPos('rugosidade', 'ra', found.ra.length);
+                }
+                setNotice('', false);
+              } else {
+                setNotice('Modo Manual ativado para digitar Ra (µm).', false);
+              }
+              renderInputs();
+              updateCalculation(false);
+            });
+          }
+          const raDisplay = document.getElementById('field-ra');
+          if (raDisplay) {
+            raDisplay.addEventListener('click', function () {
+              if (isLocked) {
+                setNotice('Selecione "Manual" para editar o valor de Ra (µm).', true);
+                return;
+              }
+              activeFieldId = 'ra';
+              renderInputs();
+            });
+          }
+          keyDot.classList.toggle('disabled', !cfg.allowDot); keyComma.classList.toggle('disabled', !cfg.allowComma);
+          return;
+        }
+        const isoHtml = currentMode === 'tol_ajuste'
+          ? ('<div class="tol-preset-row"><div><label for="isoHoleSelect">Tolerância-Furo</label><select id="isoHoleSelect" class="tol-select"><option value="">Manual</option>' + ['D8','D9','D10','E7','E8','E9','F7','F8','G6','G7','H6','H7','H8','H9','H10','H11','J6','J7','K6','K7','M6','M7','N6','P7','R7'].map(function(c){ return '<option value="' + c + '"' + (selectedIsoHoleClass === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div><div><label for="isoShaftSelect">Tolerância-Eixo</label><select id="isoShaftSelect" class="tol-select"><option value="">Manual</option>' + ['d8','d9','d10','e6','e7','e8','e9','f6','f7','f8','g6','h5','h6','h7','h8','h9','h10','j5','j6','j7','j8','k5','k6','m6','m7','n6','p6','r6','s6'].map(function(c){ return '<option value="' + c + '"' + (selectedIsoShaftClass === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div></div>' + (function(){ const nomVal = Number(String(vals.nom || '').trim().replace(',', '.')); const rIdx = (!Number.isNaN(nomVal) && nomVal > 0) ? getIsoRangeIndex(nomVal) : -1; if (rIdx === -1 || (!selectedIsoHoleClass && !selectedIsoShaftClass)) return ''; const hPair = selectedIsoHoleClass ? ISO_TOLERANCES[selectedIsoHoleClass][rIdx] : null; const sPair = selectedIsoShaftClass ? ISO_TOLERANCES[selectedIsoShaftClass][rIdx] : null; const fmt = function(n){ return (n > 0 ? '+' : '') + formatComma(n, 3); }; return '<div class="iso-pair-box"><div class="iso-pair-card"><div class="tag">FURO Ø' + formatComma(nomVal, 0) + ' ' + (selectedIsoHoleClass || '') + '</div><div class="val">' + (hPair ? (fmt(hPair[0]) + ' / ' + fmt(hPair[1])) : '-') + '</div></div><div class="iso-pair-card"><div class="tag">EIXO Ø' + formatComma(nomVal, 0) + ' ' + (selectedIsoShaftClass || '') + '</div><div class="val">' + (sPair ? (fmt(sPair[0]) + ' / ' + fmt(sPair[1])) : '-') + '</div></div></div>'; })())
+          : '';
+        inputsArea.innerHTML = isoHtml + cfg.fields.map(function (f) {
+          const val = vals[f.id] || '', isLocked = currentMode === 'tol_ajuste' && (f.id === 'sup' || f.id === 'inf'), isActive = !isLocked && f.id === activeFieldId;
+          const unitHtml = f.unit ? '<span class="unit-suffix">' + f.unit + '</span>' : '', cPos = getCursorPos(currentMode, f.id);
+          const before = val.slice(0, cPos), atChar = val.slice(cPos, cPos + 1), after = val.slice(cPos + 1);
+          const inner = isActive ? ('<span class="field-text">' + before + '</span><span class="cursor-char">' + atChar + '</span><span class="field-text">' + after + '</span>') : ('<span class="field-text">' + val + '</span>');
+          return '<div class="field-group"><label for="field-' + f.id + '">' + f.label + (isLocked ? ' 🔒' : '') + '</label><div class="field-display ' + (isActive ? 'active-field' : '') + (isLocked ? ' locked-field' : '') + '" id="field-' + f.id + '" data-field-id="' + f.id + '" data-locked="' + (isLocked ? '1' : '0') + '" tabindex="' + (isLocked ? '-1' : '0') + '">' + inner + unitHtml + '</div></div>';
         }).join('');
-
         inputsArea.querySelectorAll('.field-display').forEach(function (el) {
           el.addEventListener('click', function () {
-            if (el.dataset.locked === '1') {
-              setNotice('Afastamentos bloqueados para edição manual.', true);
-              return;
-            }
-            activeFieldId = el.dataset.fieldId;
-            renderInputs();
+            if (el.dataset.locked === '1') { setNotice('Afastamentos bloqueados para edição manual.', true); return; }
+            activeFieldId = el.dataset.fieldId; renderInputs();
           });
         });
-
-        const isoHoleEl = document.getElementById('isoHoleSelect');
-        const isoShaftEl = document.getElementById('isoShaftSelect');
+        const isoHoleEl = document.getElementById('isoHoleSelect'), isoShaftEl = document.getElementById('isoShaftSelect');
         if (isoHoleEl && isoShaftEl) {
-          isoHoleEl.addEventListener('change', function () {
-            selectedIsoHoleClass = isoHoleEl.value;
-            selectedIsoClass = selectedIsoHoleClass || selectedIsoShaftClass;
-            if (selectedIsoHoleClass || selectedIsoShaftClass) applySelectedIsoTolerance();
-            else renderInputs();
-          });
-          isoShaftEl.addEventListener('change', function () {
-            selectedIsoShaftClass = isoShaftEl.value;
-            selectedIsoClass = selectedIsoShaftClass || selectedIsoHoleClass;
-            if (selectedIsoHoleClass || selectedIsoShaftClass) applySelectedIsoTolerance();
-            else renderInputs();
-          });
+          isoHoleEl.addEventListener('change', function () { selectedIsoHoleClass = isoHoleEl.value; selectedIsoClass = selectedIsoHoleClass || selectedIsoShaftClass; if (selectedIsoHoleClass || selectedIsoShaftClass) applySelectedIsoTolerance(); else renderInputs(); });
+          isoShaftEl.addEventListener('change', function () { selectedIsoShaftClass = isoShaftEl.value; selectedIsoClass = selectedIsoShaftClass || selectedIsoHoleClass; if (selectedIsoHoleClass || selectedIsoShaftClass) applySelectedIsoTolerance(); else renderInputs(); });
         }
-
-        keyDot.classList.toggle('disabled', !cfg.allowDot);
-        keyComma.classList.toggle('disabled', !cfg.allowComma);
+        keyDot.classList.toggle('disabled', !cfg.allowDot); keyComma.classList.toggle('disabled', !cfg.allowComma);
       }
-
       function applySelectedIsoTolerance(showNotice = true) {
         if (currentMode !== 'tol_ajuste' || (!selectedIsoHoleClass && !selectedIsoShaftClass)) return;
-        const vals = fieldValues.tol_ajuste;
-        const nom = Number(String(vals.nom || '').trim().replace(',', '.'));
-        if (!String(vals.nom || '').trim() || Number.isNaN(nom) || nom <= 0) {
-          if (showNotice) {
-            setNotice('Digite a Medida Nominal (1 a 250 mm) para aplicar a tolerância ISO.', true);
-          }
-          return;
-        }
+        const vals = fieldValues.tol_ajuste, nom = Number(String(vals.nom || '').trim().replace(',', '.'));
+        if (!String(vals.nom || '').trim() || Number.isNaN(nom) || nom <= 0) { if (showNotice) setNotice('Digite a Medida Nominal (1 a 250 mm) para aplicar a tolerância ISO.', true); return; }
         const idx = getIsoRangeIndex(nom);
-        if (idx === -1) {
-          if (showNotice) {
-            setNotice('Faixa ISO disponível neste seletor: 1 a 250 mm.', true);
-          }
-          return;
-        }
-
-        const holePair = selectedIsoHoleClass && ISO_TOLERANCES[selectedIsoHoleClass]
-          ? ISO_TOLERANCES[selectedIsoHoleClass][idx]
-          : null;
-        const shaftPair = selectedIsoShaftClass && ISO_TOLERANCES[selectedIsoShaftClass]
-          ? ISO_TOLERANCES[selectedIsoShaftClass][idx]
-          : null;
-
-        if (!holePair && !shaftPair) {
-          if (showNotice) {
-            setNotice('Sem valor definido para as classes selecionadas nesta faixa de diâmetro.', true);
-          }
-          return;
-        }
-
-        // 1° Pega o resultado do Furo para o Afastamento Superior (e se não houver eixo, usa o inferior do furo)
-        if (holePair) {
-          vals.sup = formatComma(holePair[0], 3);
-        } else if (shaftPair) {
-          vals.sup = formatComma(shaftPair[0], 3);
-        }
-
-        // 2° Pega o resultado do Eixo para o Afastamento Inferior (e se não houver furo, usa o inferior do furo quando existir)
-        if (shaftPair) {
-          vals.inf = formatComma(shaftPair[1], 3);
-        } else if (holePair) {
-          vals.inf = formatComma(holePair[1], 3);
-        }
-
-        setCursorPos('tol_ajuste', 'sup', vals.sup.length);
-        setCursorPos('tol_ajuste', 'inf', vals.inf.length);
-
-        if (showNotice) {
-          const label = [selectedIsoHoleClass, selectedIsoShaftClass].filter(Boolean).join(' / ');
-          setNotice('Tolerância ISO (' + label + ') aplicada para Ø ' + formatComma(nom, 2) + ' mm.', false);
-        }
-        renderInputs();
-        updateCalculation(false);
+        if (idx === -1) { if (showNotice) setNotice('Faixa ISO disponível neste seletor: 1 a 250 mm.', true); return; }
+        const holePair = selectedIsoHoleClass && ISO_TOLERANCES[selectedIsoHoleClass] ? ISO_TOLERANCES[selectedIsoHoleClass][idx] : null;
+        const shaftPair = selectedIsoShaftClass && ISO_TOLERANCES[selectedIsoShaftClass] ? ISO_TOLERANCES[selectedIsoShaftClass][idx] : null;
+        if (!holePair && !shaftPair) { if (showNotice) setNotice('Sem valor definido para as classes selecionadas nesta faixa de diâmetro.', true); return; }
+        if (holePair) vals.sup = formatComma(holePair[0], 3); else if (shaftPair) vals.sup = formatComma(shaftPair[0], 3);
+        if (shaftPair) vals.inf = formatComma(shaftPair[1], 3); else if (holePair) vals.inf = formatComma(holePair[1], 3);
+        setCursorPos('tol_ajuste', 'sup', vals.sup.length); setCursorPos('tol_ajuste', 'inf', vals.inf.length);
+        if (showNotice) setNotice('Tolerância ISO (' + [selectedIsoHoleClass, selectedIsoShaftClass].filter(Boolean).join(' / ') + ') aplicada para Ø ' + formatComma(nom, 2) + ' mm.', false);
+        renderInputs(); updateCalculation(false);
       }
-
       function renderResults(res) {
         const cfg = MODES[currentMode];
-        if (cfg.type !== 'conv') {
-          resultsArea.hidden = true;
-          return;
-        }
+        if (cfg.type !== 'conv') { resultsArea.hidden = true; return; }
         resultsArea.hidden = false;
-        if (!res || res.error) {
-          const dummy = {};
-          cfg.fields.forEach(function (f) { dummy[f.id] = '0'; });
-          const fallback = cfg.calc(dummy);
-          const labels = fallback ? fallback.results.map(function (r) { return r.label; }) : ['Resultado 1', 'Resultado 2'];
-          resultsArea.innerHTML = labels.map(function (label) {
-            return (
-              '<div class="result-box">' +
-                '<div class="result-label">' + label + '</div>' +
-                '<div class="result-val">-</div>' +
-              '</div>'
+        if (currentMode === 'ang_inclinacao') {
+          const cards = [];
+          if (angHasValidSolution) {
+            angMissingFields.forEach(function (f) {
+              cards.push('<div class="result-box"><div class="result-label">' + ANG_LABELS[f] + ' (calculado)</div><div class="result-val calc-hi">' + fmtAngShort(angSolvedValues[f], 2) + ANG_UNITS[f] + '</div></div>');
+            });
+            const rad = (angSolvedValues.A * Math.PI) / 180;
+            const pct = Math.tan(rad) * 100;
+            const mmPerM = Math.tan(rad) * 1000;
+            cards.push('<div class="result-box"><div class="result-label">Radianos</div><div class="result-val">' + formatComma(rad, 4) + ' rad</div></div>');
+            cards.push('<div class="result-box"><div class="result-label">Inclinação</div><div class="result-val">' + formatComma(pct, 2) + '% (' + formatComma(mmPerM, 1) + ' mm/m)</div></div>');
+          } else {
+            cards.push(
+              '<div class="result-box"><div class="result-label">Campo faltante 1</div><div class="result-val">-</div></div>',
+              '<div class="result-box"><div class="result-label">Campo faltante 2</div><div class="result-val">-</div></div>',
+              '<div class="result-box"><div class="result-label">Radianos</div><div class="result-val">-</div></div>',
+              '<div class="result-box"><div class="result-label">Inclinação</div><div class="result-val">-</div></div>'
             );
-          }).join('');
+          }
+          resultsArea.innerHTML = cards.join('');
           return;
         }
-        resultsArea.innerHTML = res.results.map(function (r) {
-          return (
-            '<div class="result-box">' +
-              '<div class="result-label">' + r.label + '</div>' +
-              '<div class="result-val">' + r.value + '</div>' +
-            '</div>'
-          );
-        }).join('');
+        if (!res || res.error) {
+          const dummy = {}; cfg.fields.forEach(function (f) { dummy[f.id] = '0'; });
+          const fallback = cfg.calc(dummy), labels = fallback ? fallback.results.map(function (r) { return r.label; }) : ['Resultado 1', 'Resultado 2'];
+          resultsArea.innerHTML = labels.map(function (label) { return '<div class="result-box"><div class="result-label">' + label + '</div><div class="result-val">-</div></div>'; }).join('');
+          return;
+        }
+        resultsArea.innerHTML = res.results.map(function (r) { return '<div class="result-box"><div class="result-label">' + r.label + '</div><div class="result-val">' + r.value + '</div></div>'; }).join('');
         if (currentMode === 'tol_ajuste') {
-          const vals = fieldValues.tol_ajuste;
-          const nom = Number(String(vals.nom || '').trim().replace(',', '.'));
-          const sup = Number(String(vals.sup || '0').trim().replace(',', '.')) || 0;
-          const inf = Number(String(vals.inf || '0').trim().replace(',', '.')) || 0;
+          const vals = fieldValues.tol_ajuste, nom = Number(String(vals.nom || '').trim().replace(',', '.')), sup = Number(String(vals.sup || '0').trim().replace(',', '.')) || 0, inf = Number(String(vals.inf || '0').trim().replace(',', '.')) || 0;
           const fit = getFitTypeInfo(nom, selectedIsoHoleClass, selectedIsoShaftClass, sup, inf);
-          resultsArea.innerHTML +=
-            '<div class="fit-type-card">' +
-              '<div class="fit-type-main">Ajuste <span class="fit-name-hi ' + fit.tone + '">' + fit.name + '</span> · Afast. aplicado: <span class="fit-afast">' + fit.afastStr + '</span></div>' +
-              '<div class="fit-type-sub">' + fit.subText + '</div>' +
-            '</div>';
+          resultsArea.innerHTML += '<div class="fit-type-card"><div class="fit-type-main">Ajuste <span class="fit-name-hi ' + fit.tone + '">' + fit.name + '</span> · Afast. aplicado: <span class="fit-afast">' + fit.afastStr + '</span></div><div class="fit-type-sub">' + fit.subText + '</div></div>';
         }
       }
-
       function renderHistory() {
         const cfg = MODES[currentMode];
         historyLabel.textContent = cfg.type === 'conv' ? 'Histórico de Medições' : 'Histórico de Cálculos';
         const list = historyByMode[currentMode] || [];
-        if (!list.length) {
-          historyList.innerHTML = '<div class="history-empty">Nenhum registro neste modo.</div>';
-          return;
-        }
-        historyList.innerHTML = list.map(function (item) {
-          return (
-            '<div class="history-item">' +
-              '<span class="history-item-in">' + item.input + '</span>' +
-              '<span class="history-item-out">' + item.output + '</span>' +
-            '</div>'
-          );
-        }).join('');
+        if (!list.length) { historyList.innerHTML = '<div class="history-empty">Nenhum registro neste modo.</div>'; return; }
+        historyList.innerHTML = list.map(function (item) { return '<div class="history-item"><span class="history-item-in">' + item.input + '</span><span class="history-item-out">' + item.output + '</span></div>'; }).join('');
       }
-
       function updateCalculation(recordHistory) {
         const cfg = MODES[currentMode];
-        if (cfg.type !== 'conv') {
-          resultsArea.hidden = true;
+        if (cfg.type !== 'conv') { resultsArea.hidden = true; return; }
+        if (currentMode === 'ang_inclinacao') {
+          solveAngTriangle(!recordHistory);
+          renderResults(null);
+          renderModalTriangle();
+          if (recordHistory) {
+            if (!angHasValidSolution) { setNotice('Informe 2 valores válidos antes de registrar.', true); return; }
+            const pct = Math.tan((angSolvedValues.A * Math.PI) / 180) * 100;
+            const entry = {
+              input: 'L ' + fmtAngShort(angSolvedValues.L, 2) + ' · H ' + fmtAngShort(angSolvedValues.H, 2) + ' · C ' + fmtAngShort(angSolvedValues.C, 2),
+              output: fmtAngShort(angSolvedValues.A, 2) + '° (' + formatComma(pct, 1) + '%)'
+            };
+            const arr = historyByMode.ang_inclinacao || [];
+            arr.unshift(entry); if (arr.length > 15) arr.length = 15;
+            historyByMode.ang_inclinacao = arr; saveHistory(); renderHistory();
+            setNotice('Medição adicionada ao histórico.', false);
+          }
           return;
         }
         const res = cfg.calc(fieldValues[currentMode]);
-        if (!res) {
-          renderResults(null);
-          return;
-        }
-        if (res.error) {
-          setNotice(res.error, true);
-          renderResults(null);
-          return;
-        }
+        if (!res) { renderResults(null); return; }
+        if (res.error) { setNotice(res.error, true); renderResults(null); return; }
         renderResults(res);
         if (recordHistory) {
-          const entry = {
-            input: res.inputLabel,
-            output: res.results.map(function (r) { return r.value; }).join('  |  ')
-          };
-          const arr = historyByMode[currentMode] || [];
-          arr.unshift(entry);
-          if (arr.length > 15) arr.length = 15;
-          historyByMode[currentMode] = arr;
-          saveHistory();
-          renderHistory();
-          setNotice('Cálculo adicionado ao histórico.', false);
+          const entry = { input: res.inputLabel, output: res.results.map(function (r) { return r.value; }).join('  |  ') };
+          const arr = historyByMode[currentMode] || []; arr.unshift(entry); if (arr.length > 15) arr.length = 15;
+          historyByMode[currentMode] = arr; saveHistory(); renderHistory(); setNotice('Cálculo adicionado ao histórico.', false);
         }
       }
-
       function renderMode(modeKey) {
         if (!MODES[modeKey]) return;
-        currentMode = modeKey;
-        const cfg = MODES[modeKey];
-        modeTitle.textContent = cfg.title;
-
+        currentMode = modeKey; const cfg = MODES[modeKey]; modeTitle.textContent = cfg.title;
         const isConv = cfg.type === 'conv';
-        openInfoModalBtn.hidden = !isConv;
-        keypad.hidden = !isConv;
-        basicKeypad.hidden = cfg.type !== 'calc_basic';
-        sciKeypad.hidden = cfg.type !== 'calc_sci';
-
-        if (isConv) {
-          activeFieldId = cfg.fields[0].id;
+        openInfoModalBtn.hidden = !isConv; keypad.hidden = !isConv; basicKeypad.hidden = cfg.type !== 'calc_basic'; sciKeypad.hidden = cfg.type !== 'calc_sci';
+        if (isConv) activeFieldId = cfg.fields[0].id;
+        if (modeKey === 'ang_inclinacao') solveAngTriangle(false);
+        const spaceBtn = keypad.querySelector('.key[data-key=" "], .key[data-key="NEXT"]');
+        if (spaceBtn) {
+          if (modeKey === 'ang_inclinacao') { spaceBtn.dataset.key = 'NEXT'; spaceBtn.textContent = '⇥ PRÓX'; }
+          else { spaceBtn.dataset.key = ' '; spaceBtn.textContent = '⎵ ESP'; }
         }
-
-        document.querySelectorAll('.nav-item, .nav-direct').forEach(function (btn) {
-          btn.classList.toggle('active', btn.dataset.mode === modeKey);
-        });
-        closeDrawer();
-        setNotice('', false);
-        renderInputs();
-        renderHistory();
-        updateCalculation(false);
+        document.querySelectorAll('.nav-item, .nav-direct').forEach(function (btn) { btn.classList.toggle('active', btn.dataset.mode === modeKey); });
+        closeDrawer(); setNotice('', false); renderInputs(); renderHistory(); updateCalculation(false);
       }
-
       function handleKey(key) {
-        const cfg = MODES[currentMode];
-        const vals = fieldValues[currentMode];
-        const currentVal = vals[activeFieldId] || '';
-        const pos = getCursorPos(currentMode, activeFieldId);
-
-        if (key === 'LEFT') {
-          setCursorPos(currentMode, activeFieldId, pos - 1);
-          renderInputs();
-          return;
-        }
-        if (key === 'RIGHT') {
-          setCursorPos(currentMode, activeFieldId, pos + 1);
-          renderInputs();
-          return;
-        }
-
-        if (key === '.') {
-          if (!cfg.allowDot) {
-            setNotice('Ponto (.) bloqueado neste modo. Use vírgula (,).', true);
+        const cfg = MODES[currentMode], vals = fieldValues[currentMode], currentVal = vals[activeFieldId] || '', pos = getCursorPos(currentMode, activeFieldId);
+        if (currentMode === 'ang_inclinacao') {
+          if (key === 'LEFT') { setCursorPos('ang_inclinacao', activeFieldId, pos - 1); renderInputs(); return; }
+          if (key === 'RIGHT') { setCursorPos('ang_inclinacao', activeFieldId, pos + 1); renderInputs(); return; }
+          if (key === 'NEXT') { const idx = ANG_FIELDS.indexOf(activeFieldId); activeFieldId = ANG_FIELDS[(idx + 1) % ANG_FIELDS.length]; renderInputs(); return; }
+          if (key === 'C') {
+            angUserOrder = [];
+            ANG_FIELDS.forEach(function (f) { vals[f] = ''; setCursorPos('ang_inclinacao', f, 0); });
+            activeFieldId = 'L';
+            solveAngTriangle(false); renderInputs(); renderResults(null); renderModalTriangle();
+            setNotice('Campos limpos.', false);
             return;
           }
-          vals[activeFieldId] = currentVal.slice(0, pos) + '.' + currentVal.slice(pos);
-          setCursorPos(currentMode, activeFieldId, pos + 1);
-          setNotice('', false);
-        } else if (key === ',') {
-          if (!cfg.allowComma) {
-            setNotice('Vírgula (,) bloqueada neste modo. Use ponto (.).', true);
-            return;
+          if (key === '=') { updateCalculation(true); renderInputs(); return; }
+          if (key === ' ') return;
+          let nextVal = currentVal, nextPos = pos;
+          if (angOrigins[activeFieldId] === 'calc' && key !== 'BACK') { nextVal = ''; nextPos = 0; }
+          if (key === 'BACK') {
+            if (nextPos > 0) { nextVal = nextVal.slice(0, nextPos - 1) + nextVal.slice(nextPos); nextPos -= 1; }
+          } else {
+            nextVal = nextVal.slice(0, nextPos) + key + nextVal.slice(nextPos); nextPos += 1;
           }
-          vals[activeFieldId] = currentVal.slice(0, pos) + ',' + currentVal.slice(pos);
-          setCursorPos(currentMode, activeFieldId, pos + 1);
-          setNotice('', false);
-        } else if (key === 'C') {
-          cfg.fields.forEach(function (f) {
-            vals[f.id] = '';
-            setCursorPos(currentMode, f.id, 0);
-          });
-          activeFieldId = cfg.fields[0].id;
-          setNotice('Campos limpos.', false);
-        } else if (key === 'BACK') {
-          if (pos > 0) {
-            vals[activeFieldId] = currentVal.slice(0, pos - 1) + currentVal.slice(pos);
-            setCursorPos(currentMode, activeFieldId, pos - 1);
+          vals[activeFieldId] = nextVal;
+          setCursorPos('ang_inclinacao', activeFieldId, nextPos);
+          if (!nextVal.trim()) angUserOrder = angUserOrder.filter(function (f) { return f !== activeFieldId; });
+          else {
+            angUserOrder = angUserOrder.filter(function (f) { return f !== activeFieldId; });
+            angUserOrder.push(activeFieldId);
+            if (angUserOrder.length > 2) angUserOrder = angUserOrder.slice(-2);
           }
-          setNotice('', false);
-        } else if (key === '=') {
-          if (currentMode === 'tol_ajuste' && selectedIsoClass) {
-            applySelectedIsoTolerance(false);
-          }
-          updateCalculation(true);
+          updateCalculation(false); renderInputs();
           return;
-        } else if (key === ' ') {
-          if (currentVal && !currentVal.endsWith(' ')) {
-            vals[activeFieldId] = currentVal.slice(0, pos) + ' ' + currentVal.slice(pos);
-            setCursorPos(currentMode, activeFieldId, pos + 1);
-          }
-          setNotice('', false);
-        } else {
-          vals[activeFieldId] = currentVal.slice(0, pos) + key + currentVal.slice(pos);
-          setCursorPos(currentMode, activeFieldId, pos + 1);
-          setNotice('', false);
         }
-
+        if (key === 'LEFT') { setCursorPos(currentMode, activeFieldId, pos - 1); renderInputs(); return; }
+        if (key === 'RIGHT') { setCursorPos(currentMode, activeFieldId, pos + 1); renderInputs(); return; }
+        if (currentMode === 'rugosidade' && selectedRugClass && key !== '=' && key !== 'C') {
+          setNotice('Selecione "Manual" para editar o valor de Ra (µm).', true);
+          return;
+        }
+        if (key === '.') { if (!cfg.allowDot) { setNotice('Ponto (.) bloqueado neste modo. Use vírgula (,).', true); return; } vals[activeFieldId] = currentVal.slice(0, pos) + '.' + currentVal.slice(pos); setCursorPos(currentMode, activeFieldId, pos + 1); setNotice('', false); }
+        else if (key === ',') { if (!cfg.allowComma) { setNotice('Vírgula (,) bloqueada neste modo. Use ponto (.).', true); return; } vals[activeFieldId] = currentVal.slice(0, pos) + ',' + currentVal.slice(pos); setCursorPos(currentMode, activeFieldId, pos + 1); setNotice('', false); }
+        else if (key === 'C') { if (currentMode === 'rugosidade') selectedRugClass = ''; cfg.fields.forEach(function (f) { vals[f.id] = ''; setCursorPos(currentMode, f.id, 0); }); activeFieldId = cfg.fields[0].id; setNotice('Campos limpos.', false); }
         renderInputs();
-        if (currentMode === 'tol_ajuste' && activeFieldId === 'nom' && (selectedIsoHoleClass || selectedIsoShaftClass)) {
-          applySelectedIsoTolerance(false);
-        } else {
-          updateCalculation(false);
-        }
+        if (currentMode === 'tol_ajuste' && activeFieldId === 'nom' && (selectedIsoHoleClass || selectedIsoShaftClass)) applySelectedIsoTolerance(false);
+        else updateCalculation(false);
       }
-
       function handleCalcKey(k) {
-        if (k === 'DEGRAD') {
-          isDeg = !isDeg;
-          degRadBtn.textContent = isDeg ? 'DEG' : 'RAD';
-          degRadBtn.classList.toggle('deg-active', isDeg);
-          return;
-        }
-        if (k === 'LEFT') {
-          calcCursorPos = Math.max(0, calcCursorPos - 1);
-          renderInputs();
-          return;
-        }
-        if (k === 'RIGHT') {
-          calcCursorPos = Math.min(calcVal.length, calcCursorPos + 1);
-          renderInputs();
-          return;
-        }
-        if (k === 'C') {
-          calcExpr = '';
-          calcVal = '0';
-          calcCursorPos = 1;
-          calcJustEvaluated = false;
-          setNotice('', false);
-          renderInputs();
-          return;
-        }
+        if (k === 'DEGRAD') { isDeg = !isDeg; degRadBtn.textContent = isDeg ? 'DEG' : 'RAD'; degRadBtn.classList.toggle('deg-active', isDeg); return; }
+        if (k === 'LEFT') { calcCursorPos = Math.max(0, calcCursorPos - 1); renderInputs(); return; }
+        if (k === 'RIGHT') { calcCursorPos = Math.min(calcVal.length, calcCursorPos + 1); renderInputs(); return; }
+        if (k === 'C') { calcExpr = ''; calcVal = '0'; calcCursorPos = 1; calcJustEvaluated = false; setNotice('', false); renderInputs(); return; }
         if (k === 'BACK') {
-          if (calcJustEvaluated) {
-            calcExpr = '';
-            calcVal = '0';
-            calcCursorPos = 1;
-            calcJustEvaluated = false;
-          } else if (calcCursorPos > 0) {
-            const nextVal = calcVal.slice(0, calcCursorPos - 1) + calcVal.slice(calcCursorPos);
-            if (!nextVal) {
-              calcVal = '0';
-              calcCursorPos = 1;
-            } else {
-              calcVal = nextVal;
-              calcCursorPos = Math.max(0, calcCursorPos - 1);
-            }
-          }
-          renderInputs();
-          return;
+          if (calcJustEvaluated) { calcExpr = ''; calcVal = '0'; calcCursorPos = 1; calcJustEvaluated = false; }
+          else if (calcCursorPos > 0) { const nextVal = calcVal.slice(0, calcCursorPos - 1) + calcVal.slice(calcCursorPos); if (!nextVal) { calcVal = '0'; calcCursorPos = 1; } else { calcVal = nextVal; calcCursorPos = Math.max(0, calcCursorPos - 1); } }
+          renderInputs(); return;
         }
         if (k === '=') {
-          const expr = calcVal;
-          if (!expr || expr === 'Erro') return;
+          const expr = calcVal; if (!expr || expr === 'Erro') return;
           try {
-            const res = evalMathExpression(expr, isDeg);
-            const resStr = String(res);
-            const arr = historyByMode[currentMode] || [];
-            arr.unshift({ input: expr, output: resStr });
-            if (arr.length > 15) arr.length = 15;
-            historyByMode[currentMode] = arr;
-            saveHistory();
-            renderHistory();
-            calcExpr = expr + ' =';
-            calcVal = resStr;
-            calcCursorPos = calcVal.length;
-            calcJustEvaluated = true;
-            setNotice('', false);
-          } catch (err) {
-            calcVal = 'Erro';
-            calcCursorPos = calcVal.length;
-            calcJustEvaluated = true;
-            setNotice(err.message || 'Erro de cálculo.', true);
-          }
-          renderInputs();
-          return;
+            const res = evalMathExpression(expr, isDeg), resStr = String(res), arr = historyByMode[currentMode] || [];
+            arr.unshift({ input: expr, output: resStr }); if (arr.length > 15) arr.length = 15;
+            historyByMode[currentMode] = arr; saveHistory(); renderHistory();
+            calcExpr = expr + ' ='; calcVal = resStr; calcCursorPos = calcVal.length; calcJustEvaluated = true; setNotice('', false);
+          } catch (err) { calcVal = 'Erro'; calcCursorPos = calcVal.length; calcJustEvaluated = true; setNotice(err.message || 'Erro de cálculo.', true); }
+          renderInputs(); return;
         }
-
         const tok = k === 'pi' ? 'π' : k;
-        if (calcJustEvaluated && /[0-9.(π]|sin|cos|tan|sqrt|log|ln/.test(tok)) {
-          calcExpr = '';
-          calcVal = tok;
-          calcCursorPos = calcVal.length;
-        } else if (calcVal === '0' && /[0-9.π(]|sin|cos|tan|sqrt|log|ln/.test(tok)) {
-          calcVal = tok === '.' ? '0.' : tok;
-          calcCursorPos = calcVal.length;
-        } else if (calcVal === 'Erro') {
-          calcVal = tok;
-          calcCursorPos = calcVal.length;
-        } else {
-          calcVal = calcVal.slice(0, calcCursorPos) + tok + calcVal.slice(calcCursorPos);
-          calcCursorPos += tok.length;
-        }
-        calcJustEvaluated = false;
-        renderInputs();
+        if (calcJustEvaluated && /[0-9.(π]|sin|cos|tan|sqrt|log|ln/.test(tok)) { calcExpr = ''; calcVal = tok; calcCursorPos = calcVal.length; }
+        else if (calcVal === '0' && /[0-9.π(]|sin|cos|tan|sqrt|log|ln/.test(tok)) { calcVal = tok === '.' ? '0.' : tok; calcCursorPos = calcVal.length; }
+        else if (calcVal === 'Erro') { calcVal = tok; calcCursorPos = calcVal.length; }
+        else { calcVal = calcVal.slice(0, calcCursorPos) + tok + calcVal.slice(calcCursorPos); calcCursorPos += tok.length; }
+        calcJustEvaluated = false; renderInputs();
       }
-
-      // --- Eventos ---
       openDrawerBtn.addEventListener('click', openDrawer);
       closeDrawerBtn.addEventListener('click', closeDrawer);
       backdrop.addEventListener('click', closeDrawer);
-
-      document.querySelectorAll('.acc-header').forEach(function (hdr) {
-        hdr.addEventListener('click', function () {
-          hdr.parentElement.classList.toggle('expanded');
-        });
-      });
-
-      document.querySelectorAll('.nav-item, .nav-direct').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          renderMode(btn.dataset.mode);
-        });
-      });
-
+      document.querySelectorAll('.acc-header').forEach(function (hdr) { hdr.addEventListener('click', function () { hdr.parentElement.classList.toggle('expanded'); }); });
+      document.querySelectorAll('.nav-item, .nav-direct').forEach(function (btn) { btn.addEventListener('click', function () { renderMode(btn.dataset.mode); }); });
       openInfoModalBtn.addEventListener('click', openInfoModal);
       closeInfoModalBtn.addEventListener('click', closeInfoModal);
-      infoBackdrop.addEventListener('click', function (e) {
-        if (e.target === infoBackdrop) closeInfoModal();
-      });
-
+      infoBackdrop.addEventListener('click', function (e) { if (e.target === infoBackdrop) closeInfoModal(); });
       if (openIsoRefModalBtn) openIsoRefModalBtn.addEventListener('click', openIsoRefModal);
       if (closeIsoRefModalBtn) closeIsoRefModalBtn.addEventListener('click', closeIsoRefModal);
-      if (isoRefBackdrop) {
-        isoRefBackdrop.addEventListener('click', function (e) {
-          if (e.target === isoRefBackdrop) closeIsoRefModal();
-        });
-      }
+      if (isoRefBackdrop) isoRefBackdrop.addEventListener('click', function (e) { if (e.target === isoRefBackdrop) closeIsoRefModal(); });
       if (isoTabFuro && isoTabEixo) {
-        isoTabFuro.addEventListener('click', function () {
-          activeIsoRefTab = 'furo';
-          isoTabFuro.classList.add('active');
-          isoTabEixo.classList.remove('active');
-          renderIsoRefTable();
-        });
-        isoTabEixo.addEventListener('click', function () {
-          activeIsoRefTab = 'eixo';
-          isoTabEixo.classList.add('active');
-          isoTabFuro.classList.remove('active');
-          renderIsoRefTable();
-        });
+        isoTabFuro.addEventListener('click', function () { activeIsoRefTab = 'furo'; isoTabFuro.classList.add('active'); isoTabEixo.classList.remove('active'); renderIsoRefTable(); });
+        isoTabEixo.addEventListener('click', function () { activeIsoRefTab = 'eixo'; isoTabEixo.classList.add('active'); isoTabFuro.classList.remove('active'); renderIsoRefTable(); });
       }
-
-      caliperMinusBtn.addEventListener('click', function () {
-        if (currentMode === 'paq_mil') {
-          caliperMilPos = Math.max(0, caliperMilPos - 1);
-          renderInteractiveCaliperMil();
-        } else {
-          caliperPos128 = Math.max(0, caliperPos128 - 1);
-          renderInteractiveCaliper();
-        }
-      });
-
-      caliperPlusBtn.addEventListener('click', function () {
-        if (currentMode === 'paq_mil') {
-          caliperMilPos = Math.min(1000, caliperMilPos + 1);
-          renderInteractiveCaliperMil();
-        } else {
-          caliperPos128 = Math.min(256, caliperPos128 + 1);
-          renderInteractiveCaliper();
-        }
-      });
-
+      caliperMinusBtn.addEventListener('click', function () { if (currentMode === 'paq_mil') { caliperMilPos = Math.max(0, caliperMilPos - 1); renderInteractiveCaliperMil(); } else { caliperPos128 = Math.max(0, caliperPos128 - 1); renderInteractiveCaliper(); } });
+      caliperPlusBtn.addEventListener('click', function () { if (currentMode === 'paq_mil') { caliperMilPos = Math.min(1000, caliperMilPos + 1); renderInteractiveCaliperMil(); } else { caliperPos128 = Math.min(256, caliperPos128 + 1); renderInteractiveCaliper(); } });
       useCaliperBtn.addEventListener('click', function () {
-        if (currentMode === 'paq_mil') {
-          const fixaTracos = Math.floor(caliperMilPos / 25);
-          const nonioTracos = caliperMilPos % 25;
-          fieldValues.paq_mil.fixa = String(fixaTracos);
-          fieldValues.paq_mil.nonio = nonioTracos === 0 ? '' : String(nonioTracos);
-        } else {
-          const fixa16 = Math.floor(caliperPos128 / 8);
-          const nonio128 = caliperPos128 % 8;
-          fieldValues.paq_frac.fixa = formatFixaInput(fixa16);
-          fieldValues.paq_frac.nonio = nonio128 === 0 ? '' : (nonio128 + '/128');
-        }
-        closeInfoModal();
-        renderInputs();
-        updateCalculation(false);
-        setNotice('Medida do paquímetro aplicada nos campos.', false);
+        if (currentMode === 'paq_mil') { const fixaTracos = Math.floor(caliperMilPos / 25), nonioTracos = caliperMilPos % 25; fieldValues.paq_mil.fixa = String(fixaTracos); fieldValues.paq_mil.nonio = nonioTracos === 0 ? '' : String(nonioTracos); }
+        else { const fixa16 = Math.floor(caliperPos128 / 8), nonio128 = caliperPos128 % 8; fieldValues.paq_frac.fixa = formatFixaInput(fixa16); fieldValues.paq_frac.nonio = nonio128 === 0 ? '' : (nonio128 + '/128'); }
+        closeInfoModal(); renderInputs(); updateCalculation(false); setNotice('Medida do paquímetro aplicada nos campos.', false);
       });
-
-      caliperInteractiveSvg.addEventListener('pointerdown', function (e) {
-        isDraggingCaliper = true;
-        if (caliperInteractiveSvg.setPointerCapture) {
-          caliperInteractiveSvg.setPointerCapture(e.pointerId);
-        }
-        updateCaliperFromClientX(e.clientX);
-      });
-
-      caliperInteractiveSvg.addEventListener('pointermove', function (e) {
-        if (!isDraggingCaliper) return;
-        updateCaliperFromClientX(e.clientX);
-      });
-
-      function endCaliperDrag() {
-        isDraggingCaliper = false;
-      }
-
+      caliperInteractiveSvg.addEventListener('pointerdown', function (e) { isDraggingCaliper = true; if (caliperInteractiveSvg.setPointerCapture) caliperInteractiveSvg.setPointerCapture(e.pointerId); updateCaliperFromClientX(e.clientX); });
+      caliperInteractiveSvg.addEventListener('pointermove', function (e) { if (!isDraggingCaliper) return; updateCaliperFromClientX(e.clientX); });
+      function endCaliperDrag() { isDraggingCaliper = false; }
       caliperInteractiveSvg.addEventListener('pointerup', endCaliperDrag);
       caliperInteractiveSvg.addEventListener('pointercancel', endCaliperDrag);
-
-      clearHistoryBtn.addEventListener('click', function () {
-        historyByMode[currentMode] = [];
-        saveHistory();
-        renderHistory();
-        setNotice('Histórico deste modo limpo.', false);
-      });
-
-      keypad.addEventListener('click', function (e) {
-        const btn = e.target.closest('.key');
-        if (!btn) return;
-        handleKey(btn.dataset.key);
-      });
-
-      basicKeypad.addEventListener('click', function (e) {
-        const btn = e.target.closest('.key');
-        if (!btn) return;
-        handleCalcKey(btn.dataset.ckey);
-      });
-
-      sciKeypad.addEventListener('click', function (e) {
-        const btn = e.target.closest('.key');
-        if (!btn) return;
-        handleCalcKey(btn.dataset.skey);
-      });
-
+      caliperRange.addEventListener('input', function () { if (currentMode === 'paq_mil') { caliperMilPos = Number(caliperRange.value); renderInteractiveCaliperMil(); } else { caliperPos128 = Number(caliperRange.value); renderInteractiveCaliper(); } });
+      clearHistoryBtn.addEventListener('click', function () { historyByMode[currentMode] = []; saveHistory(); renderHistory(); setNotice('Histórico deste modo limpo.', false); });
+      keypad.addEventListener('click', function (e) { const btn = e.target.closest('.key'); if (!btn) return; handleKey(btn.dataset.key); });
+      basicKeypad.addEventListener('click', function (e) { const btn = e.target.closest('.key'); if (!btn) return; handleCalcKey(btn.dataset.ckey); });
+      sciKeypad.addEventListener('click', function (e) { const btn = e.target.closest('.key'); if (!btn) return; handleCalcKey(btn.dataset.skey); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closeIsoRefModal();
-          closeInfoModal();
-          closeDrawer();
-          return;
-        }
+        if (e.key === 'Escape') { closeIsoRefModal(); closeInfoModal(); closeDrawer(); return; }
         if ((isoRefBackdrop && isoRefBackdrop.classList.contains('open')) || infoBackdrop.classList.contains('open') || drawer.classList.contains('open')) return;
         const cfg = MODES[currentMode];
         if (cfg.type === 'conv') {
-          if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            handleKey('LEFT');
-          } else if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            handleKey('RIGHT');
-          } else if (/^[0-9]$/.test(e.key) || e.key === '/' || e.key === '.' || e.key === ',' || e.key === ' ' || e.key === '-') {
-            e.preventDefault();
-            handleKey(e.key);
-          } else if (e.key === 'Backspace') {
-            e.preventDefault();
-            handleKey('BACK');
-          } else if (e.key === 'Enter' || e.key === '=') {
-            e.preventDefault();
-            handleKey('=');
-          } else if (e.key.toLowerCase() === 'c') {
-            e.preventDefault();
-            handleKey('C');
-          }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); handleKey('LEFT'); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); handleKey('RIGHT'); }
+          else if (/^[0-9]$/.test(e.key) || e.key === '/' || e.key === '.' || e.key === ',' || e.key === ' ' || e.key === '-') { e.preventDefault(); handleKey(e.key); }
+          else if (e.key === 'Backspace') { e.preventDefault(); handleKey('BACK'); }
+          else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); handleKey('='); }
+          else if (e.key.toLowerCase() === 'c') { e.preventDefault(); handleKey('C'); }
         } else {
-          if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            handleCalcKey('LEFT');
-          } else if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            handleCalcKey('RIGHT');
-          } else if (/^[0-9.+\-*/()^%]$/.test(e.key)) {
-            e.preventDefault();
-            handleCalcKey(e.key);
-          } else if (e.key === 'Backspace') {
-            e.preventDefault();
-            handleCalcKey('BACK');
-          } else if (e.key === 'Enter' || e.key === '=') {
-            e.preventDefault();
-            handleCalcKey('=');
-          } else if (e.key.toLowerCase() === 'c') {
-            e.preventDefault();
-            handleCalcKey('C');
-          }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); handleCalcKey('LEFT'); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); handleCalcKey('RIGHT'); }
+          else if (/^[0-9.+\-*/()^%]$/.test(e.key)) { e.preventDefault(); handleCalcKey(e.key); }
+          else if (e.key === 'Backspace') { e.preventDefault(); handleCalcKey('BACK'); }
+          else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); handleCalcKey('='); }
+          else if (e.key.toLowerCase() === 'c') { e.preventDefault(); handleCalcKey('C'); }
         }
       });
-
       function clearSessionData() {
-        try {
-          localStorage.removeItem('conv_industrial_history_v1');
-        } catch (_) {}
-        Object.keys(fieldValues).forEach(function (m) {
-          Object.keys(fieldValues[m]).forEach(function (k) {
-            fieldValues[m][k] = '';
-          });
-        });
-        Object.keys(cursorPosByMode).forEach(function (m) {
-          Object.keys(cursorPosByMode[m]).forEach(function (k) {
-            cursorPosByMode[m][k] = 0;
-          });
-        });
-        Object.keys(historyByMode).forEach(function (m) {
-          historyByMode[m] = [];
-        });
-        calcExpr = '';
-        calcVal = '0';
-        calcCursorPos = 1;
-        calcJustEvaluated = false;
+        try { localStorage.removeItem('conv_industrial_history_v1'); } catch (_) {}
+        Object.keys(fieldValues).forEach(function (m) { Object.keys(fieldValues[m]).forEach(function (k) { fieldValues[m][k] = ''; }); });
+        Object.keys(cursorPosByMode).forEach(function (m) { Object.keys(cursorPosByMode[m]).forEach(function (k) { cursorPosByMode[m][k] = 0; }); });
+        Object.keys(historyByMode).forEach(function (m) { historyByMode[m] = []; });
+        calcExpr = ''; calcVal = '0'; calcCursorPos = 1; calcJustEvaluated = false;
       }
-
       window.addEventListener('pagehide', clearSessionData);
       window.addEventListener('beforeunload', clearSessionData);
-
-      // Inicialização
       renderMode('mm_pol');
     })();
   </script>
