@@ -573,6 +573,18 @@
       </div>
     </div>
 
+    <div class="acc-group" data-acc="elem">
+      <button type="button" class="acc-header">
+        <span class="left">🔧 Elementos de Máquina</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <button type="button" class="nav-item" data-mode="chaveta">Chaveta e Rasgo (DIN 6885)</button>
+        <button type="button" class="nav-item" data-mode="parafuso">Parafusos (cabeça, furo, rebaixo)</button>
+        <button type="button" class="nav-item" data-mode="motor_iec">Motor Elétrico (carcaça IEC)</button>
+      </div>
+    </div>
+
     <div class="acc-group expanded" data-acc="conv">
       <button type="button" class="acc-header">
         <span class="left">🔄 Conversor de Medidas</span>
@@ -619,6 +631,8 @@
         <button type="button" class="nav-item" data-mode="peso_mat">⚖️ Peso de Material</button>
         <button type="button" class="nav-item" data-mode="volume">📦 Volume (m³)</button>
         <button type="button" class="nav-item" data-mode="caldeiraria">🛠️ Caldeiraria</button>
+        <button type="button" class="nav-item" data-mode="dobra_sim">📐 Simulador de Dobra</button>
+        <button type="button" class="nav-item" data-mode="dobra_cnc">🖥️ Dobradeira (várias dobras)</button>
         <button type="button" class="nav-item" data-mode="area_tinta">🧱 Área e Tinta</button>
         <button type="button" class="nav-item" data-mode="pressao_forca">⏲️ Pressão e Força</button>
         <button type="button" class="nav-item" data-mode="torque">🔩 Torque</button>
@@ -2760,6 +2774,11 @@
         mancal_fq: { title: 'Mancal flange quadrado', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
         mancal_fo: { title: 'Mancal flange oval', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
         mancal_fr: { title: 'Mancal flange redondo', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
+        chaveta: { title: 'Chaveta e Rasgo', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
+        parafuso: { title: 'Parafusos', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
+        motor_iec: { title: 'Motor Elétrico IEC', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
+        dobra_sim: { title: 'Simulador de Dobra', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
+        dobra_cnc: { title: 'Dobradeira – várias dobras', type: 'conv', allowDot: false, allowComma: true, rule: '', fields: [{ id: 'x', label: '', unit: '' }] },
         tubo_aspiracao: {
           title: 'Tubo de Aspiração (Ø)',
           type: 'aspiracao',
@@ -5589,7 +5608,8 @@
         volume: { forma: 'ret', un: 'mm', mat: '', dir: 'm3' },
         roscas: { tipo: 'm', med: 'M10' }, polias: { tipo: 'polia' }, furacao: {}, caldeiraria: { peca: 'cil' }, area_tinta: { forma: 'ret', un: 'mm' }, esquadro: { un: 'mm' },
         mancal_met: {}, mancal_pol: {}, mancal_cil: {},
-        mancal_fq: {}, mancal_fo: {}, mancal_fr: {}
+        mancal_fq: {}, mancal_fo: {}, mancal_fr: {},
+        chaveta: {}, parafuso: {}, motor_iec: {}, dobra_cnc: { n: '3', mat: 'aco', faca: 'reta', angF: '88', angP: '88', dir: {}, seq: [], lado: [], passo: 0 }, dobra_sim: { mat: 'aco', angF: '88', angP: '88', peca: 'uma' }
       };
       // Vc inicial (m/min), valores conservadores de partida para torneamento
       const VC_REF = {
@@ -5794,7 +5814,874 @@
           }
         };
       }
+
+      // Chaveta paralela DIN 6885-1: de, até, b, h, t1 (eixo), t2 (cubo)
+      const CHAV = [[6,8,2,2,1.2,1],[8,10,3,3,1.8,1.4],[10,12,4,4,2.5,1.8],[12,17,5,5,3,2.3],[17,22,6,6,3.5,2.8],[22,30,8,7,4,3.3],[30,38,10,8,5,3.3],[38,44,12,8,5,3.3],[44,50,14,9,5.5,3.8],[50,58,16,10,6,4.3],[58,65,18,11,7,4.4],[65,75,20,12,7.5,4.9],[75,85,22,14,9,5.4],[85,95,25,14,9,5.4],[95,110,28,16,10,6.4],[110,130,32,18,11,7.4],[130,150,36,20,12,8.4],[150,170,40,22,13,9.4],[170,200,45,25,15,10.4],[200,230,50,28,17,11.4]];
+      // Parafuso métrico: medida, passo, broca da rosca, furo passante (médio), Allen [cabeça, altura, chave, rebaixo], sextavado [chave, altura]
+      const PARAF = [['M3',0.5,2.5,3.4,5.5,3,2.5,6.5,5.5,2],['M4',0.7,3.3,4.5,7,4,3,8,7,2.8],['M5',0.8,4.2,5.5,8.5,5,4,10,8,3.5],['M6',1,5,6.6,10,6,5,11,10,4],['M8',1.25,6.8,9,13,8,6,15,13,5.3],['M10',1.5,8.5,11,16,10,8,18,17,6.4],['M12',1.75,10.2,13.5,18,12,10,20,19,7.5],['M14',2,12,15.5,21,14,12,24,22,8.8],['M16',2,14,17.5,24,16,14,26,24,10],['M20',2.5,17.5,22,30,20,17,33,30,12.5],['M24',3,21,26,36,24,19,40,36,15],['M30',3.5,26.5,33,45,30,22,50,46,18.7],['M36',4,32,39,54,36,27,58,55,22.5]];
+      // Motor IEC com pés: carcaça, H, A, B, C, K, D, E, chaveta (4 polos ou mais), D, E, chaveta (2 polos)
+      const MOT = [['63',63,100,80,40,7,11,23,4],['71',71,112,90,45,7,14,30,5],['80',80,125,100,50,10,19,40,6],['90S',90,140,100,56,10,24,50,8],['90L',90,140,125,56,10,24,50,8],['100L',100,160,140,63,12,28,60,8],['112M',112,190,140,70,12,28,60,8],['132S',132,216,140,89,12,38,80,10],['132M',132,216,178,89,12,38,80,10],['160M',160,254,210,108,14.5,42,110,12],['160L',160,254,254,108,14.5,42,110,12],['180M',180,279,241,121,14.5,48,110,14],['180L',180,279,279,121,14.5,48,110,14],['200L',200,318,305,133,18.5,55,110,16],['225S',225,356,286,149,18.5,60,140,18],['225M',225,356,311,149,18.5,60,140,18,55,110,16],['250M',250,406,349,168,24,65,140,18,60,140,18],['280S',280,457,368,190,24,75,140,20,65,140,18],['280M',280,457,419,190,24,75,140,20,65,140,18],['315S',315,508,406,216,28,80,170,22,65,140,18],['315M',315,508,457,216,28,80,170,22,65,140,18],['315L',315,508,508,216,28,80,170,22,65,140,18]];
+      const emLn = function (x1, y1, x2, y2, c, ex) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="1"' + (ex || '') + '/>'; };
+      const emCh = function (x1, y1, x2, y2) { return emLn(x1, y1, x2, y2, '#64748b', ' stroke-dasharray="3 2"'); };
+      const EIXO_L = ' stroke-dasharray="7 3 2 3"';
+      const emVert = function (x, y, cor, t) { return '<text x="' + x + '" y="' + y + '" transform="rotate(-90 ' + x + ' ' + y + ')" text-anchor="middle" fill="' + cor + '" font-size="11" font-weight="700" font-family="system-ui">' + t + '</text>'; };
+      const EM_P = ' fill="#334155" stroke="#cbd5e1" stroke-width="1.8"';
+      const telaChaveta = {
+        y0: function () { return 300; },
+        sel: function () { return []; },
+        campos: function () { return [['d', 'Diâmetro do eixo', 'mm']]; },
+        dados: function (v) {
+          const d = lerProc(v, 'd');
+          if (d === null) return { d: null };
+          const r = CHAV.filter(function (x, i) { return (i === 0 ? d >= x[0] : d > x[0]) && d <= x[1]; })[0];
+          if (!r) return { erro: 'Digite um eixo de 6 a 230 mm.' };
+          return { d: d, b: r[2], h: r[3], t1: r[4], t2: r[5] };
+        },
+        pronto: function (d) { return d.d !== null && !d.erro; },
+        res: function (d) {
+          return [['Chaveta (b × h)', d.b + ' × ' + d.h + ' mm'], ['Largura do rasgo (b)', d.b + ' mm'], ['Profundidade no eixo (t1)', fmtV(d.t1) + ' mm'], ['Profundidade no cubo (t2)', fmtV(d.t2) + ' mm'],
+            ['Cota no eixo (d − t1)', fmtV(Math.round((d.d - d.t1) * 100) / 100) + ' mm'], ['Cota no cubo (d + t2)', fmtV(Math.round((d.d + d.t2) * 100) / 100) + ' mm']];
+        },
+        resumo: function (d) { return 'Eixo ' + fmtV(d.d) + ' → chaveta ' + d.b + '×' + d.h; },
+        svg: function (d, st, h) {
+          const ok = d.d !== null && !d.erro;
+          const t = function (k, v) { return ok ? k + ' = ' + fmtV(v) : k; };
+          let g = h.txt(180, 16, '#e2e8f0', 12, ok ? 'Eixo Ø ' + fmtV(d.d) + ' — chaveta ' + d.b + ' × ' + d.h : 'Chaveta DIN 6885', 'middle') +
+            h.txt(90, 40, '#94a3b8', 10, 'rasgo no eixo', 'middle') + h.txt(270, 40, '#94a3b8', 10, 'rasgo no cubo', 'middle');
+          // eixo: raio 55, centro (90,150), rasgo de 30 de largura e 22 de fundo
+          g += '<path d="M 75 97.1 L 75 119 L 105 119 L 105 97.1 A 55 55 0 1 1 75 97.1 Z"' + EM_P + '/>' + emLn(27, 150, 153, 150, '#f8fafc', EIXO_L) + emLn(90, 130, 90, 213, '#f8fafc', EIXO_L) +
+            emCh(75, 97, 75, 66) + emCh(105, 97, 105, 66) + h.seta(75, 70, 105, 70, h.laranja, true) + h.txt(90, 63, h.laranja, 11, t('b', d.b), 'middle') +
+            emCh(90, 95, 160, 95) + emCh(105, 119, 160, 119) + h.seta(156, 95, 156, 119, h.verde, true) + h.txt(164, 111, h.verde, 11, t('t1', d.t1), 'start') +
+            emCh(90, 205, 160, 205) + h.seta(168, 119, 168, 205, h.azul, true) + emCh(156, 119, 172, 119) + emVert(181, 162, h.azul, ok ? 'd−t1 = ' + fmtV(Math.round((d.d - d.t1) * 100) / 100) : 'd − t1');
+          // cubo: furo raio 45, centro (270,150), rasgo 30 x 18
+          g += '<circle cx="270" cy="150" r="75"' + EM_P + '/><path d="M 255 107.6 L 255 89 L 285 89 L 285 107.6 A 45 45 0 1 1 255 107.6 Z" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8"/>' +
+            emLn(218, 150, 322, 150, '#f8fafc', EIXO_L) + emLn(270, 98, 270, 202, '#f8fafc', EIXO_L) +
+            emCh(285, 89, 345, 89) + emCh(270, 105, 345, 105) + h.seta(340, 89, 340, 105, h.verde, true) + h.txt(356, 80, h.verde, 11, t('t2', d.t2), 'end') +
+            emCh(255, 89, 255, 60) + emCh(285, 89, 285, 60) + h.seta(255, 64, 285, 64, h.laranja, true) + h.txt(270, 57, h.laranja, 11, t('b', d.b), 'middle') +
+            h.txt(180, 258, '#e2e8f0', 11, ok ? 'Chaveta ' + d.b + ' × ' + d.h + ' mm' : 'Digite o diâmetro do eixo', 'middle') +
+            h.txt(180, 278, '#94a3b8', 10, ok ? 'cota no cubo: d + t2 = ' + fmtV(Math.round((d.d + d.t2) * 100) / 100) : '', 'middle');
+          return g;
+        },
+        info: function () { return 'Como usar — Chaveta DIN 6885\n\n1. Digite o diâmetro do eixo.\n2. O app mostra a chaveta (b × h) e os rasgos.\n\n• b: largura do rasgo.\n• t1: profundidade no eixo.\n• t2: profundidade no cubo (polia, engrenagem).\n• d − t1 e d + t2: cotas prontas para o desenho.\n\nTolerância comum da largura: P9 (ajuste firme) ou N9 no eixo e JS9 no cubo. Quando o eixo cai no limite de duas faixas, vale a menor chaveta. Confira na norma antes de fabricar.'; }
+      };
+      const telaParafuso = {
+        y0: function () { return 300; },
+        semTeclado: true,
+        sel: function (st) {
+          if (!st.med) st.med = 'M8';
+          return [['tipo', 'Tipo de cabeça', [['allen', 'Allen cilíndrica (DIN 912)'], ['sext', 'Sextavada (DIN 933)']]], ['med', 'Medida', PARAF.map(function (r) { return [r[0], r[0] + ' × ' + fmtV(r[1])]; })]];
+        },
+        campos: function () { return []; },
+        dados: function (v, st) {
+          const r = PARAF.filter(function (x) { return x[0] === st.med; })[0] || PARAF[4];
+          const al = st.tipo !== 'sext';
+          return { al: al, med: r[0], passo: r[1], broca: r[2], furo: r[3], cab: al ? r[4] : r[8], alt: al ? r[5] : r[9], chave: al ? r[6] : r[8], reb: al ? r[7] : null };
+        },
+        pronto: function () { return true; },
+        res: function (d) {
+          const mm = function (x) { return fmtV(x) + ' mm'; };
+          const a = [[d.al ? 'Diâmetro da cabeça' : 'Entre faces (chave)', mm(d.cab)], ['Altura da cabeça', mm(d.alt)]];
+          if (d.al) a.push(['Chave Allen', mm(d.chave)]);
+          a.push(['Furo passante', mm(d.furo)]);
+          if (d.al) a.push(['Rebaixo Ø', mm(d.reb)], ['Rebaixo profundidade', mm(Math.round((d.alt + 0.5) * 10) / 10)]);
+          a.push(['Passo da rosca', mm(d.passo)], ['Broca para a rosca', mm(d.broca)]);
+          return a;
+        },
+        resumo: function (d) { return d.med + (d.al ? ' Allen' : ' sextavado'); },
+        svg: function (d, st, h) {
+          let g = h.txt(180, 16, '#e2e8f0', 12, 'Parafuso ' + d.med + ' × ' + fmtV(d.passo) + (d.al ? ' — Allen' : ' — sextavado'), 'middle');
+          if (d.al) {
+            g += '<path d="M 40 110 L 100 110 L 100 66 L 260 66 L 260 110 L 320 110 L 320 250 L 230 250 L 230 110 L 260 110 M 130 110 L 100 110 M 130 110 L 130 250 L 40 250 Z" fill="none"/>' +
+              '<path d="M 40 66 L 100 66 L 100 130 L 140 130 L 140 240 L 40 240 Z"' + EM_P + '/><path d="M 320 66 L 260 66 L 260 130 L 220 130 L 220 240 L 320 240 Z"' + EM_P + '/>' +
+              '<rect x="112" y="70" width="136" height="60" fill="#94a3b8" stroke="#f8fafc"/><rect x="150" y="130" width="60" height="140" fill="#64748b" stroke="#f8fafc"/><rect x="160" y="70" width="40" height="30" fill="#0f172a" stroke="#f8fafc"/>' +
+              emLn(180, 52, 180, 278, '#f8fafc', EIXO_L) +
+              emCh(100, 66, 100, 36) + emCh(260, 66, 260, 36) + h.seta(100, 40, 260, 40, h.laranja, true) + h.txt(180, 34, h.laranja, 11, 'rebaixo Ø ' + fmtV(d.reb), 'middle') +
+              emCh(112, 70, 112, 52) + emCh(248, 70, 248, 52) + h.seta(112, 56, 248, 56, h.azul, true) + h.txt(180, 64, h.azul, 10, 'cabeça Ø ' + fmtV(d.cab), 'middle') +
+              emCh(260, 130, 338, 130) + emCh(320, 66, 338, 66) + h.seta(332, 66, 332, 130, h.verde, true) + emVert(348, 98, h.verde, fmtV(Math.round((d.alt + 0.5) * 10) / 10)) +
+              emCh(140, 240, 140, 292) + emCh(220, 240, 220, 292) + h.seta(140, 288, 220, 288, h.laranja, true) + h.txt(228, 292, h.laranja, 11, 'furo Ø ' + fmtV(d.furo), 'start');
+          } else {
+            g += '<path d="M 110 70 L 250 70 L 250 140 L 110 140 Z"' + EM_P + '/>' + emLn(145, 70, 145, 140, '#cbd5e1') + emLn(215, 70, 215, 140, '#cbd5e1') +
+              '<rect x="150" y="140" width="60" height="110" fill="#64748b" stroke="#f8fafc"/>' + emLn(180, 56, 180, 262, '#f8fafc', EIXO_L) +
+              emCh(110, 70, 110, 44) + emCh(250, 70, 250, 44) + h.seta(110, 48, 250, 48, h.laranja, true) + h.txt(180, 42, h.laranja, 11, 'chave ' + fmtV(d.chave), 'middle') +
+              emCh(250, 70, 290, 70) + emCh(250, 140, 290, 140) + h.seta(284, 70, 284, 140, h.verde, true) + emVert(300, 105, h.verde, 'altura ' + fmtV(d.alt)) +
+              h.txt(180, 282, h.laranja, 11, 'furo passante Ø ' + fmtV(d.furo), 'middle');
+          }
+          return g;
+        },
+        info: function () { return 'Como usar — Parafusos métricos (rosca grossa)\n\n1. Escolha o tipo de cabeça.\n2. Escolha a medida.\n\n• Furo passante: furo da peça que o parafuso atravessa (série média).\n• Rebaixo: para esconder a cabeça Allen; a profundidade é a altura da cabeça + 0,5 mm.\n• Broca para a rosca: furo antes de passar o macho.\n\nNo sextavado M10, M12 e M14, a norma ISO usa chave 16, 18 e 21 (a DIN usa 17, 19 e 22). Confira antes de fabricar.'; }
+      };
+      const telaMotor = {
+        y0: function () { return 430; },
+        semTeclado: true,
+        sel: function (st) {
+          if (!st.car) st.car = '90S';
+          return [['car', 'Carcaça (está na placa do motor)', MOT.map(function (r) { return [r[0], r[0]]; })], ['polos', 'Polos', [['4', '4 ou mais (até 1800 rpm)'], ['2', '2 polos (cerca de 3500 rpm)']]]];
+        },
+        campos: function () { return []; },
+        dados: function (v, st) {
+          const r = MOT.filter(function (x) { return x[0] === st.car; })[0] || MOT[3];
+          const dois = st.polos === '2' && r[9];
+          return { car: r[0], H: r[1], A: r[2], B: r[3], C: r[4], K: r[5], D: dois ? r[9] : r[6], E: dois ? r[10] : r[7], F: dois ? r[11] : r[8] };
+        },
+        pronto: function () { return true; },
+        res: function (d) {
+          const mm = function (x) { return fmtV(x) + ' mm'; };
+          const ch = CHAV.filter(function (x) { return x[2] === d.F; })[0];
+          return [['Altura do eixo (H)', mm(d.H)], ['Furos na largura (A)', mm(d.A)], ['Furos no comprimento (B)', mm(d.B)], ['Encosto até o furo (C)', mm(d.C)], ['Furo dos pés (K)', '4 × Ø ' + fmtV(d.K)],
+            ['Diâmetro do eixo (D)', mm(d.D)], ['Ponta do eixo (E)', mm(d.E)], ['Chaveta', d.F + ' × ' + (ch ? ch[3] : d.F) + ' mm']];
+        },
+        resumo: function (d) { return 'Motor ' + d.car + ' eixo ' + d.D; },
+        svg: function (d, st, h) {
+          let g = h.txt(180, 16, '#e2e8f0', 12, 'Motor carcaça ' + d.car, 'middle') + h.txt(180, 30, '#94a3b8', 10, 'vista de frente (lado do eixo)', 'middle');
+          g += '<circle cx="180" cy="104" r="62"' + EM_P + '/><path d="M 100 172 L 128 130 L 232 130 L 260 172 Z"' + EM_P + '/><rect x="80" y="166" width="70" height="12"' + EM_P + '/><rect x="210" y="166" width="70" height="12"' + EM_P + '/>' +
+            '<circle cx="180" cy="104" r="18" fill="#94a3b8" stroke="#f8fafc"/>' + emLn(108, 104, 252, 104, '#f8fafc', EIXO_L) + emLn(180, 36, 180, 176, '#f8fafc', EIXO_L) +
+            emLn(104, 162, 104, 184, '#f59e0b', EIXO_L) + emLn(256, 162, 256, 184, '#f59e0b', EIXO_L) +
+            emCh(104, 184, 104, 204) + emCh(256, 184, 256, 204) + h.seta(104, 200, 256, 200, h.laranja, true) + h.txt(180, 214, h.laranja, 11, 'A = ' + d.A, 'middle') +
+            emCh(108, 104, 50, 104) + emCh(80, 178, 50, 178) + h.seta(54, 104, 54, 178, h.verde, true) + emVert(46, 141, h.verde, 'H = ' + d.H) +
+            h.txt(352, 74, h.azul, 11, 'Ø D = ' + d.D, 'end') + emLn(193, 91, 292, 78, h.azul);
+          g += h.txt(180, 242, '#94a3b8', 10, 'vista de lado', 'middle') +
+            '<rect x="130" y="262" width="190" height="90" rx="8"' + EM_P + '/><rect x="70" y="295" width="60" height="24" fill="#94a3b8" stroke="#f8fafc"/><rect x="150" y="352" width="150" height="14"' + EM_P + '/>' +
+            emLn(56, 307, 334, 307, '#f8fafc', EIXO_L) + emLn(170, 346, 170, 374, '#f59e0b', EIXO_L) + emLn(280, 346, 280, 374, '#f59e0b', EIXO_L) +
+            emCh(70, 295, 70, 268) + emCh(130, 262, 130, 268) + h.seta(70, 272, 130, 272, h.azul, true) + h.txt(100, 265, h.azul, 11, 'E = ' + d.E, 'middle') +
+            emCh(130, 319, 130, 392) + emCh(170, 374, 170, 392) + h.seta(130, 388, 170, 388, '#e879f9', true) + h.txt(124, 392, '#e879f9', 11, 'C = ' + d.C, 'end') +
+            emCh(280, 374, 280, 410) + emCh(170, 392, 170, 410) + h.seta(170, 406, 280, 406, h.laranja, true) + h.txt(225, 420, h.laranja, 11, 'B = ' + d.B, 'middle') +
+            h.txt(352, 392, h.laranja, 11, '4 × Ø ' + fmtV(d.K), 'end');
+          return g;
+        },
+        info: function () { return 'Como usar — Motor elétrico com pés (IEC)\n\n1. Veja a carcaça na placa do motor (ex.: 90S, 132M).\n2. Escolha a carcaça e os polos.\n\n• A e B: centro a centro dos 4 furos dos pés.\n• K: diâmetro do furo.\n• C: do encosto do eixo até o primeiro furo.\n• H: da base ao centro do eixo.\n• D e E: diâmetro e comprimento da ponta do eixo.\n\nMedidas de referência da norma IEC 60072, em mm. Em motores grandes o eixo muda conforme o fabricante. Confira no desenho do motor antes de furar a base. Motores NEMA (polegada) têm outras medidas.'; }
+      };
+
+      // Caldeiraria: peças extras (boca de lobo, quadrado-redondo, cone excêntrico, funil, dobra)
+      const CALD = (function () {
+        const rad = Math.PI / 180;
+        const txt = function (x, y, cor, tam, t, anc) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anc || 'middle') + '" fill="' + cor + '" font-size="' + tam + '" font-weight="700" font-family="system-ui" paint-order="stroke" stroke="#0f172a" stroke-width="3">' + t + '</text>'; };
+        const mm = function (d, x) { return d.ok ? fmtV(x, 1) + ' mm' : '-'; };
+        const kg = function (d) { return ['Peso em aço carbono', d.ok && d.peso ? fmtV(d.peso, 2) + ' kg' : '-']; };
+        const peso = function (d, area) { return d.esp > 0 ? area * d.esp * 7.85e-6 : null; };
+        const ler = function (v, ids) { const d = {}; ids.forEach(function (k) { d[k] = lerProc(v, k); }); if (d.esp === null) d.esp = 0; if (ids.some(function (k) { return d[k] < 0; })) d.erro = 'Use somente valores positivos.'; return d; };
+        const dist = function (a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); };
+        // põe um ponto na chapa a partir de dois pontos já marcados, do lado oposto ao ponto "fora"
+        const marca = function (A, B, ra, rb, fora) {
+          const dx = B[0] - A[0], dy = B[1] - A[1], c = Math.hypot(dx, dy), x = (ra * ra - rb * rb + c * c) / (2 * c), y = Math.sqrt(Math.max(0, ra * ra - x * x));
+          const p1 = [A[0] + dx / c * x - dy / c * y, A[1] + dy / c * x + dx / c * y], p2 = [A[0] + dx / c * x + dy / c * y, A[1] + dy / c * x - dx / c * y];
+          if (!fora) return p1;
+          const lado = function (p) { return (dx * (p[1] - A[1]) - dy * (p[0] - A[0])); };
+          return lado(p1) * lado(fora) < 0 ? p1 : p2;
+        };
+        // desenrola uma lista de triângulos [a, b, c] (pontos 3D com nome), cada um ligado ao anterior
+        const desenrola = function (tris) {
+          const pos = {}, t0 = tris[0];
+          pos[t0[0].n] = [0, 0]; pos[t0[1].n] = [dist(t0[0].p, t0[1].p), 0];
+          pos[t0[2].n] = marca(pos[t0[0].n], pos[t0[1].n], dist(t0[0].p, t0[2].p), dist(t0[1].p, t0[2].p), null);
+          for (let i = 1; i < tris.length; i++) {
+            const t = tris[i], ant = tris[i - 1], nomes = ant.map(function (v) { return v.n; });
+            const conhecidos = t.filter(function (v) { return nomes.indexOf(v.n) >= 0; }), novo = t.filter(function (v) { return nomes.indexOf(v.n) < 0; })[0];
+            const fora = ant.filter(function (v) { return v.n !== conhecidos[0].n && v.n !== conhecidos[1].n; })[0];
+            pos[novo.n] = marca(pos[conhecidos[0].n], pos[conhecidos[1].n], dist(conhecidos[0].p, novo.p), dist(conhecidos[1].p, novo.p), pos[fora.n]);
+          }
+          return pos;
+        };
+        // encaixa pontos da chapa na área do desenho
+        const encaixa = function (pts) {
+          const giro = function (ang) { return pts.map(function (p) { return [p[0] * Math.cos(ang) - p[1] * Math.sin(ang), p[0] * Math.sin(ang) + p[1] * Math.cos(ang)]; }); };
+          const caixa = function (l) { const xs = l.map(function (p) { return p[0]; }), ys = l.map(function (p) { return p[1]; }); return { x: Math.min.apply(null, xs), y: Math.min.apply(null, ys), w: Math.max.apply(null, xs) - Math.min.apply(null, xs), h: Math.max.apply(null, ys) - Math.min.apply(null, ys) }; };
+          let melhor = null;
+          for (let a = 0; a < 360; a++) { const c = caixa(giro(a * rad)), e = Math.min(320 / c.w, 220 / c.h); if (!melhor || e > melhor.e + 1e-9) melhor = { a: a * rad, e: e, c: c }; }
+          const c = melhor.c;
+          return { w: c.w, h: c.h, pts: giro(melhor.a).map(function (p) { return [180 + (p[0] - c.x - c.w / 2) * melhor.e, 165 + (p[1] - c.y - c.h / 2) * melhor.e]; }) };
+        };
+        const area = function (tris) { return tris.reduce(function (s, t) { const a = dist(t[0].p, t[1].p), b = dist(t[1].p, t[2].p), c = dist(t[2].p, t[0].p), m = (a + b + c) / 2; return s + Math.sqrt(Math.max(0, m * (m - a) * (m - b) * (m - c))); }, 0); };
+        const XY = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
+        const risco = function (a, b, cor) { return '<path d="M ' + XY(a) + ' L ' + XY(b) + '" stroke="' + (cor || '#64748b') + '" fill="none"/>'; };
+        const chapa = function (l) { return '<path d="M ' + l.map(XY).join(' L ') + ' Z" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>'; };
+        const vazio = function (t, campos) { return txt(180, 20, '#e2e8f0', 12, t) + txt(180, 160, '#94a3b8', 11, 'Digite ' + campos); };
+
+        const pecas = {};
+        pecas.lobo = {
+          nome: 'Boca de lobo (derivação)', y0: 320, div: true,
+          campos: [['diam', 'Ø externo do ramal', ' mm'], ['dp', 'Ø externo do tubo principal', ' mm'], ['esp', 'Espessura do ramal', ' mm'], ['comp', 'Comprimento do ramal (do centro do principal)', ' mm'], ['ang', 'Ângulo (vazio = 90)', '°']],
+          dados: function (v, st) {
+            const d = ler(v, ['diam', 'dp', 'esp', 'comp', 'ang']); if (d.ang === null) d.ang = 90; d.div = Number(st.div || 16);
+            if (d.erro || !(d.diam > 0 && d.dp > 0 && d.comp > 0)) return d;
+            if (d.diam > d.dp) { d.erro = 'O ramal não pode ser maior que o tubo principal.'; return d; }
+            if (d.esp >= d.diam / 2) { d.erro = 'Espessura grande demais.'; return d; }
+            if (d.ang < 15 || d.ang > 90) { d.erro = 'Ângulo: de 15° a 90°.'; return d; }
+            const r = (d.diam - d.esp) / 2, R = d.dp / 2, a = d.ang * rad;
+            d.linhas = [];
+            for (let k = 0; k <= d.div; k++) { const f = k * 2 * Math.PI / d.div; d.linhas.push(d.comp - (Math.sqrt(R * R - Math.pow(r * Math.sin(f), 2)) - r * Math.cos(f) * Math.cos(a)) / Math.sin(a)); }
+            if (Math.min.apply(null, d.linhas) <= 0) { d.erro = 'Comprimento do ramal muito curto para essas medidas.'; return d; }
+            d.cc = 2 * Math.PI * r; d.peso = peso(d, d.linhas.slice(0, -1).reduce(function (s, x, i) { return s + (x + d.linhas[i + 1]) / 2; }, 0) * d.cc / d.div); d.ok = true;
+            return d;
+          },
+          res: function (d) {
+            const r = [['Comprimento da chapa', mm(d, d.cc)], ['Espaço entre riscos', mm(d, d.cc / d.div)], ['Maior altura', d.ok ? mm(d, Math.max.apply(null, d.linhas)) : '-'], ['Menor altura', d.ok ? mm(d, Math.min.apply(null, d.linhas)) : '-'], kg(d)];
+            if (d.ok) for (let k = 0; k <= d.div / 2; k++) r.push(['Linha ' + (k + 1) + (k > 0 && k < d.div / 2 ? ' e ' + (d.div - k + 1) : ''), fmtV(d.linhas[k], 1) + ' mm']);
+            return r;
+          },
+          resumo: function (d) { return 'Boca de lobo Ø' + fmtV(d.diam) + ' em Ø' + fmtV(d.dp) + ' a ' + fmtV(d.ang) + '°'; },
+          svg: function (d) {
+            if (!d.ok) return vazio('Molde da boca de lobo', 'os Ø e o comprimento');
+            const N = d.div, max = Math.max.apply(null, d.linhas), X = function (i) { return 20 + i * 320 / N; }, Y = function (v) { return 250 - 180 * v / max; };
+            let o = txt(180, 20, '#e2e8f0', 12, 'Molde do ramal — ' + fmtV(d.ang) + '°') + txt(180, 36, '#94a3b8', 10, 'alturas em mm a partir da ponta reta (embaixo)');
+            o += chapa(d.linhas.map(function (v, i) { return [X(i), Y(v)]; }).concat([[340, 250], [20, 250]]));
+            d.linhas.forEach(function (v, i) { o += risco([X(i), 250], [X(i), Y(v)]) + txt(X(i), Y(v) - 5, '#cbd5e1', N > 16 ? 6.5 : 8, fmtV(v, 0)) + txt(X(i), 262, '#94a3b8', N > 24 ? 6 : 8, String(i === N ? 1 : i + 1)); });
+            return o + '<path d="M 20 280 L 340 280" stroke="#38bdf8" stroke-width="1.5"/>' + txt(180, 296, '#38bdf8', 11, 'comprimento ' + fmtV(d.cc, 1) + ' mm (' + N + ' partes)');
+          },
+          info: 'Como usar — Boca de lobo\n\nDerivação de um tubo em outro, com os dois eixos se cruzando.\n\n1. Digite o Ø do ramal, o Ø do tubo principal, a espessura, o comprimento e o ângulo.\n2. Risque o comprimento da chapa e divida nas partes.\n3. Em cada risco, marque a altura da linha a partir da ponta reta.\n4. Ligue os pontos com curva suave.\n\nO comprimento do ramal é medido no eixo, do centro do tubo principal até a ponta livre.\nLinha 1: no plano dos dois tubos, do lado do ângulo aberto.\nPara fazer molde de papel em volta de um tubo pronto, coloque a espessura 0.'
+        };
+        pecas.quad = {
+          nome: 'Quadrado / retângulo para redondo', y0: 320,
+          campos: [['a', 'Boca retangular: lado A', ' mm'], ['b', 'Boca retangular: lado B', ' mm'], ['diam', 'Ø externo da boca redonda', ' mm'], ['alt', 'Altura', ' mm'], ['esp', 'Espessura', ' mm']],
+          dados: function (v) {
+            const d = ler(v, ['a', 'b', 'diam', 'alt', 'esp']);
+            if (d.erro || !(d.a > 0 && d.b > 0 && d.diam > 0 && d.alt > 0)) return d;
+            if (d.esp >= Math.min(d.a, d.b, d.diam) / 2) { d.erro = 'Espessura grande demais.'; return d; }
+            const A = (d.a - d.esp) / 2, B = (d.b - d.esp) / 2, R = (d.diam - d.esp) / 2, H = d.alt;
+            const P = []; for (let k = 0; k <= 12; k++) P.push({ n: 'p' + k, p: [R * Math.cos(k * 30 * rad), R * Math.sin(k * 30 * rad), H] });
+            const C = [[A, B], [-A, B], [-A, -B], [A, -B]].map(function (c, i) { return { n: 'c' + i, p: [c[0], c[1], 0] }; });
+            const M = { n: 'm0', p: [A, 0, 0] }, F = { n: 'm1', p: [A, 0, 0] };
+            const tris = [[M, C[0], P[0]]];
+            for (let q = 0; q < 4; q++) {
+              for (let k = 0; k < 3; k++) tris.push([C[q], P[q * 3 + k], P[q * 3 + k + 1]]);
+              if (q < 3) tris.push([C[q], C[q + 1], P[q * 3 + 3]]);
+            }
+            tris.push([C[3], F, P[12]]);
+            d.tris = tris;
+            d.cantos = [0, 1, 2, 3].map(function (k) { return dist(C[0].p, P[k].p); });
+            d.emenda = dist(M.p, P[0].p); d.meio = dist([0, B, 0], P[3].p); d.corda = dist(P[0].p, P[1].p); d.ladoA = 2 * A; d.ladoB = 2 * B;
+            d.pos = desenrola(tris);
+            const e = encaixa(Object.keys(d.pos).map(function (n) { return d.pos[n]; }));
+            d.blank = [e.w, e.h]; d.peso = peso(d, area(tris)); d.ok = true;
+            return d;
+          },
+          res: function (d) {
+            const r = [1, 2, 3, 4].map(function (n) { return ['Linha canto → ponto ' + n, d.ok ? mm(d, d.cantos[n - 1]) : '-']; });
+            r.push(['Distância entre os pontos do círculo', mm(d, d.corda)], ['Lado A (linha média)', mm(d, d.ladoA)], ['Lado B (linha média)', mm(d, d.ladoB)], ['Emenda (meio do lado B)', mm(d, d.emenda)], ['Altura no meio do lado A', mm(d, d.meio)], ['Chapa necessária', d.ok ? fmtV(d.blank[0], 0) + ' × ' + fmtV(d.blank[1], 0) + ' mm' : '-'], kg(d));
+            return r;
+          },
+          resumo: function (d) { return 'Quadrado-redondo ' + fmtV(d.a) + '×' + fmtV(d.b) + ' Ø' + fmtV(d.diam) + ' h' + fmtV(d.alt); },
+          svg: function (d) {
+            if (!d.ok) return vazio('Quadrado para redondo', 'os lados, o Ø e a altura');
+            const nomes = Object.keys(d.pos), e = encaixa(nomes.map(function (n) { return d.pos[n]; })), q = {};
+            nomes.forEach(function (n, i) { q[n] = e.pts[i]; });
+            const P = []; for (let k = 0; k <= 12; k++) P.push(q['p' + k]);
+            const borda = [q.m0, q.c0, q.c1, q.c2, q.c3, q.m1].concat(P.slice().reverse());
+            let o = txt(180, 20, '#e2e8f0', 12, 'Chapa aberta (peça inteira, 1 emenda)') + chapa(borda);
+            for (let c = 0; c < 4; c++) for (let k = 0; k <= 3; k++) o += risco(q['c' + c], P[c * 3 + k], k === 0 || k === 3 ? '#94a3b8' : '#64748b');
+            P.forEach(function (p, i) { o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#f59e0b"/>' + txt(p[0], p[1] - 4, '#f59e0b', 7.5, String((i % 6 <= 3 ? i % 6 : 6 - i % 6) + 1)); });
+            ['c0', 'c1', 'c2', 'c3'].forEach(function (n, i) { o += '<circle cx="' + q[n][0] + '" cy="' + q[n][1] + '" r="3" fill="#38bdf8"/>' + txt(q[n][0], q[n][1] + 12, '#38bdf8', 9, 'canto ' + (i + 1)); });
+            return o + txt(180, 300, '#94a3b8', 10, 'chapa ' + fmtV(d.blank[0], 0) + ' × ' + fmtV(d.blank[1], 0) + ' mm • números = pontos do círculo');
+          },
+          info: 'Como usar — Quadrado (ou retângulo) para redondo\n\nBocas centradas. Lado A e B: medidas externas da boca retangular.\n\nTRAÇAR\n1. Risque um lado da boca (A ou B).\n2. Com o compasso, ache cada ponto do círculo cruzando a “linha canto → ponto” com a distância entre pontos.\n3. Siga o desenho até fechar na emenda.\n4. Ligue os pontos do círculo com curva suave e vinque os riscos na dobradeira.\n\nO círculo é dividido em 12 partes. Os 4 cantos são espelhados.'
+        };
+        pecas.exc = {
+          nome: 'Cone excêntrico (um lado reto)', y0: 320, div: true,
+          campos: [['diam', 'Ø externo maior', ' mm'], ['dmenor', 'Ø externo menor', ' mm'], ['alt', 'Altura', ' mm'], ['esp', 'Espessura', ' mm']],
+          dados: function (v, st) {
+            const d = ler(v, ['diam', 'dmenor', 'alt', 'esp']); d.div = Number(st.div || 16);
+            if (d.erro || !(d.diam > 0 && d.dmenor > 0 && d.alt > 0)) return d;
+            if (d.dmenor >= d.diam) { d.erro = 'O Ø menor precisa ser menor que o maior.'; return d; }
+            if (d.esp >= d.dmenor / 2) { d.erro = 'Espessura grande demais.'; return d; }
+            const R = (d.diam - d.esp) / 2, r = (d.dmenor - d.esp) / 2, k = r / R, Ha = d.alt / (1 - k), N = d.div;
+            const V = { n: 'v', p: [R, 0, Ha] }, P = [];
+            for (let i = 0; i <= N; i++) { const f = Math.PI + i * 2 * Math.PI / N; P.push({ n: 'p' + i, p: [R * Math.cos(f), R * Math.sin(f), 0] }); }
+            const tris = []; for (let i = 0; i < N; i++) tris.push([V, P[i], P[i + 1]]);
+            // emenda no lado reto (o mais curto)
+            d.ger = []; for (let i = 0; i <= N / 2; i++) d.ger.push(dist(V.p, P[(N / 2 + i) % N].p) * (1 - k));
+            const E = tris.slice(N / 2).concat(tris.slice(0, N / 2));
+            d.seq = []; for (let i = 0; i <= N; i++) d.seq.push((N / 2 + i) % N);
+            const ord = [], pts = []; for (let i = 0; i <= N; i++) pts.push({ n: 'q' + i, p: P[(N / 2 + i) % N].p });
+            for (let i = 0; i < N; i++) ord.push([V, pts[i], pts[i + 1]]);
+            d.pos = desenrola(ord); d.k = k; d.corda = dist(P[0].p, P[1].p); d.cordaMenor = d.corda * k;
+            d.peso = peso(d, area(ord) * (1 - k * k)); d.ok = true;
+            return d;
+          },
+          res: function (d) {
+            const r = [['Lado reto', d.ok ? mm(d, d.ger[0]) : '-'], ['Lado inclinado', d.ok ? mm(d, d.ger[d.ger.length - 1]) : '-'], ['Entre pontos (boca maior)', mm(d, d.corda)], ['Entre pontos (boca menor)', mm(d, d.cordaMenor)], kg(d)];
+            if (d.ok) d.ger.forEach(function (x, i) { r.push(['Linha ' + (i + 1), fmtV(x, 1) + ' mm']); });
+            return r;
+          },
+          resumo: function (d) { return 'Cone excêntrico Ø' + fmtV(d.diam) + '/' + fmtV(d.dmenor) + ' × ' + fmtV(d.alt); },
+          svg: function (d) {
+            if (!d.ok) return vazio('Cone excêntrico', 'os Ø e a altura');
+            const N = d.div, V = d.pos.v, fora = [], dentro = [];
+            for (let i = 0; i <= N; i++) { const p = d.pos['q' + i]; fora.push(p); dentro.push([V[0] + (p[0] - V[0]) * d.k, V[1] + (p[1] - V[1]) * d.k]); }
+            const e = encaixa(fora.concat(dentro)), A = e.pts.slice(0, N + 1), B = e.pts.slice(N + 1);
+            let o = txt(180, 20, '#e2e8f0', 12, 'Chapa aberta (emenda no lado reto)') + chapa(A.concat(B.slice().reverse()));
+            A.forEach(function (p, i) { const n = (i <= N / 2 ? i : N - i) + 1; o += risco(p, B[i]) + txt(p[0] + (p[0] - B[i][0]) * 0.06, p[1] + (p[1] - B[i][1]) * 0.06 + 3, '#f59e0b', N > 16 ? 6.5 : 8, String(n)); });
+            return o + txt(180, 300, '#94a3b8', 10, 'chapa ' + fmtV(e.w, 0) + ' × ' + fmtV(e.h, 0) + ' mm • números = linhas');
+          },
+          info: 'Como usar — Cone excêntrico\n\nRedução com um lado reto (as bocas paralelas).\n\nTRAÇAR\n1. Risque a Linha 1 (lado reto), onde fica a emenda.\n2. Para cada ponto seguinte, cruze com o compasso a distância entre pontos (boca maior e menor) com o comprimento da próxima linha.\n3. Faça para os dois lados, até o lado inclinado no meio.\n4. Ligue os pontos com curva suave.'
+        };
+        pecas.funil = {
+          nome: 'Funil / redução retangular', y0: 320,
+          campos: [['a', 'Boca maior: lado A', ' mm'], ['b', 'Boca maior: lado B', ' mm'], ['c', 'Boca menor: lado A', ' mm'], ['e', 'Boca menor: lado B', ' mm'], ['alt', 'Altura', ' mm'], ['esp', 'Espessura', ' mm']],
+          dados: function (v) {
+            const d = ler(v, ['a', 'b', 'c', 'e', 'alt', 'esp']);
+            if (d.erro || !(d.a > 0 && d.b > 0 && d.c > 0 && d.e > 0 && d.alt > 0)) return d;
+            const x = (d.a - d.c) / 2, y = (d.b - d.e) / 2;
+            d.hA = Math.hypot(d.alt, y); d.hB = Math.hypot(d.alt, x); d.ar = Math.hypot(d.alt, x, y);
+            d.dA = Math.hypot(d.hA, (d.a + d.c) / 2); d.dB = Math.hypot(d.hB, (d.b + d.e) / 2);
+            d.peso = peso(d, (d.a + d.c) * d.hA + (d.b + d.e) * d.hB); d.ok = true;
+            return d;
+          },
+          res: function (d) { return [['Face A: altura na chapa', mm(d, d.hA)], ['Face A: diagonal', mm(d, d.dA)], ['Face B: altura na chapa', mm(d, d.hB)], ['Face B: diagonal', mm(d, d.dB)], ['Aresta (canto)', mm(d, d.ar)], kg(d)]; },
+          resumo: function (d) { return 'Funil ' + fmtV(d.a) + '×' + fmtV(d.b) + ' / ' + fmtV(d.c) + '×' + fmtV(d.e) + ' h' + fmtV(d.alt); },
+          svg: function (d) {
+            if (!d.ok) return vazio('Funil retangular', 'as duas bocas e a altura');
+            let o = txt(180, 20, '#e2e8f0', 12, 'Faces abertas — cortar 2 de cada');
+            const face = function (y0, nome, w1, w2, h, ar) {
+              const e = 250 / Math.max(w1, w2), a = w1 * e / 2, b = w2 * e / 2, T = y0 + 22, Bm = y0 + 102;
+              return txt(180, y0 + 8, '#94a3b8', 10, nome) + chapa([[170 - a, T], [170 + a, T], [170 + b, Bm], [170 - b, Bm]]) +
+                txt(170, T + 14, '#38bdf8', 11, fmtV(w1, 1)) + txt(170, Bm - 7, '#38bdf8', 11, fmtV(w2, 1)) +
+                '<path d="M 320 ' + T + ' L 320 ' + Bm + '" stroke="#4ade80" stroke-width="1.5"/>' + txt(352, (T + Bm) / 2 + 4, '#4ade80', 11, fmtV(h, 1), 'end') +
+                txt(170, (T + Bm) / 2 + 4, '#cbd5e1', 9, 'aresta ' + fmtV(ar, 1));
+            };
+            return o + face(32, 'FACE A', d.a, d.c, d.hA, d.ar) + face(160, 'FACE B', d.b, d.e, d.hB, d.ar) + txt(180, 292, '#94a3b8', 10, 'medidas em mm');
+          },
+          info: 'Como usar — Funil / redução retangular\n\nBocas centradas e paralelas.\n\n1. Digite as duas bocas, a altura e a espessura.\n2. Corte 2 chapas da face A e 2 da face B.\n3. Em cada uma, risque a linha de centro, marque a altura e as duas larguras.\n4. Confira o esquadro pela diagonal.\n\nAs medidas saem como você digitar: para duto, use as internas e solde por fora.'
+        };
+        pecas.dobra = {
+          nome: 'Dobra de chapa', y0: 250,
+          campos: [['a', 'Aba 1 (por fora)', ' mm'], ['b', 'Aba 2 (por fora)', ' mm'], ['c', 'Aba 3 (só para perfil U)', ' mm'], ['esp', 'Espessura', ' mm'], ['ri', 'Raio interno (vazio = espessura)', ' mm'], ['ang', 'Ângulo da dobra (vazio = 90)', '°']],
+          dados: function (v) {
+            const d = ler(v, ['a', 'b', 'c', 'esp', 'ri', 'ang']); if (d.ang === null) d.ang = 90; if (d.ri === null) d.ri = d.esp;
+            if (d.erro || !(d.a > 0 && d.b > 0 && d.esp > 0)) return d;
+            if (d.ang <= 0 || d.ang > 120) { d.erro = 'Ângulo da dobra: de 1° a 120°.'; return d; }
+            d.n = d.c > 0 ? 2 : 1;
+            d.K = d.ri / d.esp < 1 ? 0.33 : d.ri / d.esp < 3 ? 0.4 : 0.5;
+            d.arco = d.ang * rad * (d.ri + d.K * d.esp); d.desc = 2 * Math.tan(d.ang * rad / 2) * (d.ri + d.esp) - d.arco;
+            d.total = d.a + d.b + (d.c || 0) - d.n * d.desc;
+            const meio = Math.tan(d.ang * rad / 2) * (d.ri + d.esp);
+            d.l1 = d.a - meio + d.arco / 2;
+            d.l2 = d.n === 2 ? d.l1 + d.b - d.desc : null;
+            if (d.l1 <= 0 || d.total <= 0) { d.erro = 'Aba muito curta para esse raio.'; return d; }
+            d.ok = true;
+            return d;
+          },
+          res: function (d) {
+            const r = [['Cortar a chapa com', mm(d, d.total)], ['Risco da 1ª dobra', mm(d, d.l1)]];
+            if (d.ok && d.n === 2) r.push(['Risco da 2ª dobra', mm(d, d.l2)]);
+            r.push(['Desconto por dobra', mm(d, d.desc)], ['Fator K usado', d.ok ? fmtV(d.K, 2) : '-']);
+            return r;
+          },
+          resumo: function (d) { return 'Dobra ' + fmtV(d.a) + ' + ' + fmtV(d.b) + (d.c ? ' + ' + fmtV(d.c) : '') + ' esp. ' + fmtV(d.esp); },
+          svg: function (d) {
+            if (!d.ok) return vazio('Dobra de chapa', 'as abas e a espessura');
+            let o = txt(180, 20, '#e2e8f0', 12, 'Chapa aberta: ' + fmtV(d.total, 1) + ' mm') + '<rect x="30" y="60" width="300" height="90" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>';
+            [d.l1, d.l2].forEach(function (x, i) { if (x === null) return; const px = 30 + 300 * x / d.total; o += '<path d="M ' + px + ' 50 L ' + px + ' 160" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 3"/>' + txt(px, i ? 188 : 174, '#f59e0b', 11, (i + 1) + 'ª dobra: ' + fmtV(x, 1)); });
+            return o + '<path d="M 30 206 L 330 206" stroke="#38bdf8" stroke-width="1.5"/>' + txt(180, 222, '#38bdf8', 11, 'comprimento ' + fmtV(d.total, 1) + ' mm') + txt(180, 240, '#94a3b8', 10, 'riscos medidos da ponta esquerda, no centro da dobra');
+          },
+          info: 'Como usar — Dobra de chapa\n\n1. Digite as abas medidas por fora e a espessura.\n2. Para perfil U, preencha também a Aba 3 (a Aba 2 é o fundo).\n3. Corte no comprimento indicado e dobre no risco (centro da dobra).\n\nÂngulo: quanto a chapa gira a partir de reta (90 = esquadro).\nFator K: 0,33 para raio menor que a espessura, 0,40 até 3 vezes e 0,50 acima disso. É um valor médio: dobre um teste na sua dobradeira antes de cortar a série.'
+        };
+        return pecas;
+      })();
+
+      // Caldeiraria: vista isométrica da peça montada
+      function vistaIso(d, st) {
+        const rad = Math.PI / 180, N = 36, itens = [], ok = !!d.ok;
+        const face = function (pts, cor) { itens.push({ p: pts, cor: cor || 210 }); };
+        const linha = function (a, b, cor, w) { itens.push({ p: [a, b], linha: cor || '#e2e8f0', w: w || 1.3 }); };
+        const anel = function (cx, cy, z, r, n) { const l = []; for (let i = 0; i <= (n || N); i++) { const f = i * 2 * Math.PI / (n || N); l.push([cx + r * Math.cos(f), cy + r * Math.sin(f), z]); } return l; };
+        const liga = function (A, B, cor) { for (let i = 0; i < A.length - 1; i++) face([A[i], A[i + 1], B[i + 1], B[i]], cor); };
+        const borda = function (A, cor) { for (let i = 0; i < A.length - 1; i++) linha(A[i], A[i + 1], cor); };
+        const peca = st.peca;
+        if (peca === 'cil' || peca === 'cone' || peca === 'exc') {
+          const D = ok ? d.diam : 100, H = ok ? d.alt : peca === 'cil' ? 120 : 100, d2 = peca === 'cil' ? D : ok ? (d.dmenor || 0) : 55;
+          const dx = peca === 'exc' ? (D - d2) / 2 : 0, A = anel(0, 0, 0, D / 2), B = anel(0, dx, H, d2 / 2);
+          const passo = 4;
+          for (let k = 0; k < passo; k++) {
+            const m = function (t) { return A.map(function (a, i) { return [a[0] + (B[i][0] - a[0]) * t, a[1] + (B[i][1] - a[1]) * t, H * t]; }); };
+            liga(m(k / passo), m((k + 1) / passo));
+          }
+          borda(A); borda(B);
+          const i = peca === 'exc' ? N / 4 : Math.round(N / 8), no = function (t) { return [A[i][0] + (B[i][0] - A[i][0]) * t, A[i][1] + (B[i][1] - A[i][1]) * t, H * t]; };
+          for (let k = 0; k < 8; k++) linha(no(k / 8), no((k + 1) / 8), '#f59e0b', 1.6);
+        } else if (peca === 'curva') {
+          const D = ok ? d.diam : 100, Rc = ok ? d.raio : 150, ang = d.ang > 0 && d.ang <= 180 ? d.ang : 90, partes = Math.max(1, Math.round(ang / 15)), g = ang / partes, cortes = [0];
+          for (let k = 0; k < partes; k++) cortes.push(g / 2 + g * k);
+          cortes.push(ang);
+          const secao = function (a) { const e = (a === 0 || a === ang) ? 1 : 1 / Math.cos(g / 2 * rad), l = []; for (let i = 0; i <= 28; i++) { const f = i * 2 * Math.PI / 28, x = (Rc + D / 2 * Math.cos(f)) * e; l.push([x * Math.cos(a * rad), D / 2 * Math.sin(f), x * Math.sin(a * rad)]); } return l; };
+          const S = cortes.map(secao);
+          for (let k = 0; k < S.length - 1; k++) liga(S[k], S[k + 1]);
+          S.forEach(function (x, k) { borda(x, k === 0 || k === S.length - 1 ? '#e2e8f0' : '#f59e0b'); });
+        } else if (peca === 'lobo') {
+          const R = (ok ? d.dp : 150) / 2, r = (ok ? d.diam - d.esp : 100) / 2, a = (ok ? d.ang : 90) * rad, L = ok ? d.comp : 170;
+          const meio = Math.max(R * 1.7, r / Math.sin(a) + Math.abs(R / Math.tan(a)) + r * 0.6);
+          const xs = []; for (let i = 0; i <= 24; i++) xs.push(-meio + 2 * meio * i / 24);
+          const C = xs.map(function (x) { return anel(0, 0, 0, R, 40).map(function (p) { return [x, p[0], p[1]]; }); });
+          for (let i = 0; i < C.length - 1; i++) liga(C[i], C[i + 1], 215);
+          borda(C[0]); borda(C[C.length - 1]);
+          const u = [Math.cos(a), 0, Math.sin(a)], e1 = [-Math.sin(a), 0, Math.cos(a)];
+          const pt = function (f, t) { return [t * u[0] + r * Math.cos(f) * e1[0], r * Math.sin(f), t * u[2] + r * Math.cos(f) * e1[2]]; };
+          const base = [], topo = [];
+          for (let i = 0; i <= N; i++) { const f = i * 2 * Math.PI / N, t0 = (Math.sqrt(R * R - Math.pow(r * Math.sin(f), 2)) - r * Math.cos(f) * Math.cos(a)) / Math.sin(a); base.push(pt(f, t0)); topo.push(pt(f, L)); }
+          for (let k = 0; k < 6; k++) {
+            const m = function (q) { return base.map(function (b, i) { return [b[0] + (topo[i][0] - b[0]) * q, b[1] + (topo[i][1] - b[1]) * q, b[2] + (topo[i][2] - b[2]) * q]; }); };
+            liga(m(k / 6), m((k + 1) / 6), 200);
+          }
+          borda(base, '#f59e0b'); borda(topo);
+        } else if (peca === 'quad') {
+          const A = (ok ? d.a : 160) / 2, B = (ok ? d.b : 130) / 2, R = (ok ? d.diam : 90) / 2, H = ok ? d.alt : 110;
+          const P = anel(0, 0, H, R, 24), C = [[A, B, 0], [-A, B, 0], [-A, -B, 0], [A, -B, 0]];
+          for (let q = 0; q < 4; q++) {
+            for (let k = 0; k < 6; k++) face([C[q], P[q * 6 + k], P[q * 6 + k + 1]]);
+            face([C[q], C[(q + 1) % 4], P[(q * 6 + 6) % 24]]);
+            linha(C[q], C[(q + 1) % 4]);
+            for (let k = 0; k <= 6; k += 2) linha(C[q], P[q * 6 + k], k === 0 || k === 6 ? '#f59e0b' : '#94a3b8', 0.9);
+          }
+          borda(P);
+        } else if (peca === 'funil') {
+          const a = (ok ? d.a : 160) / 2, b = (ok ? d.b : 130) / 2, c = (ok ? d.c : 70) / 2, e = (ok ? d.e : 60) / 2, H = ok ? d.alt : 100;
+          const T = [[a, b, H], [-a, b, H], [-a, -b, H], [a, -b, H]], F = [[c, e, 0], [-c, e, 0], [-c, -e, 0], [c, -e, 0]];
+          for (let q = 0; q < 4; q++) { const n = (q + 1) % 4; face([T[q], T[n], F[n], F[q]]); linha(T[q], T[n]); linha(F[q], F[n]); linha(T[q], F[q]); }
+        } else if (peca === 'dobra') {
+          const a = ok ? d.a : 60, b = ok ? d.b : 100, c = ok ? (d.c || 0) : 60, g = (ok ? d.ang : 90) * rad;
+          // perfil no plano x-z: a aba 2 fica deitada
+          const perfil = [[a * -Math.cos(g), a * Math.sin(g)], [0, 0], [b, 0]];
+          if (c > 0) perfil.push([b + c * Math.cos(g), c * Math.sin(g)]);
+          const W = Math.max(a, b, c) * 1.1;
+          for (let i = 0; i < perfil.length - 1; i++) {
+            const p = perfil[i], q = perfil[i + 1];
+            for (let k = 0; k < 6; k++) { const y0 = -W / 2 + W * k / 6, y1 = y0 + W / 6; face([[p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]]]); }
+            linha([p[0], -W / 2, p[1]], [q[0], -W / 2, q[1]]); linha([p[0], W / 2, p[1]], [q[0], W / 2, q[1]]);
+          }
+          perfil.forEach(function (p, i) { linha([p[0], -W / 2, p[1]], [p[0], W / 2, p[1]], i === 0 || i === perfil.length - 1 ? '#e2e8f0' : '#f59e0b'); });
+        }
+        // projeção isométrica e desenho de trás para a frente
+        const proj = function (p) { return [(p[1] - p[0]) * 0.8660254, (p[0] + p[1]) * 0.5 - p[2]]; };
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        itens.forEach(function (it) { it.p.forEach(function (p) { const q = proj(p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }); });
+        const e = Math.min(320 / (x1 - x0), 172 / (y1 - y0));
+        const tela = function (p) { const q = proj(p); return (180 + (q[0] - (x0 + x1) / 2) * e).toFixed(1) + ' ' + (118 + (q[1] - (y0 + y1) / 2) * e).toFixed(1); };
+        const folga = (x1 - x0) * 0.012;
+        itens.forEach(function (it) { it.z = it.p.reduce(function (s, p) { return s + p[0] + p[1] + p[2]; }, 0) / it.p.length + (it.linha ? folga : 0); });
+        itens.sort(function (a, b) { return a.z - b.z; });
+        let o = '<text x="180" y="18" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700" font-family="system-ui">Peça montada (isométrico)</text>';
+        itens.forEach(function (it) {
+          if (it.linha) { o += '<path d="M ' + it.p.map(tela).join(' L ') + '" stroke="' + it.linha + '" stroke-width="' + it.w + '" fill="none" stroke-linecap="round"/>'; return; }
+          const a = it.p[0], b = it.p[1], c = it.p[it.p.length - 1];
+          const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+          const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], m = Math.hypot(n[0], n[1], n[2]) || 1;
+          const luz = Math.abs((n[0] * 0.25 + n[1] * 0.65 + n[2] * 0.72) / m), cor = 'hsl(' + it.cor + ', 22%, ' + Math.round(20 + 40 * luz) + '%)';
+          o += '<path d="M ' + it.p.map(tela).join(' L ') + ' Z" fill="' + cor + '" stroke="' + cor + '" stroke-width="0.7" stroke-linejoin="round"/>';
+        });
+        return o + '<path d="M 20 214 L 340 214" stroke="#334155" stroke-width="1"/>';
+      }
+
+      // Simulador de dobra ao ar: faca (punção) descendo no prisma (matriz em V)
+      const telaDobra = (function () {
+        const rad = Math.PI / 180;
+        const MAT = { aco: ['Aço carbono', 450, 0.16], inox: ['Inox 304', 700, 0.2], alu: ['Alumínio', 200, 0.15] };
+        let passo = 100, timer = null;
+        // aba da 1ª dobra, presa na ponta da aba esquerda (2ª dobra do perfil U)
+        const abaPronta = function (d, b) {
+          if (!d.lip) return null;
+          const t = d.t, ro = d.ri + t, yc = (ro - d.V / 2 * Math.sin(b)) / Math.cos(b), corte = Infinity;
+          const dir = [Math.cos(b), Math.sin(b)], nor = [Math.sin(b), -Math.cos(b)], gira = (180 - d.ang) * rad;
+          const l = Math.max(Math.min(d.a1, corte) - ro * Math.tan(b), t * 0.5), comp = Math.min(d.lip, corte);
+          const ld = [0, 1].map(function (i) { return Math.cos(gira) * dir[i] - Math.sin(gira) * nor[i]; });
+          const m = [0, 1].map(function (i) { return -Math.sin(gira) * dir[i] - Math.cos(gira) * nor[i]; });
+          const O = [ro * nor[0] + l * dir[0], yc + ro * nor[1] + l * dir[1]];
+          const pts = [O, [O[0] + comp * ld[0], O[1] + comp * ld[1]], [O[0] + comp * ld[0] + t * m[0], O[1] + comp * ld[1] + t * m[1]], [O[0] + t * m[0], O[1] + t * m[1]]];
+          return pts.map(function (q) { return [-q[0], q[1]]; });
+        };
+        // verifica se a aba pronta entra dentro da faca em algum momento da descida
+        const bateNaFaca = function (d) {
+          const t = d.t, ro = d.ri + t, bf = (180 - d.ang) / 2 * rad, h = d.angF / 2 * rad, corpo = d.V * 0.55;
+          for (let k = 0; k <= 20; k++) {
+            const b = bf * k / 20, pts = abaPronta(d, b), ponta = (ro - d.V / 2 * Math.sin(b)) / Math.cos(b) - d.ri;
+            for (let i = 0; i < 4; i++) {
+              const A = pts[i], B = pts[(i + 1) % 4];
+              for (let j = 0; j <= 40; j++) {
+                const x = Math.abs(A[0] + (B[0] - A[0]) * j / 40), y = A[1] + (B[1] - A[1]) * j / 40;
+                if (x < corpo && y > ponta + x / Math.tan(h) + 0.05) return true;
+              }
+            }
+          }
+          return false;
+        };
+        const desenho = function (d, pct) {
+          const t = d.t, V = d.V, ri = d.ri, ro = ri + t, bf = (180 - d.ang) / 2 * rad, b = bf * pct / 100;
+          const yc = (ro - V / 2 * Math.sin(b)) / Math.cos(b), desce = ro - yc;
+          const corte = d.lip ? Infinity : 2.2 * V, a1 = Math.min(d.a1, corte), a2 = Math.min(d.a2, corte);
+          let meia = Math.max(V * 1.25, a1, a2), alto = 0;
+          if (d.lip) abaPronta(d, bf).forEach(function (q) { meia = Math.max(meia, Math.abs(q[0])); alto = Math.max(alto, q[1]); });
+          const e = Math.min(165 / meia, alto ? 125 / alto : 5000);
+          const X = function (x) { return (180 + x * e).toFixed(1); }, Y = function (y) { return (170 - y * e).toFixed(1); };
+          const P = function (x, y) { return X(x) + ' ' + Y(y); };
+          // prisma
+          const fundo = V / 2 / Math.tan(d.angP / 2 * rad), base = -Math.max(fundo * 1.35, V * 0.8), larg = V * 1.0;
+          let o = '<path d="M ' + [P(-larg, 0), P(-V / 2, 0), P(0, -fundo), P(V / 2, 0), P(larg, 0), P(larg, base), P(-larg, base)].join(' L ') + ' Z" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>';
+          // faca
+          const ponta = yc - ri, rp = Math.min(d.rp, ri), h = d.angF / 2 * rad, cy = ponta + rp, tx = rp * Math.cos(h), ty = cy - rp * Math.sin(h);
+          const corpo = V * 0.55, yq = ty + Math.max(0, corpo - tx) / Math.tan(h), topo = 170 / e;
+          o += '<path d="M ' + P(-corpo, topo) + ' L ' + P(-corpo, yq) + ' L ' + P(-tx, ty) + ' A ' + (rp * e).toFixed(1) + ' ' + (rp * e).toFixed(1) + ' 0 0 0 ' + P(tx, ty) + ' L ' + P(corpo, yq) + ' L ' + P(corpo, topo) + ' Z" fill="#64748b" stroke="#f8fafc" stroke-width="1.5"/>';
+          // chapa
+          const dir = [Math.cos(b), Math.sin(b)], nor = [Math.sin(b), -Math.cos(b)];
+          const L = function (a) { return Math.max(a - ro * Math.tan(b), t * 0.5); };
+          const ponto = function (lado, raio, dist) { return P(lado * (raio * nor[0] + dist * dir[0]), yc + raio * nor[1] + dist * dir[1]); };
+          const arco = function (raio, sw) { return ' A ' + (raio * e).toFixed(1) + ' ' + (raio * e).toFixed(1) + ' 0 0 ' + sw + ' '; };
+          o += '<path d="M ' + ponto(-1, ro, L(a1)) + ' L ' + ponto(-1, ro, 0) + arco(ro, 0) + ponto(1, ro, 0) + ' L ' + ponto(1, ro, L(a2)) +
+            ' L ' + ponto(1, ri, L(a2)) + ' L ' + ponto(1, ri, 0) + arco(ri, 1) + ponto(-1, ri, 0) + ' L ' + ponto(-1, ri, L(a1)) + ' Z" fill="' + (d.bate ? '#ef4444' : '#f59e0b') + '" stroke="#fde68a" stroke-width="1"/>';
+          const aba = abaPronta(d, b);
+          if (aba) o += '<path d="M ' + aba.map(function (q) { return P(q[0], q[1]); }).join(' L ') + ' Z" fill="' + (d.bate ? '#ef4444' : '#f59e0b') + '" stroke="#fde68a" stroke-width="1"/>';
+          const txt = function (x, y, cor, tam, s, anc) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anc || 'middle') + '" fill="' + cor + '" font-size="' + tam + '" font-weight="700" font-family="system-ui" paint-order="stroke" stroke="#0f172a" stroke-width="3">' + s + '</text>'; };
+          // cota do V
+          const yv = Y(base * 0.78);
+          o += '<path d="M ' + X(-V / 2) + ' ' + Y(0) + ' L ' + X(-V / 2) + ' ' + yv + ' M ' + X(V / 2) + ' ' + Y(0) + ' L ' + X(V / 2) + ' ' + yv + '" stroke="#94a3b8" stroke-dasharray="3 2" fill="none"/>' +
+            '<path d="M ' + X(-V / 2) + ' ' + yv + ' L ' + X(V / 2) + ' ' + yv + '" stroke="#38bdf8" stroke-width="1.5"/>' + txt(180, +yv - 4, '#38bdf8', 11, 'V ' + fmtV(V, 1));
+          const ang = 180 - 2 * b / rad;
+          o += txt(12, 20, '#f59e0b', 13, 'ângulo ' + fmtV(ang, 0) + '°', 'start') + txt(12, 38, '#4ade80', 11, 'faca desceu ' + fmtV(Math.max(0, desce), 1) + ' mm', 'start') +
+            txt(348, 20, '#cbd5e1', 11, 'faca ' + d.angF + '° R' + fmtV(d.rp, 1), 'end') + txt(348, 36, '#cbd5e1', 11, 'prisma ' + d.angP + '°', 'end');
+          return o;
+        };
+        const avisos = function (d) {
+          const l = [];
+          if (d.angF > d.ang) l.push(['erro', 'A faca de ' + d.angF + '° bate na peça antes de chegar em ' + fmtV(d.ang) + '°. Use faca mais fechada.']);
+          if (d.angP > d.ang) l.push(['erro', 'O prisma de ' + d.angP + '° não deixa fechar até ' + fmtV(d.ang) + '°.']);
+          const menor = Math.min(d.a1, d.a2);
+          if (d.naFaca) l.push(['erro', 'A aba já dobrada (' + fmtV(d.lip) + ' mm) bate na faca. Aumente o fundo, mude a ordem ou use faca pescoço de ganso.']);
+          if (menor < d.abaMin) l.push(['erro', 'Aba de ' + fmtV(menor) + ' mm é curta: cai dentro do V. Mínima ≈ ' + fmtV(d.abaMin, 1) + ' mm.']);
+          if (d.V < 6 * d.t) l.push(['atencao', 'V pequeno para essa espessura: força alta, pode marcar ou trincar.']);
+          if (d.V > 12 * d.t) l.push(['atencao', 'V grande para essa espessura: o raio fica grande.']);
+          if (d.rp > d.V / 4) l.push(['atencao', 'Raio da faca grande para esse V.']);
+          if (!l.length) l.push(['ok', 'Faca, prisma e abas compatíveis.']);
+          return l;
+        };
+        const dados = function (v, st) {
+          const le = function (k) { return lerProc(v, k); };
+          const m = MAT[st.mat] || MAT.aco, t0 = le('esp'), ex = t0 === null;
+          const t = ex ? 2 : t0, ou = function (k, padrao) { const x = le(k); return x === null ? padrao : x; };
+          const d = { ex: ex, t: t, V: ou('v', 8 * t), rp: ou('rp', 1), a1: ou('a1', 50), a2: ou('a2', 50), comp: ou('comp', 1000), ang: ou('ang', 90), angF: Number(st.angF || 88), angP: Number(st.angP || 88), mat: m[0] };
+          d.peca = st.peca || 'uma';
+          if (d.peca !== 'uma') d.a3 = ou('a3', 50);
+          if (d.peca !== 'uma' && !(d.a3 > 0)) { d.erro = 'Use somente valores maiores que zero.'; return d; }
+          if (['t', 'V', 'rp', 'a1', 'a2', 'comp', 'ang'].some(function (k) { return !(d[k] > 0); })) { d.erro = 'Use somente valores maiores que zero.'; return d; }
+          if (d.ang < 30 || d.ang > 179) { d.erro = 'Ângulo da peça: de 30° a 179°.'; return d; }
+          if (d.V <= 2 * t) { d.erro = 'O V do prisma precisa ser bem maior que a espessura.'; return d; }
+          if (d.t > 50 || d.V > 1000) { d.erro = 'Medida fora do normal: confira a espessura e o V.'; return d; }
+          d.ri = Math.max(d.rp, m[2] * d.V);
+          const b = (180 - d.ang) / 2 * rad, ro = d.ri + t;
+          d.desce = ro - (ro - d.V / 2 * Math.sin(b)) / Math.cos(b);
+          d.forca = 1.42 * m[1] * d.comp * t * t / d.V / 9806.65;
+          d.abaMin = 0.77 * d.V;
+          const K = d.ri / t < 1 ? 0.33 : d.ri / t < 3 ? 0.4 : 0.5, gira = (180 - d.ang) * rad;
+          d.desconto = d.ang >= 60 ? 2 * Math.tan(gira / 2) * ro - gira * (d.ri + K * t) : null;
+          const abas = [d.a1, d.a2, d.a3], dois = d.peca !== 'uma';
+          d.corte = d.desconto === null ? null : dois ? abas[0] + abas[1] + abas[2] - 2 * d.desconto : d.a1 + d.a2 - d.desconto;
+          // o que fica de cada lado da faca em cada dobra
+          if (d.peca === 'u1') d.a2 = abas[1] + abas[2] - (d.desconto || 0);
+          if (d.peca === 'u2') { d.a1 = abas[1]; d.a2 = abas[2]; d.lip = abas[0]; d.naFaca = bateNaFaca(d); }
+          d.bate = d.angF > d.ang || d.angP > d.ang || !!d.naFaca;
+          return d;
+        };
+        return {
+          y0: function () { return 300; },
+          sel: function () {
+            const angs = ['90', '88', '86', '85', '60', '45', '30'].map(function (a) { return [a, a + '°']; });
+            return [['peca', 'Peça', [['uma', 'Uma dobra'], ['u1', 'Perfil U: 1ª dobra'], ['u2', 'Perfil U: 2ª dobra']]], ['mat', 'Material', Object.keys(MAT).map(function (k) { return [k, MAT[k][0]]; })], ['angF', 'Ângulo da faca', angs], ['angP', 'Ângulo do prisma', angs]];
+          },
+          campos: function (st) { const u = st.peca && st.peca !== 'uma'; return [['esp', 'Espessura da chapa', ' mm'], ['v', 'Prisma: abertura V', ' mm'], ['rp', 'Faca: raio da ponta', ' mm'], ['a1', 'Aba 1 (por fora)', ' mm'], ['a2', u ? 'Fundo do U (por fora)' : 'Aba 2 (por fora)', ' mm']].concat(u ? [['a3', 'Aba 3 (por fora)', ' mm']] : [], [['comp', 'Comprimento da dobra', ' mm'], ['ang', 'Ângulo da peça', '°']]); },
+          dados: dados,
+          pronto: function (d) { return !d.ex && !d.erro; },
+          res: function (d) {
+            const ok = !d.ex && !d.erro, mm = function (x) { return ok && x !== null ? fmtV(x, 1) + ' mm' : '-'; };
+            return [['Força necessária', ok ? fmtV(d.forca, 1) + ' t' : '-'], ['Raio interno que forma', mm(d.ri)], ['Aba mínima', mm(d.abaMin)], ['Descida da faca', mm(d.desce)], ['Cortar a chapa com', mm(d.corte)], ['Desconto da dobra', mm(d.desconto)], ['V recomendado (8 × esp.)', mm(8 * d.t)]];
+          },
+          resumo: function (d) { return 'Dobra ' + fmtV(d.t) + ' mm, V ' + fmtV(d.V) + ', ' + fmtV(d.ang) + '°'; },
+          extra: function (area, vals, st) {
+            if (timer) { clearInterval(timer); timer = null; }
+            const d = dados(vals, st);
+            if (d.erro) { area.insertAdjacentHTML('beforeend', '<div class="dica-campo">' + d.erro + '</div>'); return; }
+            const cor = { erro: '#f87171', atencao: '#fbbf24', ok: '#4ade80' }, icone = { erro: '⛔ ', atencao: '⚠️ ', ok: '✅ ' };
+            area.insertAdjacentHTML('beforeend', '<div class="field-group" id="simDobra"><label>Simulação' + (d.ex ? ' (exemplo: digite a espessura)' : '') + '</label>' +
+              '<svg id="simSvg" viewBox="0 0 360 270" style="width:100%;display:block;background:#0f172a;border-radius:10px"></svg>' +
+              '<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button type="button" id="simPlay" class="nav-item" style="width:auto;white-space:nowrap;background:#f59e0b;color:#0f172a;font-weight:700">▶ Dobrar</button>' +
+              '<input type="range" id="simRange" min="0" max="100" value="' + passo + '" style="flex:1" aria-label="Descida da faca"></div>' +
+              avisos(d).map(function (a) { return '<div style="margin-top:6px;font-size:13px;color:' + cor[a[0]] + '">' + icone[a[0]] + a[1] + '</div>'; }).join('') + '</div>');
+            const svg = area.querySelector('#simSvg'), rg = area.querySelector('#simRange');
+            const pinta = function () { svg.innerHTML = desenho(d, passo); rg.value = passo; };
+            rg.addEventListener('input', function () { if (timer) { clearInterval(timer); timer = null; } passo = Number(rg.value); pinta(); });
+            area.querySelector('#simPlay').addEventListener('click', function () {
+              if (timer) clearInterval(timer);
+              passo = 0; pinta();
+              timer = setInterval(function () { passo = Math.min(100, passo + 2); pinta(); if (passo >= 100 || !svg.isConnected) { clearInterval(timer); timer = null; } }, 40);
+            });
+            pinta();
+          },
+          svg: function (d, st, h) {
+            if (d.erro) return h.txt(180, 150, '#f87171', 12, d.erro, 'middle');
+            return h.txt(180, 16, '#e2e8f0', 12, 'Dobra ao ar — posição final' + (d.ex ? ' (exemplo)' : ''), 'middle') + '<g transform="translate(0,24)">' + desenho(d, 100) + '</g>';
+          },
+          info: function () { return 'Como usar — Simulador de Dobra\n\n1. Escolha o material e os ângulos da faca e do prisma.\n2. Digite a espessura, o V do prisma, o raio da faca, as abas e o comprimento.\n3. Toque em Dobrar ou arraste a barra para ver a faca descer.\n\nCampos vazios usam: V = 8 × espessura, raio 1, abas 50, comprimento 1000 e ângulo 90°.\n\nAs abas são medidas por fora. Ângulo da peça é o que fica entre as abas.\n\nSão contas de referência para dobra ao ar: força com resistência média do material, raio ≈ 15 a 20% do V e aba mínima ≈ 77% do V (para 90°). A chapa volta um pouco (retorno elástico): dobre um teste e confira a tabela e o limite da sua dobradeira e das ferramentas.'; }
+        };
+      })();
+
+      // Dobradeira: programa com várias dobras, simulação passo a passo e ordem sem colisão
+      const telaCNC = (function () {
+        const rad = Math.PI / 180;
+        const MAT = { aco: ['Aço carbono', 450, 0.16], inox: ['Inox 304', 700, 0.2], alu: ['Alumínio', 200, 0.15] };
+        let pct = 100, timer = null;
+        const dados = function (v, st) {
+          const N = Number(st.n || 3), le = function (k) { return lerProc(v, k); }, ou = function (k, x) { const y = le(k); return y === null ? x : y; };
+          const m = MAT[st.mat] || MAT.aco, t0 = le('esp');
+          const d = { N: N, t: t0 === null ? 2 : t0, faca: st.faca, angF: Number(st.angF || 88), angP: Number(st.angP || 88) };
+          d.V = ou('v', 8 * d.t); d.rp = ou('rp', 1); d.comp = ou('comp', 1000); d.Hf = ou('hf', 120); d.Wf = ou('wf', 26);
+          d.L = []; for (let i = 1; i <= N + 1; i++) d.L.push(le('l' + i));
+          d.A = []; for (let i = 1; i <= N; i++) d.A.push(ou('a' + i, 90));
+          d.S = []; for (let i = 1; i <= N; i++) d.S.push(st.dir[i] === -1 ? -1 : 1);
+          d.falta = t0 === null || d.L.some(function (x) { return x === null; });
+          if ([d.t, d.V, d.rp, d.comp, d.Hf, d.Wf].concat(d.A, d.L.filter(function (x) { return x !== null; })).some(function (x) { return !(x > 0); })) { d.erro = 'Use somente valores maiores que zero.'; return d; }
+          if (d.A.some(function (a) { return a < 30 || a > 179; })) { d.erro = 'Ângulo de cada dobra: de 30° a 179°.'; return d; }
+          if (d.V <= 2 * d.t || d.t > 50 || d.V > 1000) { d.erro = 'Confira a espessura e o V do prisma.'; return d; }
+          d.ri = Math.max(d.rp, m[2] * d.V);
+          d.forca = 1.42 * m[1] * d.comp * d.t * d.t / d.V / 9806.65;
+          // campos vazios: desenha com valores de exemplo, sem dar resultado
+          d.vazio = d.L.map(function (x) { return x === null; });
+          d.ex = d.falta;
+          d.L = d.L.map(function (x) { return x === null ? 50 : x; });
+          const K = d.ri / d.t < 1 ? 0.33 : d.ri / d.t < 3 ? 0.4 : 0.5;
+          d.desc = d.A.map(function (a) { const g = (180 - Math.max(a, 60)) * rad; return 2 * Math.tan(g / 2) * (d.ri + d.t) - g * (d.ri + K * d.t); });
+          d.plano = d.L.map(function (x, i) { return x - (i > 0 ? d.desc[i - 1] / 2 : 0) - (i < N ? d.desc[i] / 2 : 0); });
+          if (d.plano.some(function (x) { return x <= 0; })) { d.erro = 'Alguma aba está curta demais para esse V.'; return d; }
+          d.total = d.plano.reduce(function (a, b) { return a + b; }, 0);
+          // medidas na linha média
+          d.M = d.L.map(function (x, i) { return Math.max(x - (i > 0 ? d.t / 2 : 0) - (i < N ? d.t / 2 : 0), 0.5); });
+          d.ok = true;
+          return d;
+        };
+        // um lado da chapa a partir da dobra b: lista de pontos no quadro do lado direito
+        const ladoDe = function (d, b, lado, feitas, beta, y0) {
+          const pts = [[0, y0]]; let x = 0, y = y0, h = beta;
+          let seg = lado > 0 ? b + 1 : b;
+          while (seg >= 0 && seg <= d.N) {
+            x += d.M[seg] * Math.cos(h); y += d.M[seg] * Math.sin(h); pts.push([x, y]);
+            const dob = lado > 0 ? seg : seg - 1;
+            if (dob >= 0 && dob < d.N && feitas & (1 << dob)) h += d.S[dob] * d.S[b] * (180 - d.A[dob]) * rad;
+            seg += lado;
+          }
+          return pts;
+        };
+        // frente = 1: abas depois da dobra ficam do lado direito; -1: peça virada de ponta
+        const forma = function (d, b, feitas, frente, q) {
+          const beta = (180 - d.A[b]) / 2 * rad * q, y0 = d.t / 2 - d.V / 2 * Math.tan(beta);
+          const dir = ladoDe(d, b, 1, feitas, beta, y0), esq = ladoDe(d, b, -1, feitas, beta, y0);
+          const gira = function (l, sx) { return l.map(function (p) { return [p[0] * sx, p[1]]; }); };
+          return { y0: y0, beta: beta, dir: gira(dir, frente), esq: gira(esq, -frente), ponta: y0 + d.t / 2 / Math.cos(beta) };
+        };
+        const ferramentas = function (d, ponta) {
+          const h = d.angF / 2 * rad, W = d.Wf, H = d.Hf, c = 1 / Math.tan(h), a = W * 0.22;
+          let faca;
+          if (d.faca === 'ganso') faca = [[0, 0], [a, a * c], [0, H * 0.22], [-W * 0.8, H * 0.42], [-W * 0.8, H * 0.65], [W * 0.5, H * 0.88], [W * 0.5, H], [-W * 0.7, H], [-W * 1.5, H * 0.65], [-W * 1.5, H * 0.42], [-W * 0.5, H * 0.2], [-a, a * c]];
+          else { const q = Math.min(W / 2 * c, H); faca = [[0, 0], [W / 2, q], [W / 2, H], [-W / 2, H], [-W / 2, q]]; }
+          faca = faca.map(function (p) { return [p[0], p[1] + ponta]; });
+          const mesa = [[-30, ponta + H], [30, ponta + H], [30, ponta + H + 120], [-30, ponta + H + 120]];
+          const fundo = d.V / 2 / Math.tan(d.angP / 2 * rad), base = -Math.max(fundo * 1.4, 50), L = Math.max(d.V, 20);
+          const prisma = [[-L, 0], [-d.V / 2, 0], [0, -fundo], [d.V / 2, 0], [L, 0], [L, base], [-L, base]];
+          return { faca: faca, mesa: mesa, prisma: prisma, base: base };
+        };
+        const dentro = function (p, pol) {
+          let c = false;
+          for (let i = 0, j = pol.length - 1; i < pol.length; j = i++) if ((pol[i][1] > p[1]) !== (pol[j][1] > p[1]) && p[0] < (pol[j][0] - pol[i][0]) * (p[1] - pol[i][1]) / (pol[j][1] - pol[i][1]) + pol[i][0]) c = !c;
+          return c;
+        };
+        const bate = function (d, b, feitas, frente) {
+          const livre = Math.max(d.V * 0.75, 2.5 * d.t);
+          for (let k = 0; k <= 12; k++) {
+            const f = forma(d, b, feitas, frente, k / 12), fer = ferramentas(d, f.ponta);
+            const lados = [f.dir, f.esq];
+            for (let l = 0; l < 2; l++) for (let i = 0; i < lados[l].length - 1; i++) {
+              const A = lados[l][i], B = lados[l][i + 1], comp = Math.hypot(B[0] - A[0], B[1] - A[1]), n = Math.max(2, Math.ceil(comp / 2));
+              const nx = -(B[1] - A[1]) / (comp || 1), ny = (B[0] - A[0]) / (comp || 1);
+              for (let j = 0; j <= n; j++) {
+                const x = A[0] + (B[0] - A[0]) * j / n, y = A[1] + (B[1] - A[1]) * j / n;
+                if (Math.hypot(x, y - f.y0) < livre) continue;
+                for (let lado = -1; lado <= 1; lado += 2) {
+                  const p = [x + nx * lado * d.t * 0.45, y + ny * lado * d.t * 0.45];
+                  if (dentro(p, fer.faca)) return 'faca';
+                  if (dentro(p, fer.mesa)) return 'máquina';
+                  if (p[1] < -d.t && dentro(p, fer.prisma)) return 'prisma';
+                }
+              }
+            }
+          }
+          return '';
+        };
+        const alcance = function (d, b, feitas, f) { const g = forma(d, b, feitas, f, 0), l = g.dir[1][0] > 0 ? g.dir : g.esq; return Math.max.apply(null, l.map(function (p) { return p[0]; })); };
+        const curto = function (d, b, feitas) { return alcance(d, b, feitas, -1) < alcance(d, b, feitas, 1) ? -1 : 1; };
+        // procura uma ordem em que nenhuma dobra bate
+        const sugerir = function (d) {
+          const falha = {};
+          const vai = function (feitas) {
+            if (feitas === (1 << d.N) - 1) return [];
+            if (falha[feitas]) return null;
+            const meio = [];
+            // primeiro as dobras das pontas
+            for (let i = 0; i < d.N; i++) if (!(feitas & (1 << i))) meio.push(i);
+            meio.sort(function (a, b) { return Math.min(a, d.N - 1 - a) - Math.min(b, d.N - 1 - b); });
+            for (let i = 0; i < meio.length; i++) for (let j = 0; j < (d.faca === 'ganso' ? 2 : 1); j++) {
+              const b = meio[i], fr = curto(d, b, feitas) * (j ? -1 : 1);
+              if (bate(d, b, feitas, fr)) continue;
+              const resto = vai(feitas | (1 << b));
+              if (resto) return [[b, fr]].concat(resto);
+            }
+            falha[feitas] = true;
+            return null;
+          };
+          return vai(0);
+        };
+        const programa = function (d, st) {
+          const seq = [];
+          for (let k = 0; k < d.N; k++) seq.push(st.seq[k] !== undefined && st.seq[k] < d.N ? st.seq[k] : k);
+          let feitas = 0;
+          return seq.map(function (b, k) {
+            // sem ordem sugerida: lado mais curto no batente
+            let fr = d.faca === 'ganso' && st.lado[k] ? st.lado[k] : curto(d, b, feitas);
+            let erro = bate(d, b, feitas, fr);
+            if (erro && d.faca === 'ganso' && !bate(d, b, feitas, -fr)) { fr = -fr; erro = ''; }
+            const plana = forma(d, b, feitas, fr, 0), fim = forma(d, b, feitas, fr, 1);
+            // batente: encosta no lado de trás (direita da tela)
+            const tras = plana.dir[1][0] > 0 ? plana.dir : plana.esq;
+            const X = Math.max.apply(null, tras.map(function (p) { return p[0]; })) + d.desc[b] / 4;
+            const beta = (180 - d.A[b]) / 2 * rad, ro = d.ri + d.t, Y = ro - (ro - d.V / 2 * Math.sin(beta)) / Math.cos(beta);
+            const passo = { b: b, fr: fr, feitas: feitas, erro: erro, X: X, Y: Y, virar: d.S[b] < 0, dup: seq.indexOf(b) !== k };
+            feitas |= 1 << b;
+            return passo;
+          });
+        };
+        const cena = function (d, ps, q) {
+          const f = forma(d, ps.b, ps.feitas, ps.fr, q), fer = ferramentas(d, f.ponta), fim = forma(d, ps.b, ps.feitas, ps.fr, 1);
+          const todos = fim.dir.concat(fim.esq, forma(d, ps.b, ps.feitas, ps.fr, 0).dir, forma(d, ps.b, ps.feitas, ps.fr, 0).esq);
+          let mx = d.V * 1.6, top = d.V * 2.5;
+          todos.forEach(function (p) { mx = Math.max(mx, Math.abs(p[0])); top = Math.max(top, p[1]); });
+          top = Math.min(top * 1.1, d.Hf + 40);
+          const baixo = Math.min(fer.base, Math.min.apply(null, todos.map(function (p) { return p[1]; })));
+          const e = Math.min(170 / (mx * 1.06), 236 / (top - baixo));
+          const P = function (p) { return (180 + p[0] * e).toFixed(1) + ' ' + (32 + (top - p[1]) * e).toFixed(1); };
+          const pol = function (l, fill, stroke) { return '<path d="M ' + l.map(P).join(' L ') + ' Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2" stroke-linejoin="round"/>'; };
+          const chapa = f.esq.slice().reverse().concat(f.dir.slice(1));
+          let o = pol(fer.prisma, '#475569', '#cbd5e1') + pol(fer.faca, '#64748b', '#f8fafc') + pol(fer.mesa, '#334155', '#94a3b8');
+          o += '<path d="M ' + chapa.map(P).join(' L ') + '" fill="none" stroke="' + (ps.erro ? '#ef4444' : '#f59e0b') + '" stroke-width="' + Math.max(2.5, d.t * e).toFixed(1) + '" stroke-linejoin="round"/>';
+          const txt = function (x, y, cor, tam, t, anc) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anc || 'start') + '" fill="' + cor + '" font-size="' + tam + '" font-weight="700" font-family="system-ui" paint-order="stroke" stroke="#0f172a" stroke-width="3">' + t + '</text>'; };
+          return o + txt(10, 16, '#f59e0b', 12, 'Dobra ' + (ps.b + 1) + ' • ' + fmtV(180 - 2 * f.beta / rad, 0) + '°') + txt(350, 16, '#38bdf8', 12, 'X ' + fmtV(ps.X, 1) + '  Y ' + fmtV(ps.Y, 1), 'end') +
+            (ps.virar ? txt(10, 286, '#e879f9', 11, '↻ vire a chapa') : '') + txt(350, 286, '#94a3b8', 10, 'batente →', 'end');
+        };
+        const perfilFinal = function (d, y, alt) {
+          let x = 0, yy = 0, h = 0; const pts = [[0, 0]];
+          for (let i = 0; i <= d.N; i++) { x += d.L[i] * Math.cos(h); yy += d.L[i] * Math.sin(h); pts.push([x, yy]); if (i < d.N) h += d.S[i] * (180 - d.A[i]) * rad; }
+          const xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+          const x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+          const e = Math.min(280 / Math.max(x1 - x0, 1), (alt - 40) / Math.max(y1 - y0, 1));
+          const T = function (p) { return [180 + (p[0] - (x0 + x1) / 2) * e, y + alt / 2 - (p[1] - (y0 + y1) / 2) * e]; };
+          const q = pts.map(T);
+          let o = '<path d="M ' + q.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L ') + '" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>';
+          const txt = function (x, y, cor, t) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="' + cor + '" font-size="11" font-weight="700" font-family="system-ui" paint-order="stroke" stroke="#0f172a" stroke-width="3.5">' + t + '</text>'; };
+          for (let i = 0; i <= d.N; i++) o += txt((q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2 - 6, '#e2e8f0', d.vazio[i] ? '?' : fmtV(d.L[i]));
+          for (let i = 1; i <= d.N; i++) o += '<circle cx="' + q[i][0] + '" cy="' + q[i][1] + '" r="8" fill="#0f172a" stroke="#38bdf8"/>' + txt(q[i][0], q[i][1] + 4, '#38bdf8', String(i));
+          return o;
+        };
+        const botao = 'class="nav-item" style="width:auto;white-space:nowrap;background:#f59e0b;color:#0f172a;font-weight:700"';
+        return {
+          y0: function () { return 300; },
+          sel: function (st) {
+            const angs = ['90', '88', '86', '85', '60', '45', '30'].map(function (a) { return [a, a + '°']; });
+            return [['n', 'Quantidade de dobras', ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'].map(function (a) { return [a, a]; })], ['mat', 'Material', Object.keys(MAT).map(function (k) { return [k, MAT[k][0]]; })],
+              ['faca', 'Tipo de faca', [['reta', 'Reta'], ['ganso', 'Pescoço de ganso']]], ['angF', 'Ângulo da faca', angs], ['angP', 'Ângulo do prisma', angs]];
+          },
+          campos: function (st) {
+            const N = Number(st.n || 3), c = [];
+            for (let i = 1; i <= N; i++) { c.push(['l' + i, 'Medida ' + i, '']); c.push(['a' + i, 'Grau ' + i, '°']); }
+            c.push(['l' + (N + 1), 'Medida ' + (N + 1), '']);
+            return c.concat([['esp', 'Espessura', ' mm'], ['v', 'Prisma V', ' mm'], ['rp', 'Raio da faca', ' mm'], ['comp', 'Comprimento', ' mm'], ['hf', 'Altura da faca', ' mm'], ['wf', 'Largura da faca', ' mm']]);
+          },
+          dados: dados,
+          pronto: function (d) { return !!d.ok && !d.ex; },
+          res: function (d, st) {
+            const ok = !!d.ok && !d.ex;
+            const r = [['Cortar a chapa com', ok ? fmtV(d.total, 1) + ' mm' : '-'], ['Força por dobra', ok ? fmtV(d.forca, 1) + ' t' : '-']];
+            if (ok) programa(d, st).forEach(function (p, k) { r.push(['Passo ' + (k + 1) + ': dobra ' + (p.b + 1), 'X ' + fmtV(p.X, 1) + ' | Y ' + fmtV(p.Y, 1) + ' | ' + fmtV(d.A[p.b]) + '°' + (p.erro ? ' ⛔' : '')]); });
+            return r;
+          },
+          resumo: function (d) { return d.N + ' dobras, ' + d.L.join(' + ') + ', esp. ' + fmtV(d.t); },
+          extra: function (area, vals, st) {
+            if (timer) { clearInterval(timer); timer = null; }
+            const d = dados(vals, st), N = d.N;
+            const grupo = function (k) { const e = area.querySelector('[data-field="' + k + '"]'); const g = e.closest('.field-group'); g.style.margin = '0'; g.querySelector('label').style.display = 'none'; return g; };
+            const cel = function (t) { const e = document.createElement('div'); e.style.cssText = 'font-size:12px;color:#94a3b8;align-self:center;text-align:center'; e.innerHTML = t; return e; };
+            const tab = document.createElement('div'); tab.id = 'cncTabela';
+            tab.style.cssText = 'display:grid;grid-template-columns:24px minmax(0,1.3fr) minmax(0,1fr) 62px;gap:6px;margin:6px 0 10px';
+            ['Nº', 'Medida (mm)', 'Grau', 'Sentido'].forEach(function (t) { tab.appendChild(cel(t)); });
+            for (let i = 1; i <= N + 1; i++) {
+              tab.appendChild(cel('<b>' + i + '</b>')); tab.appendChild(grupo('l' + i));
+              if (i <= N) {
+                tab.appendChild(grupo('a' + i));
+                const s = document.createElement('select'); s.className = 'tol-select'; s.id = 'cncDir' + i; s.setAttribute('aria-label', 'Sentido da dobra ' + i);
+                s.innerHTML = '<option value="1">↑</option><option value="-1">↓</option>'; s.value = String(st.dir[i] === -1 ? -1 : 1);
+                s.addEventListener('change', function () { st.dir[i] = Number(s.value); renderInputs(); renderResults(); });
+                tab.appendChild(s);
+              } else { tab.appendChild(cel('fim')); tab.appendChild(cel('')); }
+            }
+            const outros = document.createElement('div'); outros.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px';
+            ['esp', 'v', 'rp', 'comp', 'hf', 'wf'].forEach(function (k) { const g = grupo(k); g.querySelector('label').style.display = ''; outros.appendChild(g); });
+            area.querySelectorAll('.field-group, .tol-preset-row').forEach(function (e) { if (!e.querySelector('select') && !e.querySelector('[data-field]') && !outros.contains(e) && !tab.contains(e)) e.remove(); });
+            area.appendChild(tab); area.appendChild(outros);
+            const caixa = document.createElement('div'); caixa.className = 'field-group'; caixa.id = 'cncSim'; area.appendChild(caixa);
+            if (d.erro || !d.ok) { caixa.innerHTML = '<div class="dica-campo">' + (d.erro || 'Confira os valores digitados.') + '</div>'; return; }
+            // desenho da peça logo acima da tabela, atualiza a cada tecla
+            const previa = document.createElement('div'); previa.id = 'cncPrevia';
+            previa.innerHTML = '<svg viewBox="0 0 360 150" style="width:100%;display:block;background:#0f172a;border-radius:10px">' + perfilFinal(d, 0, 150) + '</svg>' +
+              (d.ex ? '<div class="dica-campo">Exemplo: o que está vazio (?) foi desenhado com 50 mm e espessura 2.</div>' : '');
+            area.insertBefore(previa, tab);
+            const prog = programa(d, st);
+            if (st.passo >= N) st.passo = 0;
+            const ps = prog[st.passo];
+            const ordem = prog.map(function (p, k) {
+              let o = ''; for (let i = 0; i < N; i++) o += '<option value="' + i + '"' + (i === p.b ? ' selected' : '') + '>Dobra ' + (i + 1) + '</option>';
+              return '<div><div style="font-size:11px;color:' + (p.erro || p.dup ? '#f87171' : '#94a3b8') + '">Passo ' + (k + 1) + (p.erro ? ' ⛔' : p.dup ? ' repetida' : ' ✅') + '</div><select class="tol-select cncOrdem" data-k="' + k + '">' + o + '</select></div>';
+            }).join('');
+            const ruins = prog.filter(function (p) { return p.erro; }), rep = prog.some(function (p) { return p.dup; });
+            const menor = Math.min.apply(null, d.L), avisos = [];
+            if (rep) avisos.push('⛔ Há dobra repetida na ordem.');
+            ruins.forEach(function (p) { avisos.push('⛔ Passo ' + (prog.indexOf(p) + 1) + ': a peça bate ' + (p.erro === 'prisma' ? 'no prisma.' : 'na ' + p.erro + '.')); });
+            if (menor < 0.77 * d.V) avisos.push('⚠️ Aba de ' + fmtV(menor) + ' mm é menor que a mínima (' + fmtV(0.77 * d.V, 1) + ' mm) para V ' + fmtV(d.V) + '.');
+            if (d.A.some(function (a) { return a < d.angF || a < d.angP; })) avisos.push('⛔ Há dobra mais fechada que a faca ou o prisma.');
+            if (!avisos.length) avisos.push('✅ Nenhuma colisão nessa ordem.');
+            if (d.ex) avisos.unshift('⚠️ Simulação de exemplo: preencha a espessura e todas as medidas.');
+            caixa.innerHTML = '<label>Ordem das dobras</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">' + ordem + '</div>' +
+              '<button type="button" id="cncSugerir" ' + botao.replace('width:auto', 'width:100%;text-align:center;margin-top:8px') + '>🔀 Sugerir ordem sem bater</button>' +
+              '<div id="cncMsg" class="dica-campo"></div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px"><button type="button" id="cncAnt" ' + botao + '>◀</button><b style="color:#e2e8f0">Passo ' + (st.passo + 1) + ' de ' + N + '</b><button type="button" id="cncProx" ' + botao + '>▶</button></div>' +
+              '<svg id="cncSvg" viewBox="0 0 360 292" style="width:100%;display:block;background:#0f172a;border-radius:10px"></svg>' +
+              '<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button type="button" id="cncPlay" ' + botao + '>▶ Dobrar</button><input type="range" id="cncRange" min="0" max="100" value="' + pct + '" style="flex:1" aria-label="Descida da faca"></div>' +
+              avisos.map(function (a) { return '<div style="margin-top:6px;font-size:13px;color:' + (a[0] === '✅' ? '#4ade80' : a[0] === '⚠' ? '#fbbf24' : '#f87171') + '">' + a + '</div>'; }).join('');
+            const svg = caixa.querySelector('#cncSvg'), rg = caixa.querySelector('#cncRange');
+            const pinta = function () { svg.innerHTML = cena(d, ps, pct / 100); rg.value = pct; };
+            const para = function () { if (timer) { clearInterval(timer); timer = null; } };
+            rg.addEventListener('input', function () { para(); pct = Number(rg.value); pinta(); });
+            caixa.querySelector('#cncPlay').addEventListener('click', function () { para(); pct = 0; pinta(); timer = setInterval(function () { pct = Math.min(100, pct + 2); pinta(); if (pct >= 100 || !svg.isConnected) para(); }, 40); });
+            const muda = function (k) { para(); st.passo = (k + N) % N; pct = 100; renderInputs(); };
+            caixa.querySelector('#cncAnt').addEventListener('click', function () { muda(st.passo - 1); });
+            caixa.querySelector('#cncProx').addEventListener('click', function () { muda(st.passo + 1); });
+            caixa.querySelectorAll('.cncOrdem').forEach(function (s) { s.addEventListener('change', function () { st.seq = prog.map(function (p) { return p.b; }); st.seq[Number(s.getAttribute('data-k'))] = Number(s.value); st.lado = []; renderInputs(); renderResults(); }); });
+            caixa.querySelector('#cncSugerir').addEventListener('click', function () {
+              const o = sugerir(d);
+              if (!o) { caixa.querySelector('#cncMsg').innerHTML = '<b style="color:#f87171">Não achei ordem sem colisão com essa ferramenta.</b> Tente faca pescoço de ganso, V menor ou revise as medidas.'; return; }
+              st.seq = o.map(function (x) { return x[0]; }); st.lado = o.map(function (x) { return x[1]; }); st.passo = 0; renderInputs(); renderResults();
+            });
+            pinta();
+          },
+          svg: function (d, st, h) {
+            if (!d.ok) return h.txt(180, 150, '#94a3b8', 11, d.erro || 'Confira os valores', 'middle');
+            return h.txt(180, 18, '#e2e8f0', 12, d.ex ? 'Exemplo – preencha os campos com ?' : 'Perfil pronto (números = dobras)', 'middle') + perfilFinal(d, 24, 270);
+          },
+          info: function () { return 'Como usar — Dobradeira com várias dobras\n\n1. Escolha a quantidade de dobras.\n2. Em cada linha, digite a medida (por fora), o grau e o sentido (↑ ou ↓). A última medida é a aba final.\n3. Digite espessura, V, raio, comprimento e o tamanho da faca.\n4. Toque em “Sugerir ordem” e use ◀ ▶ para ver cada passo.\n\nGrau: o ângulo que fica entre as abas (vazio = 90).\nX: posição do batente (linha da dobra até o encosto).\nY: quanto a faca entra abaixo do topo do prisma.\n\nX, Y e força são contas de referência: a sua dobradeira pode usar outro zero no eixo Y e corrige pelo próprio material. A colisão é conferida de lado, com faca e prisma genéricos; não vê batentes, laterais da máquina nem comprimento da peça. Faça a primeira peça com cuidado, em baixa velocidade.'; }
+        };
+      })();
       const PROC = {
+        dobra_cnc: telaCNC,
+        dobra_sim: telaDobra,
+        chaveta: telaChaveta, parafuso: telaParafuso, motor_iec: telaMotor,
         mancal_fq: criarFlange('q'), mancal_fo: criarFlange('o'), mancal_fr: criarFlange('r'),
         mancal_met: criarMancal('met'), mancal_pol: criarMancal('pol'), mancal_cil: criarMancal('cil'),
         volume: {
@@ -6004,20 +6891,23 @@
           }
         },
         caldeiraria: {
-          y0: function (st) { return st.peca === 'curva' ? 522 : st.peca === 'cone' ? 262 : 218; },
+          y0: function (st) { return 225 + (CALD[st.peca] ? CALD[st.peca].y0 : st.peca === 'curva' ? 522 : st.peca === 'cone' ? 262 : 218); },
           sel: function (st) {
-            const s = [['peca', 'Peça', [['cil', 'Cilindro (virola)'], ['cone', 'Cone / redução centrada'], ['curva', 'Curva em gomos']]]];
+            const s = [['peca', 'Peça', [['cil', 'Cilindro (virola)'], ['cone', 'Cone / redução centrada'], ['curva', 'Curva em gomos']].concat(Object.keys(CALD).map(function (k) { return [k, CALD[k].nome]; }))]];
+            if (CALD[st.peca] && CALD[st.peca].div) { if (!st.div || st.div === '48') st.div = '16'; s.push(['div', 'Divisões (traços)', ['12', '16', '24', '32'].map(function (a) { return [a, a + ' partes']; })]); }
             if (st.peca === 'curva') { if (!st.div) st.div = '12'; s.push(['div', 'Divisões (traços)', ['12', '16', '24', '32', '48'].map(function (a) { return [a, a + ' partes']; })]); }
             return s;
           },
           campos: function (st) {
+            if (CALD[st.peca]) return CALD[st.peca].campos;
             const base = [['esp', 'Espessura', ' mm']];
-            if (st.peca === 'cil') return [['diam', 'Ø externo', ' mm']].concat(base, [['alt', 'Altura', ' mm']]);
+            if (st.peca === 'cil') return [['diam', 'Ø externo', ' mm']].concat(base, [['alt', 'Altura', ' mm'], ['sob', 'Sobremetal de solda (opcional)', ' mm']]);
             if (st.peca === 'cone') return [['diam', 'Ø externo maior', ' mm'], ['dmenor', 'Ø externo menor', ' mm'], ['alt', 'Altura', ' mm']].concat(base);
             return [['diam', 'Ø externo', ' mm']].concat(base, [['raio', 'Raio da curva (no centro)', ' mm'], ['ang', 'Ângulo (vazio = 90)', '°']]);
           },
           dados: function (v, st) {
-            const d = { diam: lerProc(v, 'diam'), dmenor: lerProc(v, 'dmenor') || 0, alt: lerProc(v, 'alt'), esp: lerProc(v, 'esp') || 0, raio: lerProc(v, 'raio'), ang: lerProc(v, 'ang'), div: Number(st.div || 12) };
+            if (CALD[st.peca]) return CALD[st.peca].dados(v, st);
+            const d = { sob: lerProc(v, 'sob') || 0, diam: lerProc(v, 'diam'), dmenor: lerProc(v, 'dmenor') || 0, alt: lerProc(v, 'alt'), esp: lerProc(v, 'esp') || 0, raio: lerProc(v, 'raio'), ang: lerProc(v, 'ang'), div: Number(st.div || 12) };
             if (d.ang === null) d.ang = 90;
             // sempre 2 meios nas pontas; gomo inteiro de 15° (ou o mais próximo, quando o ângulo não é múltiplo de 15)
             const partes = Math.max(1, Math.round(d.ang / 15));
@@ -6048,17 +6938,34 @@
             return d;
           },
           res: function (d, st) {
+            if (CALD[st.peca]) return CALD[st.peca].res(d);
             const mm = function (x, c) { return d.ok ? fmtV(x, c === undefined ? 1 : c) + ' mm' : '-'; };
             const peso = ['Peso em aço carbono', d.ok && d.peso ? fmtV(d.peso, 2) + ' kg' : '-'];
-            if (st.peca === 'cil') return [['Comprimento da chapa', mm(d.comp)], ['Largura da chapa', mm(d.alt)], peso];
-            if (st.peca === 'cone') return [['Raio maior (R)', mm(d.R)], ['Raio menor (r)', mm(d.r)], ['Ângulo do setor', d.ok ? fmtV(d.setor, 2) + '°' : '-'], ['Geratriz', mm(d.g)], ['Corda do arco maior', mm(d.corda)], peso];
+            if (st.peca === 'cil') return [['Comprimento da chapa', mm(d.comp)], ['Largura da chapa', mm(d.alt)], peso].concat(d.sob > 0 ? [['Cortar com sobremetal', mm(d.comp + d.sob)]] : []);
+            if (st.peca === 'cone') return [['Raio maior (R)', mm(d.R)], ['Raio menor (r)', mm(d.r)], ['Ângulo do setor', d.ok ? fmtV(d.setor, 2) + '°' : '-'], ['Geratriz', mm(d.g)], ['Corda do arco maior', mm(d.corda)], ['Flecha do arco maior', mm(d.R * (1 - Math.cos((d.setor || 0) * Math.PI / 360)))], ['Corda do arco menor', mm(d.corda * d.r / d.R)], ['Flecha do arco menor', mm(d.r * (1 - Math.cos((d.setor || 0) * Math.PI / 360)))], peso];
             const r = [['Peças', d.inteiros + (d.inteiros === 1 ? ' inteiro' : ' inteiros') + ' + 2 meios'], ['Ângulos', d.ok ? 'inteiro ' + fmtV(d.gomo, 2) + '° | meio ' + fmtV(d.corte, 2) + '°' : '-'], ['Comprimento da chapa', mm(d.comp)], peso, ['Gomo inteiro: costa', mm(d.costa)], ['Gomo inteiro: barriga', mm(d.barriga)]];
             if (d.ok) d.linhas.forEach(function (x, i) { r.push(['Linha ' + (i + 1) + (i === 0 ? ' (barriga)' : i === d.div / 2 ? ' (costa)' : '') + ' meio | inteiro', fmtV(x, 1) + ' | ' + fmtV(2 * x, 1) + ' mm']); });
             return r;
           },
           pronto: function (d) { return !!d.ok; },
-          resumo: function (d, st) { const s = st || procSel.caldeiraria; return (s.peca === 'cil' ? 'Cilindro Ø' + fmtV(d.diam) + ' × ' + fmtV(d.alt) : s.peca === 'cone' ? 'Cone Ø' + fmtV(d.diam) + '/' + fmtV(d.dmenor) + ' × ' + fmtV(d.alt) : 'Curva ' + fmtV(d.ang) + '° Ø' + fmtV(d.diam) + ' R' + fmtV(d.raio) + ', ' + d.inteiros + ' inteiros + 2 meios') + (d.esp ? ' esp. ' + fmtV(d.esp) : ''); },
+          resumo: function (d, st) { const s = st || procSel.caldeiraria; if (CALD[s.peca]) return CALD[s.peca].resumo(d); return (s.peca === 'cil' ? 'Cilindro Ø' + fmtV(d.diam) + ' × ' + fmtV(d.alt) : s.peca === 'cone' ? 'Cone Ø' + fmtV(d.diam) + '/' + fmtV(d.dmenor) + ' × ' + fmtV(d.alt) : 'Curva ' + fmtV(d.ang) + '° Ø' + fmtV(d.diam) + ' R' + fmtV(d.raio) + ', ' + d.inteiros + ' inteiros + 2 meios') + (d.esp ? ' esp. ' + fmtV(d.esp) : ''); },
           svg: function (d, st, h) {
+            return vistaIso(d, st) + '<g transform="translate(0,225)">' + PROC.caldeiraria.plano(d, st, h) + '</g>';
+          },
+          extra: function (area, vals, st) {
+            if (st.peca !== 'dobra') return;
+            const d = PROC.caldeiraria.dados(vals, st);
+            area.insertAdjacentHTML('beforeend', '<div class="field-group"><button type="button" id="irSimulador" class="nav-item" style="width:100%;text-align:center;background:#f59e0b;color:#0f172a;font-weight:700"' + (d.ok ? '' : ' disabled') + '>▶ Simular esta peça na dobradeira</button>' + (d.ok ? '' : '<div class="dica-campo">Preencha as abas e a espessura para simular.</div>') + '</div>');
+            area.querySelector('#irSimulador').addEventListener('click', function () {
+              const n = function (x) { return String(Math.round(x * 100) / 100).replace('.', ','); };
+              const v = { esp: n(d.esp), a1: n(d.a), a2: n(d.b), rp: n(d.ri > 0 ? d.ri : 1), ang: n(180 - d.ang) };
+              if (d.c > 0) v.a3 = n(d.c);
+              fieldValues.dobra_sim = v; procSel.dobra_sim.peca = d.c > 0 ? 'u1' : 'uma';
+              setMode('dobra_sim');
+            });
+          },
+          plano: function (d, st, h) {
+            if (CALD[st.peca]) return CALD[st.peca].svg(d);
             const n = function (x, c) { return d.ok ? fmtV(x, c === undefined ? 1 : c) : '—'; };
             if (st.peca === 'cil') return h.txt(180, 20, '#e2e8f0', 12, 'Chapa aberta do cilindro', 'middle') + '<rect x="40" y="50" width="260" height="110" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>' +
               h.seta(40, 178, 300, 178, h.azul, true) + h.txt(170, 196, h.azul, 12, 'comprimento ' + n(d.comp) + ' mm', 'middle') + h.seta(316, 50, 316, 160, h.verde, true) + h.txt(170, 110, h.verde, 12, 'altura ' + (d.alt > 0 ? fmtV(d.alt) : '—') + ' mm', 'middle');
@@ -6135,6 +7042,7 @@
               h.txt(180, 500, '#94a3b8', 10, 'alturas em mm, medidas em cada risco', 'middle');
           },
           info: function (st) {
+            if (CALD[st.peca]) return CALD[st.peca].info + '\n\nConfira com um gabarito antes de cortar a chapa boa. Não inclui folga de solda nem chanfro.';
             const comum = '\n\nO Ø é o externo. O desenvolvimento usa a linha média (Ø − espessura).\nAtenção: não inclui folga de solda, chanfro nem sobremetal para calandrar. Confira com um gabarito antes de cortar a chapa boa.';
             if (st.peca === 'cil') return 'Como usar — Cilindro\n\n1. Digite o Ø externo, a espessura e a altura.\n2. Corte a chapa com o comprimento e a largura indicados e calandre.\n\nComprimento = π × (Ø − espessura)' + comum;
             if (st.peca === 'cone') return 'Como usar — Cone / redução\n\n1. Digite Ø maior, Ø menor (0 = cone de ponta), altura e espessura.\n2. Na chapa, marque um ponto (o vértice).\n3. Risque os arcos com raio R e raio r.\n4. Marque a corda no arco maior e ligue as pontas ao vértice.\n\nSe o ângulo for maior que 180°, a corda engana: confira pelo ângulo.' + comum;
@@ -6438,6 +7346,7 @@
           if (linha) linha.style.gridTemplateColumns = 'minmax(0, 2fr) minmax(0, 3fr)';
         }
         if (p.semTeclado) keypad.hidden = true;
+        if (p.extra) p.extra(inputsArea, vals, st);
         sels.forEach(function (s) {
           document.getElementById('proc_' + s[0]).addEventListener('change', function (e) {
             st[s[0]] = e.target.value;
